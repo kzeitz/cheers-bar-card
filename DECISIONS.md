@@ -1,13 +1,13 @@
 # Cheers Bar Card – Decisions and Discussion Items
 
 Cheers Monday Doubles Dart League · Monday Mixed Doubles · Winter/Spring 2026/27
-Bar Card: https://kzeitz.github.io/cheers-bar-card/ (v0.9.0 beta)
+Bar Card: https://kzeitz.github.io/cheers-bar-card/ (v0.9.1 beta)
 
 The Bar Card and the league Google Sheet follow the rules below. **Everything here is open to discussion.** The starting rules were chosen because they seemed obvious and straightforward, not because they are final. Final rulings belong to the league rules committee.
 
 > **Please weigh in before Monday, Nov 30.** Any handicap changes need to be decided before that night so every match is played under the same rules. Send your questions or comments to Beth or Karlton.
 
-_Last updated: 27 Nov 2026_
+_Last updated: 28 Nov 2026 (makeup matches: provisional Player of the Week, 10-day deadline)_
 
 ## Starting rules (all open to discussion)
 
@@ -20,7 +20,7 @@ _Last updated: 27 Nov 2026_
 | Stats used | 3DA from every 01 leg (singles 501, doubles 501, doubles 701). MPR from doubles cricket. Free handicap marks are not counted. Currently based on the **first two weeks of play** (stats through Nov 23). |
 | New players and subs | A player with no league stats needs a 3DA (10–100) and MPR (0.10–6.00) entered before handicaps are shown. |
 | Throwing order | Home team has the first 'option'; the loser of the prior leg has the 'option' thereafter. 'Option' = the choice of who corks first; closest to the bull throws first; on a tie, cork again in the reverse order. |
-| Makeups | A makeup match uses the handicaps from the night it was scheduled. |
+| Makeups | A makeup match uses the handicaps from the night it was scheduled. Proposed: played within 10 days (see item 4). |
 | Format | All 01 games are SISO (single in, single out). |
 | Names | Full player names are shown on the Bar Card. |
 
@@ -230,7 +230,9 @@ Early in the season N is 1, so the standings are just "best night so far". They 
 | Two teams tied on legs won | Head-to-head legs won between them first, then legs won against common opponents, then the league director decides |
 | Forfeits and no-shows (a team is a player short) | Forfeited legs count as won by the other team in the team standings. Nobody earns Player of the Week points for a forfeited leg |
 | Subs | Subs can win Player of the Week, because it is about how they threw that night. For the season standings they need the same minimum as everyone (half the nights of the team they play for), so most won't qualify |
-| Makeup matches | Player of the Week counts in the week the match is actually played. Handicaps still use the stats from the night it was scheduled |
+| Makeup matches | Everything counts in the week the match was **scheduled**: handicaps, Player of the Week scores and the averages behind them. That week's Player of the Week is announced as **provisional** until the makeup is played, forfeited or dropped. If the makeup changes the result, the next report and announcement say so ("Week 3 Player of the Week updated"). Season and team standings fill in once the makeup is played, with "makeup pending" shown until then |
+| Makeup deadline | A makeup must be played within **10 days** of the night it was scheduled, and before the last regular-season night |
+| Makeup not played in time | The league director decides: a forfeit by one team, or the match is dropped with no legs to either team. Either way, that week's Player of the Week becomes final |
 | No turn-by-turn data (paper scoresheet or app failure) | No Player of the Week score for that night, and the night doesn't count against the player's standings |
 | Tie for Player of the Week | Shared |
 
@@ -249,7 +251,7 @@ Early in the season N is 1, so the standings are just "best night so far". They 
 >
 > Stats come from DartConnect and are updated weekly; the date is shown at the top. New player or sub with no league stats? Pick "New player…" and enter their 3DA and MPR. The card shows full player names.
 >
-> It's a beta (v0.9.0), so let me know if anything looks off.
+> It's a beta (v0.9.1), so let me know if anything looks off.
 >
 > Thanks,
 > Beth
