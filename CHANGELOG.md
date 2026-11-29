@@ -8,6 +8,7 @@ To release: bump `VERSION` in `source/card/bar_card_template.html`, add an entry
 - **Weekly update** (`source/weekly/weekly_update.py`, run by a GitHub Action every Tuesday): reads results from DartConnect's public pages, adds the stats snapshot, scores Player of the Week, rebuilds the report and the Sheet's CSV, runs the handicap audit and drafts Beth's message. It opens a pull request; merging it publishes.
 - **Makeups:** count in the week they were scheduled; that week's Player of the Week is provisional until the makeup is played, forfeited or dropped.
 - **Scoring fix:** blank end-of-leg turns are no longer counted, and the cricket closing bonus goes to the turn that closed the leg. Weeks 1 and 2 corrected; week 2 Player of the Week is Sierra Rensch (was Karlton Zeitz).
+- **Closing turns count double** (was 1.5×): a checkout in 01 or the turn that closes a cricket leg earns 2× its points if it beats the player's average.
 
 ## v0.9.1 beta – 28 Nov 2026
 - **Weekly report link:** a "Weekly report: Player of the Week & standings" button above the DartConnect button opens the report page.
