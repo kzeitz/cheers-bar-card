@@ -1,0 +1,49 @@
+name: Weekly update
+
+# Every Tuesday: read Monday's results from DartConnect, score Player of the Week,
+# rebuild the report and the Sheet's CSV, run the handicap audit, draft Beth's message,
+# and open a pull request. Merging the pull request publishes everything.
+on:
+  schedule:
+    - cron: '0 12 * * 2'   # Tuesday 5:00 am Mountain
+    - cron: '0 2 * * 3'    # Tuesday 7:00 pm Mountain (catches late score entries)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: weekly-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Weekly update
+        env:
+          MAKEUPS_CSV: ${{ vars.MAKEUPS_CSV }}
+        run: |
+          python source/weekly/weekly_update.py --today "$(TZ=America/Denver date +%F)" --summary "$RUNNER_TEMP/summary.md"
+          cat "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Math test
+        run: |
+          out=$(node source/card/test_calc.js)
+          echo "$out"
+          case "$out" in PASS*) ;; *) echo "Math test failed"; exit 1;; esac
+      - name: Open pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: weekly-update
+          delete-branch: true
+          commit-message: Weekly update
+          title: Weekly update – review and merge to publish
+          body-path: ${{ runner.temp }}/summary.md
