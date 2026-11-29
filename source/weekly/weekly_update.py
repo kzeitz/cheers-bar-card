@@ -101,19 +101,24 @@ def sync_matches(offline):
     for f in os.listdir(P('source', 'data', 'matches')):
         if f.endswith('.json'):
             m = json.load(open(P('source', 'data', 'matches', f), encoding='utf-8')); have[m['league_match_id']] = m
-    if offline: return have, []
+    if offline: return have, [], []
     pr = props(LEAGUE_TV)
-    new = []
+    new, reread = [], []
     for div in pr['scheduledMatches']['reg'].values():
         for date, ms in div.items():
             for s in ms:
                 if s.get('is_bye') or s.get('status') != 'C': continue
                 mid = (s.get('dw_match') or {}).get('match_id')
-                if not mid or s['league_match_id'] in have: continue
+                if not mid: continue
+                old = have.get(s['league_match_id'])
+                # a saved match is read again only if DartConnect now shows different legs won
+                if old and (old['home_legs'], old['away_legs']) == (s['home_score'], s['away_score']): continue
                 m = compact_match(mid, s)
                 json.dump(m, open(P('source', 'data', 'matches', f"{m['date']}_{m['league_match_id']}.json"), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-                have[m['league_match_id']] = m; new.append(m)
-    return have, new
+                have[m['league_match_id']] = m
+                if old: reread.append((old, m))
+                else: new.append(m)
+    return have, new, reread
 
 def leaderboard():
     out = {}
@@ -324,10 +329,11 @@ def main():
     a = ap.parse_args()
     data = json.load(open(P('source', 'card', 'data.json'), encoding='utf-8'))
     full_to_key = {v: k for k, v in data['full'].items()}
-    have, new = sync_matches(a.offline)
+    have, new, reread = sync_matches(a.offline)
     matches = sorted(have.values(), key=lambda m: (m['date'], m['league_match_id']))
     makeups = makeups_tab() if not a.offline else []
-    notes = []
+    notes = [f"**Re-read {m['home']} v {m['away']} (week {m['round']}):** DartConnect now shows {m['home_legs']}-{m['away_legs']} legs (was {o['home_legs']}-{o['away_legs']})."
+             for o, m in reread]
 
     # snapshot after the newest league night with results
     if matches and not a.offline:

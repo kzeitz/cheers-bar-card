@@ -11,7 +11,7 @@ Everything needed to rebuild the Bar Card and the Google Sheet workbook.
 | `workbook/build_workbook.py` | Builds `Cheers_Monday_Handicap_and_Ranking.xlsx` (needs Python + openpyxl). |
 | `workbook/setup_sheet.gs` | Apps Script that adds hover notes and dropdowns after importing into Google Sheets. |
 | `weekly/weekly_update.py` | The Tuesday update: DartConnect results -> stats snapshot, Player of the Week, report, Sheet CSV, audit, Beth's draft. Run by `.github/workflows/weekly-update.yml`. |
-| `data/matches/` | Saved DartConnect match data (names, turns, handicaps), one file per match. |
+| `data/matches/` | Saved DartConnect match data (names, turns, handicaps), one file per match. A saved match is read again automatically if DartConnect's legs won change. For any other correction, delete that match's file and press Run workflow. |
 | `data/` | DartConnect League Portal exports (stats, schedule, rosters/captains; no contact info). |
 
 ## Rules (card and workbook must agree)
