@@ -36,7 +36,7 @@ UA = {'User-Agent': 'CheersBarCard weekly update (github.com/kzeitz/cheers-bar-c
 # ---- Player of the Week settings (DECISIONS.md item 3; Sheet: Settings) ----
 WEIGHT = 0.65          # weighting strength
 PTS_PER_MARK = 19      # cricket marks -> points
-CLOSING = 1.5          # closing turn multiplier (01 checkout or last turn of a cricket leg)
+CLOSING = 2.0          # closing turn multiplier (01 checkout or last turn of a cricket leg)
 TURNS_SCALE = 80       # night score = points / turns * 80
 FLOOR_3DA, FLOOR_MARKS = 25, 0.80
 LEAGUE_3DA = 40.67     # league average 3DA (week 1), fixed for the season
