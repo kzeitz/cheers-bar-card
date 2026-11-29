@@ -4,11 +4,19 @@ Every release of the Bar Card, newest first. The version is shown at the bottom 
 
 To release: bump `VERSION` in `source/card/bar_card_template.html`, add an entry here, and use the version in the commit message.
 
+## v0.10.0 beta – 28 Nov 2026
+- **Your stats:** tap any player's stat line for their panel: handicap numbers with trend arrows, week by week, Player of the Week standing and how the last score was worked out, highlights.
+- **This is me / My stats:** remember yourself on your phone; a My stats button appears in the stats panel at the top.
+- **Compare:** side by side with any player, season averages by week, head to head, and the handicaps if you played now.
+- **Report:** Highlights and Player of the Week use the same row layout as the standings; title fits at phone width.
+- **One handicap rule for every game** (DECISIONS item 1, the ADA Neutralizer method): 501 singles and doubles start at 501 × (lower ÷ higher), no lower than 326; cricket gets 21 × (1 − lower ÷ higher team average MPR) free marks, up to 7, placed anywhere with no more than 2 on one number. Replaces the worksheet charts for 501 doubles and cricket. 701 stays scratch. "How it's calculated" shows the math; the rules in brief are shorter and rewritten (option, cork).
+
 ## Weekly update + scoring fix – 28 Nov 2026
 - **Weekly update** (`source/weekly/weekly_update.py`, run by a GitHub Action every Tuesday): reads results from DartConnect's public pages, adds the stats snapshot, scores Player of the Week, rebuilds the report and the Sheet's CSV, runs the handicap audit and drafts Beth's message. It opens a pull request; merging it publishes.
 - **Makeups:** count in the week they were scheduled; that week's Player of the Week is provisional until the makeup is played, forfeited or dropped.
 - **Scoring fix:** blank end-of-leg turns are no longer counted, and the cricket closing bonus goes to the turn that closed the leg. Weeks 1 and 2 corrected; week 2 Player of the Week is Sierra Rensch (was Karlton Zeitz).
 - **Closing turns count double** (was 1.5×): a checkout in 01 or the turn that closes a cricket leg earns 2× its points if it beats the player's average.
+- **Season standings:** average of your best 10 nights; until you've played 10, all your nights count. Ranked once you've played half the league nights so far (nights for any team count, so subs qualify too).
 
 ## v0.9.1 beta – 28 Nov 2026
 - **Weekly report link:** a "Weekly report: Player of the Week & standings" button above the DartConnect button opens the report page.
