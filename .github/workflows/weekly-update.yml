@@ -47,3 +47,5 @@ jobs:
           commit-message: Weekly update
           title: Weekly update – review and merge to publish
           body-path: ${{ runner.temp }}/summary.md
+          assignees: kzeitz
+          reviewers: kzeitz
