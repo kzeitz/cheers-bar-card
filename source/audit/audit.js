@@ -20,9 +20,9 @@ for(const m of recs){
     let exp;
     if(R.some(p=>p.basis==='missing')){ out.push(`| ${g.n} ${g.type} | ${who} | ${rec} | can't check (no league stats yet) | – |`); tot.skip++; continue; }
     if(/^701/.test(g.type)) exp='none';
-    else if(/Cricket/.test(g.type)){ const h=R[0].mpr+R[1].mpr,a=R[2].mpr+R[3].mpr; const mk=band(S.marks,Math.abs(h-a)); exp=mk?`${h<a?'Home':'Away'} handicap: ${mk}M`:'none'; }
-    else if(H.length===2){ const h=(R[0].tda+R[1].tda)/2,a=(R[2].tda+R[3].tda)/2; const sp=band(S.spots,Math.abs(h-a)); exp=sp?`Starting score: ${h<a?(501-sp)+'-501':'501-'+(501-sp)}`:'none'; }
-    else { const h=R[0].tda,a=R[1].tda,st=Math.round(501*Math.min(h,a)/Math.max(h,a)); exp=st<501?`Starting score: ${h<a?st+'-501':'501-'+st}`:'none'; }
+    else if(/Cricket/.test(g.type)){ const h=(R[0].mpr+R[1].mpr)/2,a=(R[2].mpr+R[3].mpr)/2; const mk=crMarks(h,a,S); exp=mk?`${h<a?'Home':'Away'} handicap: ${mk}M`:'none'; }
+    else if(H.length===2){ const h=(R[0].tda+R[1].tda)/2,a=(R[2].tda+R[3].tda)/2; const sp=S.start-start01(Math.min(h,a),Math.max(h,a),S); exp=sp?`Starting score: ${h<a?(501-sp)+'-501':'501-'+(501-sp)}`:'none'; }
+    else { const h=R[0].tda,a=R[1].tda,st=start01(Math.min(h,a),Math.max(h,a),S); exp=st<501?`Starting score: ${h<a?st+'-501':'501-'+st}`:'none'; }
     const ok=exp===rec; ok?tot.ok++:tot.bad++;
     out.push(`| ${g.n} ${g.type} | ${who} | ${rec} | ${exp} | ${ok?'✓':'**✗**'} |`);
   }

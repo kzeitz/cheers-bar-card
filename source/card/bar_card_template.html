@@ -137,13 +137,48 @@ a.hint{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
 .version{text-align:center;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .btnlink{display:block;text-align:center;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;padding:12px}
 @media (prefers-reduced-motion:no-preference){.big .n,.sg .n{transition:color .2s}}
+.pstat.own{cursor:pointer}
+.bannerwrap{flex:1;min-width:0;position:relative;z-index:1}
+.bannerwrap .banner{height:100%;box-sizing:border-box}
+.mepill{position:absolute;right:8px;bottom:8px;font-size:12px;padding:4px 10px}
+.bannerwrap .banner.tall{padding-bottom:38px}
+.mebtn{font:inherit;font-size:12px;font-weight:var(--w-label);letter-spacing:.03em;border-radius:999px;padding:4px 11px;cursor:pointer;background:var(--tile-bg);color:var(--tile-fg);border:1px solid var(--tile-line)}
+.pstat.own::after{content:" ›";color:var(--muted)}
+.sheet{position:fixed;inset:0;z-index:50;background:#0008;display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none!important}
+.sheetbox{background:var(--bg);color:var(--fg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:14px max(16px,env(safe-area-inset-left,0px)) calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;box-shadow:0 -6px 24px #0006}
+.sheethead{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.sheethead .theme{color:var(--fg);border-color:var(--line)}
+.spname{font-family:var(--display);font-weight:700;font-size:26px;line-height:1.05;margin:0;color:var(--fg);letter-spacing:0;text-transform:none}
+.sprow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sprow select{flex:1;min-width:150px;padding:8px 10px;font-size:15px}
+.sp{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.sp h3{font-family:var(--display);font-weight:var(--w-disp);font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
+table.rt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+table.rt th,table.rt td{padding:6px 4px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+table.rt th{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600}
+table.rt td.r,table.rt th.r{text-align:right}
+table.rt td.rk{width:28px;font-family:var(--display);font-weight:700;color:var(--muted);font-size:16px}
+table.rt td .sub{display:block;font-size:12.5px;color:var(--muted)}
+table.rt td.sc{font-family:var(--display);font-weight:700;font-size:18px;white-space:nowrap}
+table.rt td.sc.dim{color:var(--muted);font-weight:600}
+table.rt tr.grp td{padding:12px 4px 4px;font-size:13px;font-weight:700;color:var(--muted)}
+table.rt tr.grp:first-child td{padding-top:2px}
+.heroline{display:flex;gap:10px;align-items:center;min-width:0}
+.heroline .score{display:inline-block;font-family:var(--display);font-weight:700;font-size:30px;font-variant-numeric:tabular-nums;background:var(--band);color:var(--band-fg);border:1px solid var(--band-line);border-radius:8px;padding:2px 10px 0;line-height:1.15;flex:none}
+.heroline .what{font-weight:600}
+.heroline .what .sub{display:block;font-size:12.5px;font-weight:500;color:var(--muted)}
+.counts{font-family:var(--body);font-size:11px;font-weight:700;color:var(--green);margin-left:6px}
+.up{color:var(--green)} .dn{color:var(--red)} .fl{color:var(--muted)}
+.arr{font-family:var(--body);font-size:12.5px;font-weight:700;margin-left:5px;white-space:nowrap}
+.spnote{font-size:12.5px;color:var(--muted);margin:0}
 </style>
 
 <main>
   <header class="hero">
     <svg class="dartboard" id="dboard" viewBox="-230 -230 460 460" aria-hidden="true"></svg>
     <div class="toprow"><h1>@Cheers <span>Bar Card</span><b class="beta" id="betaTag" hidden>BETA</b></h1><a class="league" id="league" target="_blank" rel="noopener"></a></div>
-    <div class="bannerrow"><div id="banner" class="banner" role="status"></div><button type="button" class="theme" id="themeBtn">Dark</button></div>
+    <div class="bannerrow"><div class="bannerwrap"><div id="banner" class="banner" role="status"></div><button type="button" class="theme mepill" id="meBtn" hidden>My stats</button></div><button type="button" class="theme" id="themeBtn">Dark</button></div>
   </header>
 
   <section class="panel" aria-labelledby="h-match">
@@ -192,7 +227,8 @@ a.hint{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
       <div class="rlabel">Cricket doubles · games 1, 2, 5 &amp; 9</div>
       <div id="rcr"></div>
       <details><summary>How it's calculated</summary><div class="math" id="mcr"></div></details>
-      <p class="note" style="margin:0">Home team has the first <a class="hint" href="#optRule">‘option’</a>. Loser of the prior leg has the ‘option’ thereafter.</p>
+      <p class="note" style="margin:0">Free marks go on any numbers, including the bull, but not 3 on one number: the closing mark must be thrown.</p>
+      <p class="note" style="margin:0">Home team has the <a class="hint" href="#optRule">option</a> in the first leg; after that, the team that lost the previous leg has the option.</p>
     </div>
     <div class="result tile r">
       <div class="rlabel">501 doubles <span class="fmt"></span> · games 3 &amp; 7</div>
@@ -219,21 +255,31 @@ a.hint{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
   <details class="foot rules" id="rules">
     <summary><h2 id="h-rules">The rules in brief</h2></summary>
     <div class="rulesbody">
-    <div>501 doubles: each team's average 3DA is (Player 1 + Player 2) ÷ 2. The difference sets the spot: under 3.0 none, then 25 points per 3.0, up to 175. The lower team starts at 501 minus the spot.</div>
-    <div>Cricket: each team's MPR is Player 1 + Player 2 (added). The difference sets free marks: under 0.50 none, then 1 mark per 0.50, up to 5. Free marks count toward closing only and don't count in anyone's MPR.</div>
-    <div>Singles: lower 3DA ÷ higher 3DA gives a percentage. The lower player starts at 501 × that percentage, rounded. The higher player starts at 501.</div>
-    <div>New players and subs without league stats: pick "New player…" and enter their 3DA and MPR (for example from another league or their DartConnect profile). Handicaps use those numbers until they have league stats.</div>
     <div id="fmtRule"></div>
-    <div id="optRule">‘Option’: the choice of who corks (throws one dart at the bull) first. Closest to the bull throws first. On a tie, cork again in the reverse order.</div>
-    <div>Makeup matches use the handicaps from the night they were scheduled.</div>
+    <div>501, singles and doubles: the lower side starts at 501 × (lower ÷ higher), but no lower than 326. Doubles use each team's average 3DA.</div>
+    <div>Cricket: the lower team gets 21 × (1 − lower ÷ higher) free marks, up to 7, using each team's average MPR.</div>
+    <div>Cricket free marks: any numbers, including the bull, but no more than 2 on one number. They score no points.</div>
+    <div>701 doubles: scratch.</div>
+    <div>New player or sub with no league stats: pick "New player…" and enter their 3DA and MPR.</div>
+    <div id="optRule">Option: the home team has the option in the first leg; after that, the team that lost the previous leg has the option. The option is the choice of who corks first, either themselves or the other team.</div>
+    <div>Cork: closest to the bull throws first. On a tie, cork again in the reverse order.</div>
+    <div>Makeups use the handicaps from the night they were scheduled.</div>
     <div id="srcNote"></div>
     </div>
   </details>
 </main>
 
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="spName">
+  <div class="sheetbox" id="sheetbox">
+    <div class="sheethead"><div style="min-width:0"><h2 class="spname" id="spName"></h2><div class="note" id="spSub"></div></div><button type="button" class="theme" id="spClose">Close</button></div>
+    <div class="sprow"><button type="button" class="mebtn" id="spMe"></button><select id="spCmp" aria-label="Compare with"></select></div>
+    <div id="spBody" style="display:flex;flex-direction:column;gap:12px"></div>
+  </div>
+</div>
+
 <script>
 const DATA = /*DATA*/;
-const VERSION = {number:'0.9.1', released:'2026-11-28'};  // bump on each release
+const VERSION = {number:'0.10.0', released:'2026-11-28'};  // bump on each release
 
 /* ---------- pure calculation (tested against the workbook) ---------- */
 function percentile(vals, p){
@@ -261,15 +307,28 @@ function resolve(name, ps, entered){
     return {name,tda:+s.tda.toFixed(2),mpr:+s.mpr.toFixed(2),basis:'own',legs:s.legs};
   return {name,tda:null,mpr:null,basis:'missing',legs:s?s.legs:0};
 }
+// Cricket free marks: 21 x (1 - lower team average MPR / higher), rounded, up to 7 (same idea as 501).
+// settings.marksRule === 'chart' switches back to the Pre-Match worksheet chart.
+function crMarks(hM, aM, settings){
+  if(settings.marksRule==='chart') return band(settings.marks,2*Math.abs(hM-aM));  // old chart used combined (added) MPR
+  const hi=Math.max(hM,aM), lo=Math.min(hM,aM);
+  return hi>0 ? Math.min(settings.maxMarks||7, Math.round(21*(1-lo/hi))) : 0;
+}
+// 501, singles and doubles: the lower side starts at 501 x (lower / higher), rounded; head start capped at 175.
+function start01(lo, hi, settings){
+  const S=settings.start, cap=settings.maxSpot||175;
+  if(!(hi>0)||lo>=hi) return S;
+  return Math.max(S-cap, Math.round(S*lo/hi));
+}
 function computeMatch(lineup, settings){
   const [H1,H2,A1,A2]=lineup, S=settings.start;
   const hAvg=(H1.tda+H2.tda)/2, aAvg=(A1.tda+A2.tda)/2, d01=Math.abs(hAvg-aAvg);
-  const spot=band(settings.spots,d01);
-  const hM=H1.mpr+H2.mpr, aM=A1.mpr+A2.mpr, dcr=Math.abs(hM-aM);
-  const marks=band(settings.marks,dcr);
+  const spot=settings.spotRule==='chart'?band(settings.spots,d01):S-start01(Math.min(hAvg,aAvg),Math.max(hAvg,aAvg),settings);
+  const hM=(H1.mpr+H2.mpr)/2, aM=(A1.mpr+A2.mpr)/2, dcr=Math.abs(hM-aM);
+  const marks=crMarks(hM,aM,settings);
   const games=[[4,H1,A2],[6,H2,A1],[8,H1,A1],[10,H2,A2]].map(([g,h,a])=>{
     const ratio=Math.min(h.tda,a.tda)/Math.max(h.tda,a.tda);
-    const start=Math.round(S*ratio);
+    const start=start01(Math.min(h.tda,a.tda),Math.max(h.tda,a.tda),settings);
     const lower=ratio===1?null:(h.tda<a.tda?h:a);
     return {g,h,a,ratio,start,lower};
   });
@@ -386,6 +445,7 @@ function render(){
   $('banner').innerHTML=`<span><b>Stats through ${fmtShort(newest.through)}</b> · ${newest.nights} night${newest.nights>1?'s':''}</span><span>Updated ${fmtShort(DATA.updated)}</span>`+
     (ageDays>8?`<span>These stats may be out of date. Check with a captain before relying on them.</span>`:'')+
     DATA.pending.map(p=>`<span>Not yet played: ${esc(p)}</span>`).join('');
+  $('banner').classList.toggle('tall',$('banner').children.length>2&&!$('meBtn').hidden);
   // makeup note
   const mk=$('makeup');
   if(night<nextNight){ mk.hidden=false; mk.textContent=snap?`Makeup for ${fmtDate(night)}: using that night's handicaps (stats through ${fmtDate(snap.through)}).`:`Makeup for ${fmtDate(night)}: no league stats existed yet, so enter each player's 3DA and MPR.`; }
@@ -408,7 +468,7 @@ function render(){
     el.textContent=p.basis==='own'?`${f2(p.tda)} 3DA · ${f2(p.mpr)} MPR`
       :p.basis==='entered'?`Entered · ${f2(p.tda)} 3DA · ${f2(p.mpr)} MPR · edit`
       :'No league stats · tap to enter 3DA & MPR';
-    el.title=p.basis==='own'?`${p.legs} legs of league stats`:p.basis==='entered'?'Typed in for a new player. Tap to change.':'';});
+    el.title=p.basis==='own'?`${p.legs} legs of league stats. Tap for this player's stats.`:p.basis==='entered'?'Typed in for a new player. Tap to change.':'';});
   const need=L.filter((p,i)=>p.basis==='missing'||$(PIDS[i]).value==='__new');
   if(need.length){
     const msg=`<div class="needstats">Enter 3DA and MPR for every new player to see handicaps.</div>`;
@@ -424,18 +484,18 @@ function render(){
   // 501
   $('r501').className='hgrid dbl';
   $('r501').innerHTML=matchLine(home,away)+(r.spot?startRow(tn(r.spotTo),'start at',r.start01)+`<div class="sub">${esc(tn(r.spotTo==="home"?"away":"home"))} start at 501</div>`:startRow('Straight up ·','both start at',S.start));
-  $('m501').innerHTML=`<span>${esc(home)}: (${f2(L[0].tda)} + ${f2(L[1].tda)}) ÷ 2 = ${f2(r.hAvg)}</span><span>${esc(away)}: (${f2(L[2].tda)} + ${f2(L[3].tda)}) ÷ 2 = ${f2(r.aAvg)}</span><span>Difference ${f2(r.d01)} → spot ${r.spot}${r.spot?` → ${S.start} − ${r.spot} = ${r.start01}`:''}</span>`+chartHTML('spots',r.d01);
+  $('m501').innerHTML=`<span>${esc(home)}: (${f2(L[0].tda)} + ${f2(L[1].tda)}) ÷ 2 = ${f2(r.hAvg)}</span><span>${esc(away)}: (${f2(L[2].tda)} + ${f2(L[3].tda)}) ÷ 2 = ${f2(r.aAvg)}</span><span>501 × (${f2(Math.min(r.hAvg,r.aAvg))} ÷ ${f2(Math.max(r.hAvg,r.aAvg))}) = ${(S.start*Math.min(r.hAvg,r.aAvg)/Math.max(r.hAvg,r.aAvg)).toFixed(1)} → ${r.start01}${Math.round(S.start*Math.min(r.hAvg,r.aAvg)/Math.max(r.hAvg,r.aAvg))<r.start01?' (head start capped at 175)':''}</span>`;
   // cricket
   $('rcr').className='hgrid dbl';
   $('rcr').innerHTML=matchLine(home,away)+(r.marks?startRow(tn(r.marksTo),`get free mark${r.marks>1?'s':''}`,r.marks):startRow('Straight up ·','free marks',0));
-  $('mcr').innerHTML=`<span>${esc(home)}: ${f2(L[0].mpr)} + ${f2(L[1].mpr)} = ${f2(r.hM)}</span><span>${esc(away)}: ${f2(L[2].mpr)} + ${f2(L[3].mpr)} = ${f2(r.aM)}</span><span>Difference ${f2(r.dcr)} → ${r.marks} mark${r.marks===1?'':'s'}</span>`+chartHTML('marks',r.dcr);
+  $('mcr').innerHTML=`<span>${esc(home)}: (${f2(L[0].mpr)} + ${f2(L[1].mpr)}) ÷ 2 = ${f2(r.hM)}</span><span>${esc(away)}: (${f2(L[2].mpr)} + ${f2(L[3].mpr)}) ÷ 2 = ${f2(r.aM)}</span>${S.marksRule==='chart'?`<span>Difference ${f2(r.dcr)} → ${r.marks} mark${r.marks===1?'':'s'}</span>`+chartHTML('marks',r.dcr):`<span>21 × (1 − ${f2(Math.min(r.hM,r.aM))} ÷ ${f2(Math.max(r.hM,r.aM))}) = ${(21*(1-Math.min(r.hM,r.aM)/Math.max(r.hM,r.aM))).toFixed(1)} → ${r.marks} mark${r.marks===1?'':'s'}${Math.round(21*(1-Math.min(r.hM,r.aM)/Math.max(r.hM,r.aM)))>r.marks?' (cap of 7)':''}</span>`}`;
   // singles
   $('rsg').className='hgrid sgl';
   $('rsg').innerHTML=r.games.map(g=>`<div class="g">G${g.g}</div>`+matchLine(nm(g.h.name),nm(g.a.name))+
     (g.lower?startRow(nm(g.lower.name),'starts at',g.start):startRow('Even ·','both start at',S.start))).join('');
   $('msg').innerHTML=r.games.map(g=>`<span>G${g.g} (${g.g===4?'Home P1 v Away P2':g.g===6?'Home P2 v Away P1':g.g===8?'Home P1 v Away P1':'Home P2 v Away P2'}): `+
-    (`${f2(Math.min(g.h.tda,g.a.tda))} ÷ ${f2(Math.max(g.h.tda,g.a.tda))} = ${(g.ratio*100).toFixed(1)}% → 501 × ${(g.ratio*100).toFixed(1)}% = ${g.start}`)+`</span>`).join('');
-  $('srcNote').textContent=`Source: DartConnect league leaderboard (all darts, singles and doubles). Handicaps for ${fmtDate(night)} use stats ${snap?'through '+fmtDate(snap.through):'from before any match was played'}.`;
+    (`${f2(Math.min(g.h.tda,g.a.tda))} ÷ ${f2(Math.max(g.h.tda,g.a.tda))} = ${(g.ratio*100).toFixed(1)}% → 501 × ${(g.ratio*100).toFixed(1)}% = ${g.start}${Math.round(S.start*g.ratio)<g.start?' (head start capped at 175)':''}`)+`</span>`).join('');
+  $('srcNote').textContent=`Handicaps for ${fmtDate(night)} use DartConnect stats ${snap?'through '+fmtDate(snap.through):'from before any match was played'}.`;
 }
 
 function drawBoard(){
@@ -456,18 +516,153 @@ function drawBoard(){
   s+=`<circle r="15.9" fill="${C.green}" stroke="${C.wire}" stroke-width="1.2"/><circle r="6.35" fill="${C.red}" stroke="${C.wire}" stroke-width="1"/>`;
   $('dboard').innerHTML=s;
 }
+/* ---------- Your stats / Compare ---------- */
+const ST=DATA.stats||{players:{},names:[],legs:[],asof:0};
+let ME=null; try{ME=localStorage.getItem('me')}catch(e){}
+const ord=n=>{const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0]);};
+const keyOf=full=>Object.keys(DATA.full).find(k=>DATA.full[k]===full);
+const latestSnap=()=>[...DATA.snapshots].sort((a,b)=>a.through<b.through?1:-1)[0];
+function nowStats(full){ const s=latestSnap(), k=keyOf(full), v=s&&k&&s.players[k];
+  return v&&v[0]&&v[3]?{tda:+(v[1]/v[0]*3).toFixed(2),mpr:+(v[4]/v[3]*3).toFixed(2),legs:v[2]+v[5],name:k}:null; }
+function arrow(cur,prev,step){ if(cur==null||prev==null) return ''; const d=cur-prev;
+  if(Math.abs(d)<step) return `<span class="arr fl" title="about the same as last week">▶ 0</span>`;
+  return `<span class="arr ${d>0?'up':'dn'}" title="change since last week">${d>0?'▲':'▼'}${Math.abs(d).toFixed(step<0.05?2:1)}</span>`; }
+function trendArrows(P){ const t=P.trend||[]; const a=t[t.length-1], b=t[t.length-2];
+  return {tda:a&&b?arrow(a[3],b[3],0.1):'', mpr:a&&b?arrow(a[4],b[4],0.01):''}; }
+function rankTxt(P){ return P.rank?`${ord(P.rank)} of ${P.of}`:(P.M?`not ranked yet (needs ${P.M} night${P.M===1?'':'s'})`:'not ranked yet'); }
+function hlCount(P,k){ return (P.hl&&P.hl[k]||[]).length; }
+function bestNight(P){ return (P.nights||[]).reduce((m,x)=>!m||x.s>m.s?x:m,null); }
+function lastNight(P){ const n=P.nights||[]; return n[n.length-1]||null; }
+function cmpOptions(cur){ const opts=ST.names.filter(n=>n!==cur&&ST.players[n]);
+  let h='<option value="">Compare with…</option>';
+  if(ME&&ME!==cur&&ST.players[ME]) h+=`<option value="${esc(ME)}">Me (${esc(ME)})</option>`;
+  return h+opts.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join(''); }
+function openStats(full,cmp){
+  const P=ST.players[full]; if(!P) return;
+  $('sheet').hidden=false; document.body.style.overflow='hidden';
+  $('sheet').dataset.who=full;
+  const first=full.split(' ')[0];
+  $('spMe').textContent=`This is me (${first})`; $('spMe').hidden=ME===full;
+  $('spMe').title=ME?`Switch "me" from ${ME} to ${full} on this phone`:'Remember this player as you on this phone (adds a My stats button)';
+  $('spCmp').innerHTML=cmpOptions(full); $('spCmp').value=cmp||'';
+  if(cmp&&ST.players[cmp]){ const A=cmp===ME?cmp:full, B=cmp===ME?full:cmp; renderCompare(A,B); }
+  else renderSingle(full);
+  $('sheetbox').scrollTop=0;
+}
+function closeStats(){ $('sheet').hidden=true; document.body.style.overflow=''; }
+function rowT(main,sub,val,cls){ return `<tr><td>${main}${sub?`<span class="sub">${sub}</span>`:''}</td><td class="r sc ${cls||''}">${val}</td></tr>`; }
+function renderSingle(full){
+  const P=ST.players[full], now=nowStats(full), ar=trendArrows(P), snap=latestSnap();
+  $('spName').textContent=full; const tl=P.sub?(P.teams>1?`Sub for ${P.teams} teams`:`Sub · ${P.team}`):(P.team||''); $('spSub').textContent=`${tl}${tl?' · ':''}Season rank: ${rankTxt(P)}`;
+  const L=lastNight(P), B=bestNight(P), first=full.split(' ')[0];
+  let h='';
+  h+=`<div class="sp"><h3>Handicap numbers</h3>`+(now?`<table class="rt"><tbody>`+
+      rowT('3DA',`Season average, all 01`,`${now.tda.toFixed(2)}${ar.tda}`)+
+      rowT('MPR',`Season average, doubles cricket`,`${now.mpr.toFixed(2)}${ar.mpr}`)+
+      rowT('Legs played','01 and cricket',now.legs)+`</tbody></table>`:`<p class="spnote">No league stats yet.</p>`)+
+    `<p class="spnote">From DartConnect, stats through ${fmtShort(snap.through)}. These set tonight's handicaps. ▲▼ = change since the week before.</p></div>`;
+  if((P.trend||[]).length){
+    h+=`<div class="sp"><h3>Week by week</h3><table class="rt"><thead><tr><th>Wk</th><th class="r">Night 3DA</th><th class="r">Night MPR</th><th class="r">Season 3DA</th><th class="r">Season MPR</th></tr></thead><tbody>`+
+      P.trend.map((t,i)=>{const p=P.trend[i-1];const f=v=>v!=null?v.toFixed(2):'–';return `<tr><td class="rk">${t[0]}</td><td class="r">${f(t[1])}</td><td class="r">${f(t[2])}</td><td class="r">${f(t[3])}${p?arrow(t[3],p[3],0.1):''}</td><td class="r">${f(t[4])}${p?arrow(t[4],p[4],0.01):''}</td></tr>`}).join('')+`</tbody></table></div>`;
+  }
+  if(L){
+    const N=P.N||1, np=(P.nights||[]).length, M=P.M||1;
+    const counted=[...P.nights].sort((a,b)=>b.s-a.s).slice(0,N).map(x=>x.w);
+    let why;
+    if(P.v==null) why=`You're ranked once you've played ${M} night${M===1?'':'s'} (half the league's nights so far, rounded up); you have ${np}.${P.sub?' As a sub, every night counts, whichever team you play for.':''}`;
+    else if(np<=10) why=`Your standing is the average of ${np===1?'your 1 night':np===2?'both your nights':'all '+np+' of your nights'} so far. Once you've played more than 10, only your best 10 count${np>1?' (marked ✓)':''}.`;
+    else why=`Average of your best 10 of ${np} nights, marked ✓ below.`;
+    h+=`<div class="sp"><h3>Player of the Week</h3>`+
+      `<div class="heroline"><span class="score">${P.v!=null?P.v.toLocaleString():'–'}</span><div class="what">Season standing${P.rank?` · ${ord(P.rank)} of ${P.of}`:''}<span class="sub">Best night ${B.s.toLocaleString()} (week ${B.w}) · this week ${L.s.toLocaleString()}</span></div></div>`+
+      `<p class="spnote">${why}</p>`+
+      `<table class="rt"><thead><tr><th></th><th>Night</th><th class="r">Score</th></tr></thead><tbody>`+
+      [...P.nights].reverse().map(x=>`<tr><td class="rk">${x.w}</td><td>Week ${x.w}<span class="sub">${ord(x.rk)} of ${x.of} · best: ${esc(x.b)}</span></td><td class="r sc">${x.s.toLocaleString()}${counted.includes(x.w)&&P.v!=null?'<span class="counts">✓</span>':''}</td></tr>`).join('')+
+      `</tbody></table><p class="spnote">Cricket average with the bull rule: ${P.adj!=null?P.adj.toFixed(2):'–'} marks a turn${now?` (DartConnect MPR ${now.mpr.toFixed(2)}). Single bull counts 2, double bull 3`:''}.</p></div>`;
+    h+=`<div class="sp"><h3>How week ${L.w} was scored</h3><table class="rt"><tbody>`+
+      rowT('Your averages going in','3DA · cricket marks a turn (bull rule)',`${L.t3.toFixed(2)} · ${L.mu.toFixed(2)}`)+
+      rowT('Turns that beat your average',`out of ${L.turns} turns`,`${L.n}`)+
+      rowT('01 points','',L.p01.toLocaleString())+
+      rowT('Cricket points','',L.pcr.toLocaleString())+
+      rowT('Total points',L.pclose?`includes ${L.pclose} from closing turns counting double`:'',L.pts.toLocaleString())+
+      rowT('Night score',`${L.pts.toLocaleString()} ÷ ${L.turns} turns × 80`,L.s.toLocaleString())+
+      `<tr class="grp"><td colspan="2">Top turns</td></tr>`+
+      (L.top||[]).map(t=>rowT(esc(t[0].replace(/ \(.*\)$/,'')),(/\((.*)\)$/.exec(t[0])||[,''])[1]+(/to close|^out /.test(t[0])?((/\(/.test(t[0])?' · ':'')+'doubled'):''),t[1])).join('')+
+      `</tbody></table></div>`;
+  }
+  const H=P.hl||{}; const groups=[['120+ turns',H.t120],['6+ mark rounds',H.m6],['Checkouts 60+',H.outs]].filter(x=>x[1]&&x[1].length);
+  if(groups.length) h+=`<div class="sp"><h3>Highlights</h3><table class="rt"><tbody>`+groups.map(([l,v])=>`<tr class="grp"><td colspan="2">${l}</td></tr>`+v.map(x=>rowT(`Week ${x[0]}`,esc(x[2]||''),esc(x[1]))).join('')).join('')+`</tbody></table></div>`;
+  h+=`<a class="btnlink" href="report/?w=${ST.asof}">Open the weekly report</a>`;
+  $('spBody').innerHTML=h;
+}
+function h2h(A,B){ const ia=ST.names.indexOf(A), ib=ST.names.indexOf(B); const r={s:[0,0],d:[0,0]};
+  for(const [w,t,h,a,win] of ST.legs){ let sa; if(h.includes(ia)&&a.includes(ib)){sa=0}else if(a.includes(ia)&&h.includes(ib)){sa=1}else continue;
+    const k=h.length===1&&a.length===1?'s':'d'; if(win===sa) r[k][0]++; else r[k][1]++; }
+  return r; }
+function hcapNow(A,B){
+  const a=nowStats(A), b=nowStats(B), out=[], S0=DATA.settings.start;
+  if(a&&b){ const lo=a.tda<=b.tda?[A,a]:[B,b], hi=a.tda<=b.tda?[B,b]:[A,a], st=start01(lo[1].tda,hi[1].tda,DATA.settings);
+    out.push(lo[1].tda===hi[1].tda?['Singles','Even, both start at '+S0,S0]:['Singles',`${esc(lo[0])} starts at ${st}, ${esc(hi[0])} at ${S0}`,st]); }
+  const ta=ST.players[A].team, tb=ST.players[B].team;
+  if(ta&&tb&&ta!==tb&&DATA.teams[ta]&&DATA.teams[tb]){
+    const ps=[...DATA.teams[ta],...DATA.teams[tb]], L=ps.map(k=>resolve(k,playerStats(latestSnap()),null));
+    if(L.every(p=>p.basis==='own')){ const r=computeMatch(L,DATA.settings), sub=`If ${esc(ta)} met ${esc(tb)}, regular lineups`;
+      out.push(['501 doubles',sub+(r.spot?` · ${esc(r.spotTo==='home'?ta:tb)} start at ${r.start01}`:' · straight up'),r.spot?r.start01:S0]);
+      out.push(['Cricket',sub+(r.marks?` · ${esc(r.marksTo==='home'?ta:tb)} get ${r.marks} free mark${r.marks>1?'s':''}`:' · straight up'),`${r.marks} mark${r.marks===1?'':'s'}`]); }
+  } else if(ta&&ta===tb) out.push(['Doubles','Same team, so no doubles handicap between you','–']);
+  return out; }
+function renderCompare(A,B){
+  const PA=ST.players[A], PB=ST.players[B], na=nowStats(A), nb=nowStats(B), aa=trendArrows(PA), ab=trendArrows(PB);
+  const fa=A.split(' ')[0], fb=B.split(' ')[0];
+  $('spName').textContent=`${A} v ${B}`; $('spSub').textContent='Compare';
+  const LA=lastNight(PA), LB=lastNight(PB), BA=bestNight(PA), BB=bestNight(PB);
+  const row=(label,va,vb,x,y,hiBetter)=>{ const ok=x!=null&&y!=null&&x!==y; const aw=ok&&(hiBetter?x>y:x<y), bw=ok&&!aw;
+    return `<tr><td>${label}</td><td class="r sc ${ok&&!aw?'dim':''}">${va}</td><td class="r sc ${ok&&!bw?'dim':''}">${vb}</td></tr>`; };
+  const n0=v=>v!=null?v.toLocaleString():'–';
+  let h=`<div class="sp"><table class="rt"><thead><tr><th></th><th class="r">${esc(fa)}</th><th class="r">${esc(fb)}</th></tr></thead><tbody>`+
+    row('Season rank',PA.rank?ord(PA.rank):'–',PB.rank?ord(PB.rank):'–',PA.rank,PB.rank,false)+
+    row('Standing',n0(PA.v),n0(PB.v),PA.v,PB.v,true)+
+    row(`Last night`,LA?n0(LA.s):'–',LB?n0(LB.s):'–',LA&&LA.s,LB&&LB.s,true)+
+    row('Best night',BA?n0(BA.s):'–',BB?n0(BB.s):'–',BA&&BA.s,BB&&BB.s,true)+
+    row('3DA',na?na.tda.toFixed(2)+aa.tda:'–',nb?nb.tda.toFixed(2)+ab.tda:'–',na&&na.tda,nb&&nb.tda,true)+
+    row('MPR',na?na.mpr.toFixed(2)+aa.mpr:'–',nb?nb.mpr.toFixed(2)+ab.mpr:'–',na&&na.mpr,nb&&nb.mpr,true)+
+    row('Cricket, bull rule',PA.adj!=null?PA.adj.toFixed(2):'–',PB.adj!=null?PB.adj.toFixed(2):'–',PA.adj,PB.adj,true)+
+    row('120+ turns',hlCount(PA,'t120'),hlCount(PB,'t120'),hlCount(PA,'t120'),hlCount(PB,'t120'),true)+
+    row('6+ mark rounds',hlCount(PA,'m6'),hlCount(PB,'m6'),hlCount(PA,'m6'),hlCount(PB,'m6'),true)+
+    row('Checkouts 60+',hlCount(PA,'outs'),hlCount(PB,'outs'),hlCount(PA,'outs'),hlCount(PB,'outs'),true)+
+    `</tbody></table><p class="spnote">Greyed = behind. ▲▼ = change in the season average since the week before.</p></div>`;
+  const wks=[...new Set([...(PA.trend||[]).map(t=>t[0]),...(PB.trend||[]).map(t=>t[0])])].sort((x,y)=>x-y);
+  if(wks.length){ const f=(P,w,i)=>{const t=(P.trend||[]).find(t=>t[0]===w);return t&&t[i]!=null?t[i].toFixed(2):'–'};
+    h+=`<div class="sp"><h3>Season averages by week</h3><table class="rt"><thead><tr><th>Wk</th><th class="r">3DA<br>${esc(fa)}</th><th class="r">3DA<br>${esc(fb)}</th><th class="r">MPR<br>${esc(fa)}</th><th class="r">MPR<br>${esc(fb)}</th></tr></thead><tbody>`+
+      wks.map(w=>`<tr><td class="rk">${w}</td><td class="r">${f(PA,w,3)}</td><td class="r">${f(PB,w,3)}</td><td class="r">${f(PA,w,4)}</td><td class="r">${f(PB,w,4)}</td></tr>`).join('')+`</tbody></table></div>`; }
+  const r=h2h(A,B), tot=r.s[0]+r.s[1]+r.d[0]+r.d[1];
+  h+=`<div class="sp"><h3>Head to head</h3>`+(tot?`<table class="rt"><tbody>`+
+      rowT('All legs',`${tot} against each other this season · ${esc(fa)}–${esc(fb)}`,`${r.s[0]+r.d[0]}–${r.s[1]+r.d[1]}`)+
+      rowT('Singles','',`${r.s[0]}–${r.s[1]}`)+rowT('Doubles','with partners',`${r.d[0]}–${r.d[1]}`)+`</tbody></table>`
+    :`<p class="spnote">You haven't played each other yet this season.</p>`)+`</div>`;
+  const hc=hcapNow(A,B);
+  if(hc.length) h+=`<div class="sp"><h3>If you played now</h3><table class="rt"><tbody>`+hc.map(x=>rowT(x[0],x[1],x[2])).join('')+`</tbody></table><p class="spnote">Using the newest stats (through ${fmtShort(latestSnap().through)}) and the same rules as the card.</p></div>`;
+  $('spBody').innerHTML=h;
+}
+function setMe(full){ ME=full; try{ full?localStorage.setItem('me',full):localStorage.removeItem('me') }catch(e){} $('meBtn').hidden=!(ME&&ST.players[ME]); const b=$('banner'); if(b) b.classList.toggle('tall',b.children.length>2&&!$('meBtn').hidden); }
 function init(){
   drawBoard();
   const lg=DATA.league||{}; $('league').textContent=[lg.name,lg.season].filter(Boolean).join(' · ')+' ↗'; if(lg.url) $('league').href=lg.url; else $('league').removeAttribute('href');
   const fm=lg.format||{}; document.querySelectorAll('.fmt').forEach(e=>{e.textContent=fm.code||'';e.title=fm.name||'';e.hidden=!fm.code;});
-  if(fm.code) $('fmtRule').textContent=`All 01 games are ${fm.code}: ${fm.name}. No double needed to start or finish.`;
+  if(fm.code) $('fmtRule').textContent=`All 01 games are ${fm.code}: ${fm.name}.`;
   if(DATA.beta&&DATA.beta.on){ $('betaTag').hidden=false; $('betaNote').hidden=false;
-    $('betaNote').textContent=`This is a beta. Handicaps follow the league worksheets, but please double-check anything that looks off and tell ${DATA.beta.contact}. Suggestions welcome too.`; }
+    $('betaNote').textContent=`This is a beta. Please double-check anything that looks off and tell ${DATA.beta.contact}. Suggestions welcome too.`; }
   $('version').textContent=`Bar Card v${VERSION.number}${DATA.beta&&DATA.beta.on?' beta':''} · released ${fmtShort(VERSION.released)}, ${VERSION.released.slice(0,4)}`;
   fillNights(); fillMatchups();
   $('homeTeam').innerHTML=$('awayTeam').innerHTML=TEAMS.map(t=>`<option>${esc(t)}</option>`).join('');
   $('awayTeam').selectedIndex=1;
   setupLineup(); render();
+  setMe(ME&&ST.players[ME]?ME:null);
+  $('meBtn').addEventListener('click',()=>{ if(ME) openStats(ME); });
+  $('spClose').addEventListener('click',closeStats);
+  $('sheet').addEventListener('click',e=>{ if(e.target===$('sheet')) closeStats(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('sheet').hidden) closeStats(); });
+  $('spMe').addEventListener('click',()=>{ const w=$('sheet').dataset.who; setMe(w); openStats(w,$('spCmp').value); });
+  $('spCmp').addEventListener('change',()=>{ openStats($('sheet').dataset.who,$('spCmp').value); });
   document.addEventListener('click',e=>{const h=e.target.closest('a.hint'); if(!h) return; e.preventDefault(); $('rules').open=true; const r=$('optRule'); r.scrollIntoView({behavior:'smooth',block:'center'}); r.classList.add('flash'); setTimeout(()=>r.classList.remove('flash'),1600);});
   document.addEventListener('click',e=>{const b=e.target.closest('button.chartbtn'); if(!b) return; const k=b.dataset.chart; OPEN[k]=!OPEN[k];
     const wrap=b.nextElementSibling; wrap.hidden=!OPEN[k]; b.setAttribute('aria-expanded',OPEN[k]); b.textContent=(OPEN[k]?'Hide ':'Show ')+(k==='spots'?'spot chart':'marks chart');});
@@ -480,7 +675,7 @@ function init(){
     $(id+'save').addEventListener('click',()=>saveEditor(id));
     $(id+'cancel').addEventListener('click',()=>{ $(id+'edit').hidden=true; if($(id).value==='__new'){ $(id).value=$(id).dataset.prev||$(id).options[0].value; } render(); });
     for(const f of ['name','tda','mpr']) $(id+f).addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); saveEditor(id); } });
-    $(id+'stat').addEventListener('click',()=>{ const p=picked(id); if($(id).value.startsWith('new:')){ $(id).dataset.editing=p.name; openEditor(id,p.name); } else if($(id+'stat').classList.contains('missing')){ $(id).value='__new'; $(id).dataset.editing=''; openEditor(id,nm(p.name)); render(); } });
+    $(id+'stat').addEventListener('click',()=>{ const p=picked(id); if($(id+'stat').classList.contains('own')&&ST.players[nm(p.name)]){ openStats(nm(p.name)); return; } if($(id).value.startsWith('new:')){ $(id).dataset.editing=p.name; openEditor(id,p.name); } else if($(id+'stat').classList.contains('missing')){ $(id).value='__new'; $(id).dataset.editing=''; openEditor(id,nm(p.name)); render(); } });
   }
 }
 function applyTheme(t){ if(t) document.documentElement.setAttribute('data-theme',t); else document.documentElement.removeAttribute('data-theme');
