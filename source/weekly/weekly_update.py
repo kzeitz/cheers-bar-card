@@ -41,7 +41,8 @@ TURNS_SCALE = 80       # night score = points / turns * 80
 FLOOR_3DA, FLOOR_MARKS = 25, 0.80
 LEAGUE_3DA = 40.67     # league average 3DA (week 1), fixed for the season
 LEAGUE_MARKS = 1.5458  # league average marks per turn with bull rule (week 1), fixed for the season
-STANDINGS_SHARE = 0.5  # best N nights, N = ceil(team nights x 0.5)
+BEST_NIGHTS = 10      # standing = average of your best 10 nights (all of them until you have 10)
+RANK_MIN_SHARE = 0.5   # ranked once you've played half the league's nights so far, rounded up (any team)
 MAKEUP_DAYS = 10
 
 TOK = re.compile(r'^([SDT])?(\d+|B)(?:x(\d+))?$')
@@ -223,6 +224,7 @@ def score_nights(matches, snapshots, full_to_key):
         else: mu = LEAGUE_MARKS
         a3, am = max(t3, FLOOR_3DA), max(mu, FLOOR_MARKS)
         pts, best = 0.0, None
+        p01 = pcr = pclose = 0.0; scored = []
         for (typ, ts, cur, closing) in v['turns']:
             p, lab = 0.0, ''
             if typ == 'M':
@@ -239,30 +241,37 @@ def score_nights(matches, snapshots, full_to_key):
                     if out: p *= CLOSING
                     lab = ('out ' if out else '') + str(sc)
             pts += p
+            if p > 0:
+                if typ == 'M': pcr += p
+                else: p01 += p
+                if (typ == 'M' and closing) or (typ != 'M' and cur == 0 and isinstance(ts, int) and ts > 0): pclose += p - p / CLOSING
+                scored.append((lab, p))
             if p > 0 and (best is None or p > best[1]): best = (lab, p)
+        top = [[l, js_round(x)] for l, x in sorted(scored, key=lambda z: -z[1])[:3]]
         rows.append({'date': d, 'player': n, 'team': v['team'], 't3': t3, 'mu': mu, 'turns': len(v['turns']),
-                     'score': js_round(pts / len(v['turns']) * TURNS_SCALE), 'best': best[0] if best else '', 'match': v['match']})
+                     'score': js_round(pts / len(v['turns']) * TURNS_SCALE), 'best': best[0] if best else '', 'match': v['match'],
+                     'pts': js_round(pts), 'p01': js_round(p01), 'pcr': js_round(pcr), 'pclose': js_round(pclose), 'nscored': len(scored), 'top': top})
     return rows
 
 def highlights(matches, rows_by_key):
-    t120, m6, outs = defaultdict(list), defaultdict(list), defaultdict(list)
+    """One row per big turn: {'p': player, 't': team, 'v': value shown, 'd': detail, 'n': number for sorting}."""
+    t120, m6, outs = [], [], []
     for m in matches:
         for leg in m['legs']:
             if leg['forfeit']: continue
             for (side, name, ts, cur) in leg['turns']:
+                team = m['home'] if side == 'h' else m['away']
                 if leg['st'] == 'M':
                     k = dc_marks(ts)
-                    if k >= 6: m6[name].append((k, f'{k} ({dart_list(ts)})' if has_dart_detail(ts) else str(k)))
+                    if k >= 6: m6.append({'p': name, 't': team, 'v': f'{k} marks', 'd': dart_list(ts) if has_dart_detail(ts) else '', 'n': k})
                 elif isinstance(ts, int):
-                    if ts >= 120: t120[name].append((ts, str(ts)))
+                    if ts >= 120: t120.append({'p': name, 't': team, 'v': str(ts), 'd': '', 'n': ts})
                     if cur == 0 and ts > 0:
                         avg = rows_by_key.get((m['date'], name), {}).get('t3', 99)
-                        if ts >= 60: outs[name].append((ts, str(ts)))
-                        elif ts >= 2 * avg: outs[name].append((ts, f'{ts} (twice their average)'))
-    def fmt(D):
-        items = sorted(D.items(), key=lambda kv: [-x[0] for x in sorted(kv[1], reverse=True)] + [0])
-        return [n + ' ' + ' and '.join(x[1] for x in sorted(v, key=lambda x: -x[0])) for n, v in items]
-    return {'t120': fmt(t120), 'm6': fmt(m6), 'outs': fmt(outs)}
+                        if ts >= 60: outs.append({'p': name, 't': team, 'v': str(ts), 'd': '', 'n': ts})
+                        elif ts >= 2 * avg: outs.append({'p': name, 't': team, 'v': str(ts), 'd': 'twice their average', 'n': ts})
+    srt = lambda L: sorted(L, key=lambda x: (-x['n'], x['p']))
+    return {'t120': srt(t120), 'm6': srt(m6), 'outs': srt(outs)}
 
 # ------------------------------------------------------------------ report data
 def build_weeks(data, matches, rows, makeups, today, old_weeks):
@@ -273,6 +282,8 @@ def build_weeks(data, matches, rows, makeups, today, old_weeks):
     weeks, summary = [], []
     rounds = sorted(sched)
     team_nights = Counter(); team_legs = Counter(); player_nights = defaultdict(list); fair = defaultdict(list)
+    rostered = {data['full'].get(k, k) for v in data['teams'].values() for k in v}
+    league_nights = 0
     for rnd, date in rounds:
         if date > today: break
         games = sched[(rnd, date)]
@@ -291,6 +302,7 @@ def build_weeks(data, matches, rows, makeups, today, old_weeks):
         if not done:
             if waiting or pending or overdue: summary.append({'w': rnd, 'date': date, 'pending': pending, 'waiting': waiting, 'overdue': overdue})
             break
+        league_nights += 1
         for m in done:
             team_nights[m['home']] += 1; team_nights[m['away']] += 1
             team_legs[m['home']] += m['home_legs']; team_legs[m['away']] += m['away_legs']
@@ -303,9 +315,11 @@ def build_weeks(data, matches, rows, makeups, today, old_weeks):
             player_nights[r['player']].append((r['score'], r['team'])); fair['weak' if r['t3'] < 36 else 'mid' if r['t3'] < 45 else 'strong'].append(r['score'])
         st = []
         for p, lst in player_nights.items():
-            team = lst[-1][1]; n = math.ceil(team_nights[team] * STANDINGS_SHARE)
-            sc = sorted((s for s, _ in lst), reverse=True)
-            st.append({'p': p, 't': team, 'np': len(lst), 'n': n, 'v': js_round(sum(sc[:n]) / n) if len(sc) >= n and n else None})
+            team = lst[-1][1]; need = math.ceil(league_nights * RANK_MIN_SHARE)
+            sc = sorted((s for s, _ in lst), reverse=True); n = min(len(sc), BEST_NIGHTS)
+            row = {'p': p, 't': team, 'np': len(lst), 'n': n, 'm': need, 'v': js_round(sum(sc[:n]) / n) if len(sc) >= need and n else None}
+            if p not in rostered: row.update({'sub': True, 'teams': len({t for _, t in lst})})   # nights count for whichever team they subbed for
+            st.append(row)
         st.sort(key=lambda s: (s['v'] is None, -(s['v'] or 0), s['p']))
         teams = sorted([{'t': t, 'l': team_legs[t], 'n': team_nights[t]} for t in team_nights], key=lambda x: (-x['l'], x['t']))
         old = next((o for o in old_weeks if o['w'] == rnd), {})
@@ -319,6 +333,69 @@ def build_weeks(data, matches, rows, makeups, today, old_weeks):
                       'audit': audit, 'bye': ', '.join(bye)})
         summary.append({'w': rnd, 'date': date, 'pending': pending, 'waiting': waiting, 'overdue': overdue})
     return weeks, summary
+
+# ------------------------------------------------------------------ Bar Card stats
+def player_stats(data, matches, rows, weeks):
+    """Small per-player summary for the Bar Card: rank, nights, week-by-week averages, highlights, head-to-head legs."""
+    full = data['full']; wk_of = {W['date']: W['w'] for W in weeks}
+    snaps = sorted(data['snapshots'], key=lambda s: s['through'])
+    def avg(v): return (r2(v[1] / v[0] * 3) if v[0] else None, r2(v[4] / v[3] * 3) if v[3] else None)
+    names = sorted({r['player'] for r in rows} | {full[k] for s in snaps for k in s['players'] if k in full})
+    idx = {n: i for i, n in enumerate(names)}
+    P = {}
+    for n in names:
+        key = next((k for k, v in full.items() if v == n), None)
+        trend, prev = [], [0] * 6
+        for s in snaps:
+            cur = s['players'].get(key, [0] * 6)
+            night = [c - p for c, p in zip(cur, prev)]
+            if any(cur):
+                nt, nm = avg(night); ct, cm = avg(cur)
+                trend.append([s['nights'], nt, nm, ct, cm])
+            prev = cur
+        P[n] = {'trend': trend, 'nights': [], 'hl': {'t120': [], 'm6': [], 'outs': []}}
+    # Player of the Week nights and cricket average with the bull rule
+    adj = defaultdict(lambda: [0, 0])
+    for m in matches:
+        for leg in m['legs']:
+            if leg['forfeit'] or leg['st'] != 'M': continue
+            for (side, name, ts, cur) in leg['turns']:
+                adj[name][0] += potw_marks(ts); adj[name][1] += 1
+    for r in rows:
+        if r['date'] not in wk_of: continue
+        W = next(x for x in weeks if x['date'] == r['date'])
+        rank = 1 + sum(1 for x in W['nights'] if x['s'] > r['score'])
+        P[r['player']]['nights'].append({'w': wk_of[r['date']], 's': r['score'], 'rk': rank, 'of': len(W['nights']), 'b': r['best'],
+                                         't3': r['t3'], 'mu': round(r['mu'], 2), 'turns': r['turns'], 'pts': r['pts'], 'p01': r['p01'],
+                                         'pcr': r['pcr'], 'pclose': r['pclose'], 'n': r['nscored'], 'top': r['top'], 'team': r['team']})
+    for n, (mk, t) in adj.items():
+        if n in P and t: P[n]['adj'] = round(mk / t, 2)
+    # highlights and head-to-head legs
+    legs = []
+    for m in matches:
+        if m['date'] not in wk_of: continue
+        w = wk_of[m['date']]
+        for leg in m['legs']:
+            if leg['forfeit']: continue
+            h = [idx[x] for x in leg['home']['players'] if x in idx]; a = [idx[x] for x in leg['away']['players'] if x in idx]
+            if h and a: legs.append([w, 'C' if leg['st'] == 'M' else leg['game'].split()[0], h, a, 0 if leg['home']['win'] else 1])
+            for (side, name, ts, cur) in leg['turns']:
+                if name not in P: continue
+                H = P[name]['hl']
+                if leg['st'] == 'M':
+                    k = dc_marks(ts)
+                    if k >= 6: H['m6'].append([w, f'{k} marks', dart_list(ts) if has_dart_detail(ts) else ''])
+                elif isinstance(ts, int):
+                    if ts >= 120: H['t120'].append([w, str(ts), ''])
+                    if cur == 0 and ts >= 60: H['outs'].append([w, str(ts), ''])
+    # season standing and rank from the latest week
+    if weeks:
+        st = weeks[-1]['standings']; ranked = [x for x in st if x['v'] is not None]
+        for x in st:
+            if x['p'] in P:
+                P[x['p']].update({'team': x['t'], 'sub': x.get('sub', False), 'teams': x.get('teams', 1), 'v': x['v'], 'np': x['np'], 'N': x['n'], 'M': x['m'],
+                                  'rank': (1 + sum(1 for y in ranked if y['v'] > x['v'])) if x['v'] is not None else None, 'of': len(ranked)})
+    return {'asof': weeks[-1]['w'] if weeks else 0, 'names': names, 'players': P, 'legs': legs}
 
 # ------------------------------------------------------------------ main
 def main():
@@ -408,6 +485,9 @@ def main():
         for r in sorted([r for r in rows if r['date'] in wk_of], key=lambda r: (r['date'], -r['score'], r['player'])):
             w.writerow([wk_of[r['date']], r['date'], r['player'], r['team'], f"{r['t3']:.2f}", f"{r['mu']:.2f}", r['turns'], r['score'], r['best']])
 
+    # per-player stats for the Bar Card (Your stats / Compare)
+    data['stats'] = player_stats(data, matches, rows, weeks)
+
     # card data
     pend = [f"Week {s['w']}: {p}" for s in wsum for p in s['pending'] + s['overdue']]
     data['pending'] = pend
@@ -423,7 +503,7 @@ def main():
                'Top 5: ' + ' · '.join(f"{i + 1}. {x['p']} {x['s']:,}" for i, x in enumerate(top5)), '']
         H = L['hl']
         for lab, k in (('120+', 't120'), ('6+ marks', 'm6'), ('Checkouts', 'outs')):
-            if H[k]: msg.append(f'{lab}: ' + ' · '.join(H[k]))
+            if H[k]: msg.append(f'{lab}: ' + ' · '.join(x['p'] + ' ' + x['v'] + (f" ({x['d']})" if x['d'] else '') for x in H[k]))
         if prov: msg += ['', 'Still to play: ' + '; '.join(L['pending']) + '. Player of the Week is provisional until then.']
         for W in weeks[:-1]:
             if W.get('updated') and W['updated'].startswith('Updated ' + a.today): msg += ['', f"Week {W['w']} Player of the Week updated: {W['updated'].split(': ', 1)[1]}."]
