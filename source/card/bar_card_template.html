@@ -54,6 +54,7 @@ select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible,b
 .side{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.12em;border-radius:5px;padding:1px 7px;margin-bottom:3px;color:#fff}
 .home-s{background:var(--green)} .away-s{background:var(--red)}
 .teamhead{font-family:var(--display);font-weight:700;font-size:24px;line-height:1.1;margin:0 0 8px}
+.swapbtn{display:block;margin:6px 0 0 auto;font-family:var(--body);font-size:12px;font-weight:600;color:var(--num);background:transparent;border:1px solid var(--line);border-radius:999px;padding:3px 10px;cursor:pointer}
 .note{font-size:12.5px;color:var(--muted)}
 .warn{font-size:13px;color:var(--amber);background:var(--amber-bg);border-radius:8px;padding:8px 10px}
 .boardline{font-size:14px;color:var(--muted)} .boardline b{color:var(--fg);font-family:var(--display);font-size:20px;font-weight:700}
@@ -201,20 +202,22 @@ table.rt tr.grp:first-child td{padding-top:2px}
 
   <section class="panel" aria-labelledby="h-lineup">
     <h2 id="h-lineup">Lineup tonight</h2>
-    <p class="note" style="margin:0">Captains set Player 1 and Player 2. That order decides the singles. Pick a sub if someone is out, or "New player…" to add one with their 3DA and MPR.</p>
+    <p class="note" style="margin:0">Captains set Player 1 and Player 2. That order decides the singles; tap ⇅ Swap to switch them. Pick a sub if someone is out, or "New player…" to add one with their 3DA and MPR.</p>
     <div class="grid2">
       <div>
         <span class="side home-s">HOME</span><p class="teamhead home-c ell" id="homeName">Home</p>
         <label for="h1">Player 1</label><select id="h1"></select>
         <div class="newp" id="h1edit" hidden><input type="text" id="h1name" placeholder="Player's name" autocomplete="off"><div class="nrow"><input type="text" id="h1tda" inputmode="decimal" placeholder="3DA"><input type="text" id="h1mpr" inputmode="decimal" placeholder="MPR"></div><div class="nrow"><button type="button" class="nsave" id="h1save">Save player</button><button type="button" class="ncancel" id="h1cancel">Cancel</button></div><div class="note">3DA 10–100 · MPR 0.10–6.00</div><div class="nerr" id="h1err" hidden></div></div><button type="button" class="pstat" id="h1stat"></button>
-        <label for="h2" style="margin-top:8px">Player 2</label><select id="h2"></select>
+        <button type="button" class="swapbtn" id="hswap" aria-label="Swap home Player 1 and Player 2">⇅ Swap</button>
+        <label for="h2" style="margin-top:2px">Player 2</label><select id="h2"></select>
         <div class="newp" id="h2edit" hidden><input type="text" id="h2name" placeholder="Player's name" autocomplete="off"><div class="nrow"><input type="text" id="h2tda" inputmode="decimal" placeholder="3DA"><input type="text" id="h2mpr" inputmode="decimal" placeholder="MPR"></div><div class="nrow"><button type="button" class="nsave" id="h2save">Save player</button><button type="button" class="ncancel" id="h2cancel">Cancel</button></div><div class="note">3DA 10–100 · MPR 0.10–6.00</div><div class="nerr" id="h2err" hidden></div></div><button type="button" class="pstat" id="h2stat"></button>
       </div>
       <div>
         <span class="side away-s">AWAY</span><p class="teamhead away-c ell" id="awayName">Away</p>
         <label for="a1">Player 1</label><select id="a1"></select>
         <div class="newp" id="a1edit" hidden><input type="text" id="a1name" placeholder="Player's name" autocomplete="off"><div class="nrow"><input type="text" id="a1tda" inputmode="decimal" placeholder="3DA"><input type="text" id="a1mpr" inputmode="decimal" placeholder="MPR"></div><div class="nrow"><button type="button" class="nsave" id="a1save">Save player</button><button type="button" class="ncancel" id="a1cancel">Cancel</button></div><div class="note">3DA 10–100 · MPR 0.10–6.00</div><div class="nerr" id="a1err" hidden></div></div><button type="button" class="pstat" id="a1stat"></button>
-        <label for="a2" style="margin-top:8px">Player 2</label><select id="a2"></select>
+        <button type="button" class="swapbtn" id="aswap" aria-label="Swap away Player 1 and Player 2">⇅ Swap</button>
+        <label for="a2" style="margin-top:2px">Player 2</label><select id="a2"></select>
         <div class="newp" id="a2edit" hidden><input type="text" id="a2name" placeholder="Player's name" autocomplete="off"><div class="nrow"><input type="text" id="a2tda" inputmode="decimal" placeholder="3DA"><input type="text" id="a2mpr" inputmode="decimal" placeholder="MPR"></div><div class="nrow"><button type="button" class="nsave" id="a2save">Save player</button><button type="button" class="ncancel" id="a2cancel">Cancel</button></div><div class="note">3DA 10–100 · MPR 0.10–6.00</div><div class="nerr" id="a2err" hidden></div></div><button type="button" class="pstat" id="a2stat"></button>
       </div>
     </div>
@@ -279,7 +282,7 @@ table.rt tr.grp:first-child td{padding-top:2px}
 
 <script>
 const DATA = /*DATA*/;
-const VERSION = {number:'0.10.0', released:'2026-11-28'};  // bump on each release
+const VERSION = {number:'0.10.1', released:'2026-12-02'};  // bump on each release
 
 /* ---------- pure calculation (tested against the workbook) ---------- */
 function percentile(vals, p){
@@ -397,6 +400,11 @@ function refreshOptions(){
   for(const [id,team] of [['h1',home],['h2',home],['a1',away],['a2',away]]){
     const keep=(!$(id+'edit').hidden&&$(id).value==='__new')?'__new':($(id).dataset.prev||$(id).value); $(id).innerHTML=teamOptions(team); $(id).value=keep; if(!$(id).value) $(id).value=DATA.teams[team][0];
   }
+}
+function swapSide(s){
+  for(const id of [s+'1',s+'2']) if(!$(id+'edit').hidden){ $(id+'edit').hidden=true; if($(id).value==='__new') $(id).value=$(id).dataset.prev||$(id).options[0].value; }
+  const a=$(s+'1'), b=$(s+'2'), va=a.value, vb=b.value;
+  a.value=vb; b.value=va; a.dataset.prev=vb; b.dataset.prev=va; render();
 }
 function openEditor(id, name){
   const e=NEWP[name];
@@ -670,6 +678,7 @@ function init(){
   $('matchup').addEventListener('change',()=>{toggleCustom();setupLineup();render();
     const [h,a]=currentTeams(); try{const mine=localStorage.getItem('myTeam'); if(!mine||(mine!==h&&mine!==a)) localStorage.setItem('myTeam',h)}catch(e){}});
   for(const id of ['homeTeam','awayTeam']) $(id).addEventListener('change',()=>{setupLineup();render()});
+  $('hswap').addEventListener('click',()=>swapSide('h')); $('aswap').addEventListener('click',()=>swapSide('a'));
   for(const id of PIDS){
     $(id).addEventListener('change',()=>{ if($(id).value==='__new'){ $(id).dataset.editing=''; openEditor(id,''); } else { $(id).dataset.prev=$(id).value; $(id+'edit').hidden=true; } render(); });
     $(id+'save').addEventListener('click',()=>saveEditor(id));
