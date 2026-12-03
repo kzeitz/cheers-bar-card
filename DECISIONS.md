@@ -56,7 +56,7 @@ Cricket and 501 use the same calculation: 501 states it as a new starting score,
 - **01:** a 13 average against a 20 in 301 singles starts at 196. 301 × 13 ÷ 20 = **195.7 → 196**, exactly.
 - **Placing marks:** the lower team "can place marks anywhere on their side of the game but are limited to two marks per number", the same as our rule.
 
-The NDA, the other large US league body, publishes the same 01 rule as a formula: starting score = X01 × (lower ÷ higher average). Its cricket "Spot Marks" chart gives 1 to 14 marks. The Pre-Match worksheet charts (25 points per 3.0 of 3DA gap; 1 mark per 0.50 of MPR gap) don't match either system, and we couldn't find where they came from.
+The NDA, the other large US league body, publishes the same 01 rule as a formula: starting score = X01 × (lower ÷ higher average). Its cricket "Spot Marks" chart gives 1 to 14 marks. The Pre-Match worksheet (used the first two weeks of the season) charts (25 points per 3.0 of 3DA gap; 1 mark per 0.50 of MPR gap) don't match either system, and we couldn't find where they came from.
 
 | | ADA Neutralizer® | NDA | This league |
 |---|---|---|---|
