@@ -7,7 +7,7 @@ The Bar Card and the league Google Sheet follow the rules below. **Everything he
 
 > **Please weigh in before Monday, Nov 30.** Any handicap changes need to be decided before that night so every match is played under the same rules. Send your questions or comments to Beth or Karlton.
 
-_Last updated: 28 Nov 2026 (makeup matches: provisional Player of the Week, 10-day deadline; Player of the Week scoring fix, weeks 1 and 2 corrected; closing turns count double; standings average your best 10 nights; one handicap rule for every game)_
+_Last updated: 28 Nov 2026 (makeup matches: provisional Player of the Week, 10-day deadline; Player of the Week scoring fix, weeks 1 and 2 corrected; closing turns count double; standings average your best 10 nights; one handicap rule for every game; 3 Dec: why one big turn doesn't win Player of the Week)_
 
 ## Starting rules (all open to discussion)
 
@@ -184,6 +184,19 @@ What each factor does:
 - **Divide by the number of turns you threw, then multiply by 80 turns** (a typical night). Lower-average teams' legs run longer, so their players throw more turns (90–112 a night in weeks 1 and 2, against 61–91 for higher-average players). Scoring per turn means more turns don't mean more chances.
 - **Long legs at the top work the same way.** If two higher-average teams get into a cricket points battle and the leg runs long, the extra turns don't give them extra chances either: everyone is scored per turn thrown.
 - **Highest night score wins Player of the Week.**
+
+#### Why didn't my 180 win?
+
+A big turn always earns points, but Player of the Week is about the whole night, and one turn is one of the 60 to 110 you throw. A night of steady above-average turns usually beats one great turn.
+
+**Josh Bieber, week 2 (Nov 23):**
+- His 180 earned **107 points**, more than any turn Sierra Rensch threw that night.
+- His 3DA of 52.74 is the league's highest, so the bar for every other turn is high too. 30 of his 74 turns beat his average, for 703 points: 703 ÷ 74 × 80 = **760**, 12th of 20.
+- Sierra Rensch's best turn was worth 99 points, but 36 of her 61 turns beat her average, for 963 points: 963 ÷ 61 × 80 = **1,263**, Player of the Week.
+
+**Larry Shattuck, week 3 (Nov 30):** his 140 and 125 earned 164 of his 858 points (858 ÷ 63 × 80 = 1,090, 5th). Mary Mejeur won with 1,299: 40 of her 78 turns beat her average, including several 4- and 5-mark rounds worth over 90 points each.
+
+Big turns still get their shout-out in the weekly Highlights. Every player's stats panel on the Bar Card shows how their last night was scored, turn by turn.
 
 **Which average is used:** your average from the weeks before that night, so a hot night doesn't lower its own score. In week 1, or a player's first night, there is nothing earlier, so that night's own stats are used. Averages below 25 in 01 or 0.80 marks in cricket are treated as 25 and 0.80, so one very low average can't produce huge points.
 
