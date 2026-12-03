@@ -273,6 +273,31 @@ def highlights(matches, rows_by_key):
     srt = lambda L: sorted(L, key=lambda x: (-x['n'], x['p']))
     return {'t120': srt(t120), 'm6': srt(m6), 'outs': srt(outs)}
 
+# ------------------------------------------------------------------ handicap audit details
+def audit_misses(path):
+    """The games an audit report marks as different, in plain words for the report and the pull request."""
+    out, match, home, away = [], '', '', ''
+    for line in open(path, encoding='utf-8'):
+        h = re.match(r'^### (.+?) \(home\) v (.+?)\s*$', line)
+        if h: home, away = h.group(1), h.group(2); match = f'{home} v {away}'; continue
+        c = [x.strip() for x in line.strip().strip('|').split('|')]
+        if len(c) < 5 or '✗' not in c[4]: continue
+        gm = re.match(r'^(\d+)\s+(\S+)', c[0]); n, typ = (gm.group(1), gm.group(2)) if gm else ('', c[0])
+        hp, _, ap = c[1].partition(' v ')
+        singles = '&' not in hp
+        kind = 'cricket' if typ == 'Cricket' else f"{typ} {'singles' if singles else 'doubles'}"
+        hn, an = (hp, ap) if singles else (home, away)
+        def say(v):
+            v = v.strip()
+            if v == 'none': return 'no handicap'
+            m = re.match(r'^Starting score:\s*(\d+)-(\d+)$', v)
+            if m: return f'{hn} {m.group(1)}, {an} {m.group(2)}'
+            m = re.match(r'^(Home|Away) handicap:\s*(\d+)M$', v)
+            if m: return f"{home if m.group(1) == 'Home' else away} {m.group(2)} free mark{'s' if m.group(2) != '1' else ''}"
+            return v
+        out.append({'m': match, 'g': f'Game {n}, {kind}: {c[1]}', 'e': say(c[2]), 'c': say(c[3])})
+    return out
+
 # ------------------------------------------------------------------ report data
 def build_weeks(data, matches, rows, makeups, today, old_weeks):
     sched = defaultdict(list)
@@ -455,8 +480,15 @@ def main():
         open(P('reports', f"audit_{W['date']}.md"), 'w', encoding='utf-8').write(out)
         mt = re.search(r'\*\*(\d+) correct, (\d+) different, (\d+) not checkable\.\*\*', out)
         ok, bad, skip = map(int, mt.groups())
-        W['audit'] = (f'{ok} of {ok + bad} handicaps we could check matched the Bar Card rules' + (f'; {bad} differed (see the audit report).' if bad else '.')
+        W['audit'] = (f'{ok} of {ok + bad} handicaps we could check matched the Bar Card rules' + (f'; {bad} differed (listed below).' if bad else '.')
                       + (f' {skip} couldn\'t be checked (no league stats yet).' if skip else ''))
+
+    # which games differed, from each week's audit report (shown on the report and in the pull request)
+    for W in weeks:
+        af = P('reports', f"audit_{W['date']}.md")
+        if os.path.exists(af):
+            W['ax'] = audit_misses(af); W['af'] = f"reports/audit_{W['date']}.md"
+            W['audit'] = W['audit'].replace('(see the audit report)', '(listed below)')
 
     # Player of the Week history: say so when a provisional week's winner changes
     stf = P('source', 'data', 'potw_state.json')
@@ -520,6 +552,7 @@ def main():
         S.append(f"**Week {L['w']} ({L['date']}) Player of the Week{' (provisional)' if L['status'] == 'provisional' else ''}: {L['nights'][0]['p']} {L['nights'][0]['s']:,}**")
         S.append('Top 5: ' + ' · '.join(f"{x['p']} {x['s']:,}" for x in L['nights'][:5]))
         S.append('Handicap check: ' + (L['audit'] or 'n/a'))
+        if L.get('ax'): S.append('\n'.join(f"- **{x['m']}**, {x['g']}. Entered: {x['e']}. Card: {x['c']}." for x in L['ax']))
         F = L['fair']; S.append(f"Fair play check (lower/middle/higher): {F['weak'][0]} / {F['mid'][0]} / {F['strong'][0]}")
     S += notes
     S.append(f"New matches read this run: {len(new)}")
