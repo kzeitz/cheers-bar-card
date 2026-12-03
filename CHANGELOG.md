@@ -4,6 +4,11 @@ Every release of the Bar Card, newest first. The version is shown at the bottom 
 
 To release: bump `VERSION` in `source/card/bar_card_template.html`, add an entry here, and use the version in the commit message.
 
+## v0.10.1 beta – 2 Dec 2026
+- **Swap button:** "⇅ Swap" between Player 1 and Player 2 on each side switches them, so the singles order is easy to fix. Works with subs and new players.
+- **Report:** the handicap check lists the games whose entered handicaps differed from the card, with a link to the full audit. The weekly pull request lists them too.
+- No change to handicaps.
+
 ## v0.10.0 beta – 28 Nov 2026
 - **Your stats:** tap any player's stat line for their panel: handicap numbers with trend arrows, week by week, Player of the Week standing and how the last score was worked out, highlights.
 - **This is me / My stats:** remember yourself on your phone; a My stats button appears in the stats panel at the top.
