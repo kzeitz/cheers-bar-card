@@ -1,0 +1,49 @@
+{
+ "_note": "Team rosters: captain (Player 1 default) first, then the other regular. Keys match data.json \"full\". Edit here when a captain or roster changes.",
+ "teams": {
+  "180 Proof": [
+   "Zeitz, K",
+   "Dirks, J"
+  ],
+  "2 Nips 1 Tip": [
+   "Cordrey, S",
+   "Rensch, S"
+  ],
+  "Dart Chocolate": [
+   "Jallah, K",
+   "Nelson, P"
+  ],
+  "Darts & Recreation": [
+   "Shaw, L",
+   "Chavez, J"
+  ],
+  "Diverted Flights": [
+   "Bieber, T",
+   "Bieber, J"
+  ],
+  "Granny's Bananas": [
+   "Shattuck, L",
+   "Lindholm, H"
+  ],
+  "Love at First Flight": [
+   "Mejeur, S",
+   "Mejeur, M"
+  ],
+  "One Hit Wonders": [
+   "Baluja, L",
+   "Shaw, J"
+  ],
+  "Savages Vol 2": [
+   "Larson, D",
+   "Guerrero, B"
+  ],
+  "The Dartly Couple": [
+   "Rosenbach, K",
+   "Rosenbach, A"
+  ],
+  "Total Bulls Hit": [
+   "Meyer, M",
+   "Lapthorne, A"
+  ]
+ }
+}
