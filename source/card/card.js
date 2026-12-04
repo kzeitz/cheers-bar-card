@@ -259,7 +259,7 @@ function renderSingle(full){
   }
   const H=P.hl||{}; const groups=[['120+ turns',H.t120],['6+ mark rounds',H.m6],['Checkouts 60+',H.outs]].filter(x=>x[1]&&x[1].length);
   if(groups.length) h+=`<div class="sp"><h3>Highlights</h3><table class="rt"><tbody>`+groups.map(([l,v])=>`<tr class="grp"><td colspan="2">${l}</td></tr>`+v.map(x=>rowT(`Week ${x[0]}`,esc(x[2]||''),esc(x[1]))).join('')).join('')+`</tbody></table></div>`;
-  h+=`<a class="btnlink" href="report/?w=${ST.asof}">Open the weekly report</a>`;
+  h+=`<a class="btnlink ghost" href="report/?w=${ST.asof}"><svg class="gsvg" viewBox="0 0 64 64" aria-hidden="true"><path d="M18 8h28v14c0 9-6 16-14 16s-14-7-14-16z" fill="#d4a72c"/><path d="M18 12H10v4c0 7 5 12 11 12M46 12h8v4c0 7-5 12-11 12" fill="none" stroke="#d4a72c" stroke-width="3.5"/><rect x="28" y="37" width="8" height="10" fill="#b8901f"/><rect x="19" y="47" width="26" height="8" rx="2" fill="#8a6d17"/><path d="M32 13l2.5 5.1 5.6.8-4 3.9 1 5.6-5.1-2.7-5 2.7 1-5.6-4.1-3.9 5.6-.8z" fill="#fff4c8"/></svg><span class="gt">Weekly report</span><span class="gs">Player of the Week, MVP standings, highlights</span></a>`;
   $('spBody').innerHTML=h;
 }
 function h2h(A,B){ const ia=ST.names.indexOf(A), ib=ST.names.indexOf(B); const r={s:[0,0],d:[0,0]};
