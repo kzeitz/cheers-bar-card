@@ -286,7 +286,7 @@ table.rt tr.grp:first-child td{padding-top:2px}
 
 <script>
 const DATA = /*DATA*/;
-const VERSION = {number:'0.10.2', released:'2026-12-03'};  // bump on each release
+const VERSION = {number:'0.10.3', released:'2026-12-04'};  // bump on each release
 
 /* ---------- pure calculation (tested against the workbook) ---------- */
 function percentile(vals, p){
@@ -541,7 +541,7 @@ function arrow(cur,prev,step){ if(cur==null||prev==null) return ''; const d=cur-
   return `<span class="arr ${d>0?'up':'dn'}" title="change since last week">${d>0?'▲':'▼'}${Math.abs(d).toFixed(step<0.05?2:1)}</span>`; }
 function trendArrows(P){ const t=P.trend||[]; const a=t[t.length-1], b=t[t.length-2];
   return {tda:a&&b?arrow(a[3],b[3],0.1):'', mpr:a&&b?arrow(a[4],b[4],0.01):''}; }
-function rankTxt(P){ return P.rank?`${ord(P.rank)} of ${P.of}`:(P.M?`not ranked yet (needs ${P.M} night${P.M===1?'':'s'})`:'not ranked yet'); }
+function rankTxt(P){ if(P.sub) return 'not ranked (subs aren\'t ranked for MVP)'; return P.rank?`${ord(P.rank)} of ${P.of}`:(P.M?`not ranked yet (needs ${P.M} night${P.M===1?'':'s'})`:'not ranked yet'); }
 function hlCount(P,k){ return (P.hl&&P.hl[k]||[]).length; }
 function bestNight(P){ return (P.nights||[]).reduce((m,x)=>!m||x.s>m.s?x:m,null); }
 function lastNight(P){ const n=P.nights||[]; return n[n.length-1]||null; }
@@ -565,7 +565,7 @@ function closeStats(){ $('sheet').hidden=true; document.body.style.overflow=''; 
 function rowT(main,sub,val,cls){ return `<tr><td>${main}${sub?`<span class="sub">${sub}</span>`:''}</td><td class="r sc ${cls||''}">${val}</td></tr>`; }
 function renderSingle(full){
   const P=ST.players[full], now=nowStats(full), ar=trendArrows(P), snap=latestSnap();
-  $('spName').textContent=full; const tl=P.sub?(P.teams>1?`Sub for ${P.teams} teams`:`Sub · ${P.team}`):(P.team||''); $('spSub').textContent=`${tl}${tl?' · ':''}Season rank: ${rankTxt(P)}`;
+  $('spName').textContent=full; const tl=P.sub?(P.teams>1?`Sub for ${P.teams} teams`:`Sub · ${P.team}`):(P.team||''); $('spSub').textContent=`${tl}${tl?' · ':''}MVP rank: ${rankTxt(P)}`;
   const L=lastNight(P), B=bestNight(P), first=full.split(' ')[0];
   let h='';
   h+=`<div class="sp"><h3>Handicap numbers</h3>`+(now?`<table class="rt"><tbody>`+
@@ -581,11 +581,12 @@ function renderSingle(full){
     const N=P.N||1, np=(P.nights||[]).length, M=P.M||1;
     const counted=[...P.nights].sort((a,b)=>b.s-a.s).slice(0,N).map(x=>x.w);
     let why;
-    if(P.v==null) why=`You're ranked once you've played ${M} night${M===1?'':'s'} (half the league's nights so far, rounded up); you have ${np}.${P.sub?' As a sub, every night counts, whichever team you play for.':''}`;
+    if(P.sub) why=`Subs can win Player of the Week but aren't ranked in the Most Valuable Player standings, however many nights they play. This is the average of ${np<=10?(np===1?'your 1 night':'your '+np+' nights'):'your best 10 of '+np+' nights'}.`;
+    else if(P.v==null) why=`You're ranked once you've played ${M} night${M===1?'':'s'} (half the league's nights so far, rounded up); you have ${np}.`;
     else if(np<=10) why=`Your standing is the average of ${np===1?'your 1 night':np===2?'both your nights':'all '+np+' of your nights'} so far. Once you've played more than 10, only your best 10 count${np>1?' (marked ✓)':''}.`;
     else why=`Average of your best 10 of ${np} nights, marked ✓ below.`;
     h+=`<div class="sp"><h3>Player of the Week</h3>`+
-      `<div class="heroline"><span class="score">${P.v!=null?P.v.toLocaleString():'–'}</span><div class="what">Season standing${P.rank?` · ${ord(P.rank)} of ${P.of}`:''}<span class="sub">Best night ${B.s.toLocaleString()} (week ${B.w}) · this week ${L.s.toLocaleString()}</span></div></div>`+
+      `<div class="heroline"><span class="score">${P.v!=null?P.v.toLocaleString():'–'}</span><div class="what">${P.sub?'Sub average':'MVP standing'}${P.rank?` · ${ord(P.rank)} of ${P.of}`:''}<span class="sub">Best night ${B.s.toLocaleString()} (week ${B.w}) · this week ${L.s.toLocaleString()}</span></div></div>`+
       `<p class="spnote">${why}</p>`+
       `<table class="rt"><thead><tr><th></th><th>Night</th><th class="r">Score</th></tr></thead><tbody>`+
       [...P.nights].reverse().map(x=>`<tr><td class="rk">${x.w}</td><td>Week ${x.w}<span class="sub">${ord(x.rk)} of ${x.of} · best: ${esc(x.b)}</span></td><td class="r sc">${x.s.toLocaleString()}${counted.includes(x.w)&&P.v!=null?'<span class="counts">✓</span>':''}</td></tr>`).join('')+
@@ -631,7 +632,7 @@ function renderCompare(A,B){
     return `<tr><td>${label}</td><td class="r sc ${ok&&!aw?'dim':''}">${va}</td><td class="r sc ${ok&&!bw?'dim':''}">${vb}</td></tr>`; };
   const n0=v=>v!=null?v.toLocaleString():'–';
   let h=`<div class="sp"><table class="rt"><thead><tr><th></th><th class="r">${esc(fa)}</th><th class="r">${esc(fb)}</th></tr></thead><tbody>`+
-    row('Season rank',PA.rank?ord(PA.rank):'–',PB.rank?ord(PB.rank):'–',PA.rank,PB.rank,false)+
+    row('MVP rank',PA.rank?ord(PA.rank):'–',PB.rank?ord(PB.rank):'–',PA.rank,PB.rank,false)+
     row('Standing',n0(PA.v),n0(PB.v),PA.v,PB.v,true)+
     row(`Last night`,LA?n0(LA.s):'–',LB?n0(LB.s):'–',LA&&LA.s,LB&&LB.s,true)+
     row('Best night',BA?n0(BA.s):'–',BB?n0(BB.s):'–',BA&&BA.s,BB&&BB.s,true)+
