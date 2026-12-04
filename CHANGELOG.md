@@ -4,6 +4,10 @@ Every release of the Bar Card, newest first. The version is shown at the bottom 
 
 To release: bump `VERSION` in `source/card/bar_card_template.html`, add an entry here, and use the version in the commit message.
 
+## v0.10.5 beta – 4 Dec 2026
+- **Look:** the "Weekly report" button in the stats panel matches the card's (trophy graphic), and the report's "Bar Card" button has the faded dartboard.
+- No change to handicaps.
+
 ## v0.10.4 beta – 4 Dec 2026
 - **Look:** the Weekly report and DartConnect buttons have a title, a short description and a faded graphic (a trophy; a calendar with a dart), like the Player of the Week panel. The header dartboard on the card and the report is faded the same way.
 - No change to handicaps.
