@@ -528,7 +528,7 @@ def main():
         w = csv.writer(f, lineterminator='\n')
         w.writerow(['Week', 'Date', 'Player', 'Team', '3DA going in', 'Legs won', 'Turns', 'Night score', 'Best turn'])
         for r in sorted([r for r in rows if r['date'] in wk_of], key=lambda r: (r['date'], -r['score'], r['player'])):
-            w.writerow([wk_of[r['date']], r['date'], r['player'], r['team'], f"{r['t3']:.2f}", f"{r['won']}/{r['legs']}", r['turns'], r['score'], r['best']])
+            w.writerow([wk_of[r['date']], r['date'], r['player'], r['team'], f"{r['t3']:.2f}", f"{r['won']} of {r['legs']}", r['turns'], r['score'], r['best']])
 
     # per-player stats for the Bar Card (Your stats / Compare)
     data['stats'] = player_stats(data, matches, rows, weeks)
