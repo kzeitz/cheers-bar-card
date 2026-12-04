@@ -4,6 +4,9 @@ Every release of the Bar Card, newest first. The version is shown at the bottom 
 
 To release: bump `VERSION` in `source/card/bar_card_template.html`, add an entry here, and use the version in the commit message.
 
+## Source split – 4 Dec 2026
+- The card's styles and scripts moved to `card.css` and `card.js`, rosters to `card/teams.json`, and the report's data to `report/weeks.json` (page: `report_template.html`). `build_card.py` puts them back together, so the live pages are unchanged. Smaller files make each update quicker.
+
 ## v0.10.3 beta – 4 Dec 2026
 - **Most Valuable Player Season Standings:** the season standings have a new name; weekly winners are still Player of the Week.
 - **Subs aren't ranked** in the MVP standings, however many nights they play. They can still win Player of the Week. The weekly report lists their averages under Subs, the card's stats panel says "not ranked (subs aren't ranked for MVP)", and the Sheet's Season Ranking tab shows them in a separate Subs list.
