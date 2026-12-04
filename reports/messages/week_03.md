@@ -1,8 +1,8 @@
 Subject: Week 3 results – Player of the Week (provisional)
 
-Player of the Week (provisional): **Mary Mejeur** (Love at First Flight) with 1,299, best turn 5 marks (T18, SB).
+Player of the Week (provisional): **Larry Shattuck** (Granny's Bananas) with 415, best turn 140.
 
-Top 5: 1. Mary Mejeur 1,299 · 2. Donna Larson 1,205 · 3. Alicia Rosenbach 1,182 · 4. Billy Guerrero 1,166 · 5. Larry Shattuck 1,090
+Top 5: 1. Larry Shattuck 415 · 2. April Lapthorne 404 · 3. Donna Larson 388 · 4. Mary Mejeur 386 · 5. Billy Guerrero 377
 
 120+: Larry Shattuck 140 · April Lapthorne 132 · Larry Shattuck 125 · Matthew Meyer 125
 6+ marks: Matthew Meyer 7 marks (S15, T15, T15) · April Lapthorne 6 marks (T16, T16) · Kristen Rosenbach 6 marks (T20, T20) · Lorrie Shaw 6 marks (S17, D17, T20) · Lynette Baluja 6 marks (T19, T17)

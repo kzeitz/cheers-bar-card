@@ -1,24 +1,26 @@
 {
  "1": {
   "potw": [
-   "April Lapthorne"
+   "Josh Bieber"
   ],
-  "score": 963,
-  "status": "final"
+  "score": 395,
+  "status": "final",
+  "updated": "Rescored 4 Dec under the new scoring (DECISIONS.md item 3); April Lapthorne won under the old scoring"
  },
  "2": {
   "potw": [
-   "Sierra Rensch"
+   "Karlton Zeitz"
   ],
-  "score": 1263,
+  "score": 498,
   "status": "final",
-  "updated": "Corrected 28 Nov: a scoring fix moved Sierra Rensch ahead of Karlton Zeitz"
+  "updated": "Rescored 4 Dec under the new scoring (DECISIONS.md item 3); Sierra Rensch won under the old scoring"
  },
  "3": {
   "potw": [
-   "Mary Mejeur"
+   "Larry Shattuck"
   ],
-  "score": 1299,
-  "status": "provisional"
+  "score": 415,
+  "status": "provisional",
+  "updated": "Rescored 4 Dec under the new scoring (DECISIONS.md item 3); Mary Mejeur won under the old scoring"
  }
 }

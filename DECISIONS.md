@@ -1,13 +1,13 @@
 # Cheers Bar Card – Decisions and Discussion Items
 
 Cheers Monday Doubles Dart League · Monday Mixed Doubles · Winter/Spring 2026/27
-Bar Card: https://kzeitz.github.io/cheers-bar-card/ (v0.10 beta)
+Bar Card: https://kzeitz.github.io/cheers-bar-card/ (v0.11 beta)
 
 The Bar Card and the league Google Sheet follow the rules below. **Everything here is open to discussion.** The starting rules were chosen because they seemed obvious and straightforward, not because they are final. Final rulings belong to the league rules committee.
 
 > **Please weigh in before Monday, Nov 30.** Any handicap changes need to be decided before that night so every match is played under the same rules. Send your questions or comments to Beth or Karlton.
 
-_Last updated: 28 Nov 2026 (makeup matches: provisional Player of the Week, 10-day deadline; Player of the Week scoring fix, weeks 1 and 2 corrected; closing turns count double; standings average your best 10 nights; one handicap rule for every game; 3 Dec: why one big turn doesn't win Player of the Week; 4 Dec: subs aren't ranked, and the season standings are now the Most Valuable Player Season Standings)_
+_Last updated: 28 Nov 2026 (makeup matches: provisional Player of the Week, 10-day deadline; Player of the Week scoring fix, weeks 1 and 2 corrected; closing turns count double; standings average your best 10 nights; one handicap rule for every game; 3 Dec: why one big turn doesn't win Player of the Week; 4 Dec: subs aren't ranked, and the season standings are now the Most Valuable Player Season Standings; new Player of the Week scoring, weeks 1–3 rescored)_
 
 ## Starting rules (all open to discussion)
 
@@ -129,25 +129,43 @@ Outside stats are also likely to be double-out (SIDO) averages, which run lower 
 
 ### 3. Player of the Week and Most Valuable Player Season Standings
 
-> **Heads up: this is probably the most debatable part of the whole document.** There is no established way to rank players of very different skill levels against each other in a handicapped dart league, so we are rolling our own. What follows is our best attempt to use sound, simple math so that anyone, at any level, can win Player of the Week, and nobody feels the system is stacked for or against them. Every number here can be tuned.
+> **Changed 4 Dec: new scoring.** The first scoring rule (points above your own average, with a weighting) turned out to penalize high averages and needed re-tuning for each league. We adopted the five-part scoring below, and weeks 1–3 were rescored so the whole season is on one rule. Why we changed, and what we tested, is at the end of this item.
 
-**What we borrowed from**
+**The idea in one sentence:** you score for beating your own normal, with extra credit for skill, big shots, finishing and winning legs.
 
-- **Bowling handicaps.** Bowling leagues have done this for decades: a bowler's handicap is a percentage (often 80–100%) of the gap between a set score and their own average, so players of all levels can compete for the same prizes. ([BowlingBall.com](https://bowlingball.com/BowlVersity/how-to-calculate-bowling-handicap), [BowlerSmart](https://www.bowlersmart.com/2021/05/04/how-handicap-makes-league-bowling-fun-fair-equal-for-all-bowlers))
-- **Dart league ratings.** Handicapped dart leagues rate each player from their own 3-dart average and MPR, and update the rating as the season goes. ([DartsTOC league rules](https://dartstoc.com/rwdtoc/2020RemoteLeague2.pdf), [VCDA](https://vcda.org/calculation.php))
-- **Beating your own normal.** A common way to compare people of different abilities: measure each performance against what that person usually does, not against everyone else.
+#### How a night is scored
 
-**The idea in one sentence:** every turn that beats your own average earns points. The bigger the turn, the more points, and the same turn is worth a bit more from a player whose average is lower.
+Every turn earns points, plus bonuses. The night score is the total divided by the turns you threw, times 100 ("points per 100 turns"), so a long night of doubles and a short night of singles compare fairly.
 
-#### How one turn is scored
+| Part | What it rewards | Points |
+|---|---|---|
+| **Personal** | Beating your own normal | 0–10 per turn. Each turn is ranked against your own earlier turns: 0 for a turn at your usual level (your median), 10 for one as good as your best. |
+| **Skill** | Good darts by league standards | A turn below your usual can still earn up to 3 if it beats the league's usual turn. Each turn takes the better of its personal or skill points. |
+| **Big shots** | The rare turns | +1 for a ton or 5 marks, +2 for 140+ or 7 marks, +4 for 180 or 9 marks. |
+| **Finishing** | Checkouts and cricket closes | +3 each (a 01 checkout, or the last turn of a cricket leg your side won). |
+| **Winning** | Legs won | +10 per leg your side won, to each player on the side. |
 
-1. **Start with your own average turn.** In 01 that is your 3-dart average (3DA). In cricket it is your average marks per turn, counted with the bull rule below (so it can differ slightly from DartConnect's MPR).
-2. **Count only what's above it.** A 40-average player who throws 100 is 60 above their average. A turn at or below your average scores zero. No penalty, just no points.
-3. **Apply the weighting.** The amount above your average is multiplied by a weighting based on how your average compares with the league average (about 40.7 in 01 and 1.55 marks in cricket). A lower average gives a weighting a little above 1, and a higher average a little below 1. The weighting is deliberately gentle (we use 0.65 strength, explained below), so it nudges rather than flips the result.
-4. **Cricket marks are converted to points: 1 mark = 19 points.** We picked 19 so that cricket and 01 count about equally per turn thrown. Cricket is about 47% of all turns and earns about 52% of the points. It also matches how often big turns happen: in weeks 1 and 2 a 5+ mark round and a 100+ turn each came up in about 3% of turns (48 of 1,510 cricket turns; 53 of 1,718 01 turns), so they are worth about the same.
-5. **Closing out a leg counts double.** The turn that wins a leg earns double points: the checkout in 01, or the closing turn in cricket. You beat your own average and took out the leg. A closing turn that is below your average (finishing on 16, say, or closing with a single bull when you usually hit 2 marks) still earns nothing, which keeps it fair. These turns are about 8% of all points, so a good finishing night can decide a close week without carrying one on its own.
+**Night score = (total points ÷ turns thrown) × 100. Highest night score wins Player of the Week.**
 
-**Bulls.** On the board, the double bull is about half the size of a treble 20, and the single bull is about a sixth the size of a single 20, yet DartConnect counts them as only 2 marks and 1 mark. For Player of the Week only (the game itself doesn't change), bulls count like this:
+01 and cricket are ranked separately (your 01 turns against your 01 turns, your cricket turns against your cricket turns), so both count the same.
+
+**Worked example: Sierra Rensch, week 2 (Nov 23).** 61 turns, won 6 of 9 legs.
+
+| Part | Points |
+|---|---|
+| Personal, across 61 turns | 189.0 |
+| Skill | 1.3 |
+| Big shots: 5 marks, 100, 103 | 3 |
+| Finishing: 5 checkouts or closes × 3 | 15 |
+| Winning: 6 legs × 10 | 60 |
+| **Total** | **268.3** |
+| **Night score: 268.3 ÷ 61 × 100** | **440** |
+
+Every player's stats panel on the Bar Card shows their last night part by part, and the weekly report shows the winner's five parts.
+
+**Which turns you're compared with:** your own turns from earlier weeks, and the league's turns from earlier weeks, so a hot night doesn't raise its own bar. On your first night there is nothing earlier, so that night's own turns are used (and in week 1, the whole league's week 1 turns).
+
+**Bulls.** On the board, the double bull is about half the size of a treble 20, and the single bull is about a sixth the size of a single 20, yet DartConnect counts them as only 2 marks and 1 mark. For Player of the Week only (the game itself doesn't change), a single bull counts 2 marks and a double bull 3, so three double bulls is a 9-mark round, the same as three treble 20s.
 
 | Dart | Size on the board | DartConnect marks | Player of the Week marks |
 |---|---|---|---|
@@ -156,78 +174,24 @@ Outside stats are also likely to be double-out (SIDO) averages, which run lower 
 | Treble 20 | about 260 mm² | 3 | 3 |
 | Double bull | about 130 mm² | 2 | **3** (like a treble) |
 
-So six bulls (three double bulls) counts as 9 marks, the same as three treble 20s, and a bull dart is never worth less than the matching 20 dart. Because each player's cricket average is counted the same way, the bull rule doesn't tilt the scores toward cricket or toward bull-heavy players.
-
-![What one big turn is worth](reports/potw_turn_value.svg)
-
-| Turn | Lower average<br>(30 3DA / 1.0 marks) | Middle<br>(40 3DA / 1.5 marks) | Higher average<br>(50 3DA / 2.0 marks) |
-|---|---|---|---|
-| 60 | 37 | 20 | 9 |
-| 100 | 85 | 61 | 44 |
-| 140 | 134 | 101 | 79 |
-| 180 | 183 | 142 | 114 |
-| 4 marks | 76 | 48 | 32 |
-| 5 marks | 101 | 68 | 48 |
-| 7 marks | 151 | 107 | 80 |
-| 9 marks, or 6 bulls | 202 | 145 | 112 |
-
-What each factor does:
-- **"Above your own average"** means a 60 is a great turn for a 30-average player but routine for a 50-average player, and the points reflect that.
-- **The weighting** gives a lower-average player's big turn some extra credit, but a higher-average player's 180 is still one of the biggest scores of the night.
-- **The cricket conversion** puts 01 and cricket on the same scale: a 5-mark round is worth about a 100, and a 9-mark round about a 180.
-- **The bull rule** makes bulls worth at least as much as 20s.
-- **The closing bonus** makes a better-than-average closing turn worth double the same turn mid-leg, in both 01 and cricket. For example, Mary Mejeur's 56 out in week 2 earned 73 points.
-
-#### How a night is scored
-
-- Add up the points from all your turns that night.
-- **Divide by the number of turns you threw, then multiply by 80 turns** (a typical night). Lower-average teams' legs run longer, so their players throw more turns (90–112 a night in weeks 1 and 2, against 61–91 for higher-average players). Scoring per turn means more turns don't mean more chances.
-- **Long legs at the top work the same way.** If two higher-average teams get into a cricket points battle and the leg runs long, the extra turns don't give them extra chances either: everyone is scored per turn thrown.
-- **Highest night score wins Player of the Week.**
+**01 and cricket big shots are paired by how rare they are.** Monday's 19-points-a-mark link puts a 100 at about 5 marks, a 140 at about 7 and a 180 at about 9. The Wednesday league's full season (about 21,500 turns) confirms the pairs are about equally rare: a ton 4.8% of 01 turns and 5 marks 6.5% of cricket turns; 140+ 0.8% and 7 marks 0.9%; 180 0.07% and 9 marks 0.09%.
 
 #### Why didn't my 180 win?
 
-A big turn always earns points, but Player of the Week is about the whole night, and one turn is one of the 60 to 110 you throw. A night of steady above-average turns usually beats one great turn.
+A 180 earns the most a single turn can (10 personal + 4 big shot = 14 points), but Player of the Week is the whole night, and one turn is one of the 60 to 110 you throw.
 
-**Josh Bieber, week 2 (Nov 23):**
-- His 180 earned **107 points**, more than any turn Sierra Rensch threw that night.
-- His 3DA of 52.74 is the league's highest, so the bar for every other turn is high too. 30 of his 74 turns beat his average, for 703 points: 703 ÷ 74 × 80 = **760**, 12th of 20.
-- Sierra Rensch's best turn was worth 99 points, but 36 of her 61 turns beat her average, for 963 points: 963 ÷ 61 × 80 = **1,263**, Player of the Week.
+**Josh Bieber, week 2 (Nov 23):** his 180 earned 14.0 points, his best turn of the night. Over 74 turns he scored 263.0 points and won 5 of 9 legs: 355, 5th. Karlton Zeitz won with 498: many turns above his normal (346 personal points per 100 turns), 7 checkouts or closes, and 8 of 9 legs won.
 
-**Larry Shattuck, week 3 (Nov 30):** his 140 and 125 earned 164 of his 858 points (858 ÷ 63 × 80 = 1,090, 5th). Mary Mejeur won with 1,299: 40 of her 78 turns beat her average, including several 4- and 5-mark rounds worth over 90 points each.
-
-Big turns still get their shout-out in the weekly Highlights. Every player's stats panel on the Bar Card shows how their last night was scored, turn by turn.
-
-**Which average is used:** your average from the weeks before that night, so a hot night doesn't lower its own score. In week 1, or a player's first night, there is nothing earlier, so that night's own stats are used. Averages below 25 in 01 or 0.80 marks in cricket are treated as 25 and 0.80, so one very low average can't produce huge points.
-
-**Week 1 side effect:** in week 1 (or a player's first night) a big night also raises the average it's measured against, so it counts a bit less. Larry Shattuck's huge cricket night in week 1 (a 7-mark round, a 6 and three 5s) is an example: it set his own bar at 2.72 marks, the highest in the league, and he finished 12th. From the next week on, every night is measured only against earlier weeks, and one big night gets diluted as the weeks add up. We tested softening this by blending early averages with the league average, but that raised the bar for lower-average players and tilted the scores heavily toward higher-average players (lower / middle / higher 644 / 754 / 913), so we didn't adopt it.
-
-#### How we checked it's fair
-
-We scored weeks 1 and 2 (about 3,300 turns) under different weighting strengths and compared the average night score of lower, middle and higher-average players. If the system is fair, the three bars should be about level.
-
-![Average night score by skill group](reports/potw_fairness.svg)
-
-- **Full weighting (1.0)** tilted toward lower-average players by about 20%.
-- **Less weighting (0.5)** starts tilting toward higher-average players, because a 50 player's good turns are bigger numbers to begin with.
-- **0.65** puts the three groups within 20 points of each other (823 / 803 / 822), about 2.5%, far less than the normal night-to-night swing of any one player (about 200 points). No other strength we tried was more even.
-
-Things we tried and dropped:
-- **Fixed bars (60+ in 01, 4+ marks in cricket).** Easy for a 50 player and rare for a 30 player, so higher-average players dominated.
-- **A bar of "1.5× your own average".** Cricket marks come in whole numbers, so the bar jumped at certain averages (1.28 MPR needed 2 marks, 1.34 needed 3). Counting points above your average has no jumps.
-- **30 points per mark.** Cricket earned about 61% of all points, and a 5-mark round was worth far more than a 100 even though both happen about as often.
-- **1.5× for closing turns.** Slightly less even (812 / 788 / 800), and "a checkout counts double" is easier to remember, and a little more exciting, so we went with 2×.
+Big turns still get their shout-out in the weekly Highlights.
 
 #### Most Valuable Player Season Standings
 
 Player of the Week is each week's winner. Across the season, players are ranked in the **Most Valuable Player (MVP) Season Standings**.
 
-
 - **Your standing is the average of your best 10 nights.** Until you've played 10, all your nights count, good and bad.
 - **You're ranked once you've played half the league nights so far, rounded up:** 1 night after week 2, 3 after week 5, 10 after week 20. Rankings start in week 1.
 - **Subs aren't ranked**, however many nights they play (changed 4 Dec). They can still win Player of the Week, and the weekly report lists their averages under Subs, below the standings.
 - **From your 11th night on, off nights start to drop out.** Each new night that beats your weakest counted night replaces it.
-- **Steady play counts from the start.** Early in the season one hot night can't carry you; every night you play is in the average.
 
 | End of a 20-week season | Nights counted |
 |---|---|
@@ -236,77 +200,57 @@ Player of the Week is each week's winner. Across the season, players are ranked 
 | Played 10 | all 10, good and bad |
 | Played 8 | not ranked yet (needs 10, half of 20) |
 
-**Option to consider: total of your best 10 nights instead of the average.** Same per-turn night scores and the same best 10, but the nights are added up, not averaged.
+#### Weeks 1–3 under the new scoring
 
-- **How it works:** your standing is the sum of your best 10 night scores. Until you've played 10, every night you play adds to it. From your 11th night, a new good night replaces your weakest one.
-- **No minimum.** Every regular is ranked from week 1. A player with one great night has one night's points, so they sit low on their own.
+| Week | Player of the Week | Night score | Under the old scoring |
+|---|---|---|---|
+| 1 (Nov 16) | Josh Bieber | 395 | April Lapthorne |
+| 2 (Nov 23) | Karlton Zeitz | 498 | Sierra Rensch |
+| 3 (Nov 30, provisional) | Larry Shattuck | 415 | Mary Mejeur |
 
-After week 2 it would read: 1. Sierra Rensch 2,122 · 2. Karlton Zeitz 2,005 · 3. Scott Mejeur 1,923 · 4. Keyra Jallah 1,901 · 5. Joe Chavez 1,725 · … Billy Guerrero 874 (one night; Savages Vol 2 had a bye in week 1).
+Week 3 top 5: Larry Shattuck 415 · April Lapthorne 404 · Donna Larson 388 · Mary Mejeur 386 · Billy Guerrero 377. Week 3 stays provisional until the Dec 8 makeup is played.
 
-| | Average of best 10 (current) | Total of best 10 (option) |
-|---|---|---|
-| Needs a minimum to stop one-night wonders | Yes (half the league nights) | No |
-| Everyone ranked from week 1 | No ("not ranked yet" until the minimum) | Yes |
-| Rewards showing up | A little (more chances at a good night) | Directly (every night adds points until you have 10) |
-| A missed night or a bye | Costs nothing once you meet the minimum | Puts you behind until you catch up; washes out by season's end if you play 10+ |
-| Mid-season table reads like | A rating (how well you play) | A race (how much you've scored so far) |
-| Size of the numbers | About 600–1,300 | Up to about 10,000 by season's end |
+**MVP standings after week 3:** 1. Karlton Zeitz 418 · 2. Larry Shattuck 376 · 3. Josh Bieber 375 · 4. Matthew Meyer 361 · 5. Billy Guerrero 359.
 
+Karlton Zeitz, who did the analysis behind this change, wins week 2 and leads the standings under it. That's why the rule was judged on the Wednesday league's full season (below) rather than on Monday's three weeks.
 
-#### Weeks 1 and 2 under these rules
+#### Why we changed, and how we checked it
 
-> **Corrected 28 Nov.** The first scoring run counted the blank turns DartConnect adds at the end of each leg as turns thrown, and gave most cricket closing bonuses to the wrong turn. Fixing it changed the week 2 Player of the Week from Karlton Zeitz to Sierra Rensch. The numbers below use the current rules (closing turns count double; standings average your best 10 nights) and match the weekly report and the Sheet.
+The first rule scored each turn as (turn − your own average) × (league average ÷ your average)^0.65. On Monday's first weeks it looked even, but scoring the Cheers Wednesday league's full ADA season (17 nights, 20 regulars) with it showed the problem: the league's three highest averages finished 17th, 19th and 20th. A high average was hit twice, a higher bar to beat and a weighting below 1, and fixing it meant re-tuning the 0.65 for each league after the fact.
 
-**Week 1 (Nov 16): Player of the Week is April Lapthorne (963)**
+We set the goals first: a high average should be a small advantage, not a penalty; every average group should still win weeks; and beating your own normal should stay the biggest part. The values above are round numbers that meet those goals on both leagues. They are fixed, not re-tuned each season: because each turn is ranked against your own turns or the league's own turns, they don't depend on how strong a league is.
 
-| # | Player | 3DA / cricket marks used | Night score | Best turn |
+Wednesday full season, 20 ranked regulars:
+
+| | Old Monday rule | Percentile only (personal part alone) | New scoring | ADA's MOTW (actual) |
 |---|---|---|---|---|
-| 1 | April Lapthorne | 41.3 / 1.59 | 963 | 129 |
-| 2 | Keyra Jallah | 31.3 / 1.05 | 914 | 4 marks |
-| 3 | Lynette Baluja | 36.9 / 0.88 | 887 | 6 marks |
-| 4 | Patrick Nelson | 35.3 / 1.11 | 869 | 5 marks |
-| 5 | Sierra Rensch | 41.7 / 1.47 | 859 | 120 |
+| Weekly winners, lower / middle / higher average third | 8 / 6 / 3 | 5 / 7 / 5 | 3 / 5 / 9 | Weeks 9–17: all 9 from the higher third |
+| League's three highest averages, MVP rank | 17th, 19th, 20th | 3rd, 5th, 16th | 1st, 2nd, 5th | 1st, 2nd, 5th |
+| Agreement with the ADA season ranking (1 = same order, −1 = reversed) | −0.67 | 0.32 | 0.82 | — |
 
-**Week 2 (Nov 23): Player of the Week is Sierra Rensch (1,263)**
+The personal part averages about 250 per night for every player, whatever their average, so it's fair by design. Skill shows where it is earned on the board that night: more legs won, more checkouts, more big turns.
 
-| # | Player | 3DA / cricket marks used | Night score | Best turn |
-|---|---|---|---|---|
-| 1 | Sierra Rensch | 41.7 / 1.47 | 1,263 | outs of 80 and 63; closed a cricket leg with two bulls |
-| 2 | Karlton Zeitz | 48.5 / 1.65 | 1,203 | two 6-mark rounds; closed a cricket leg with two bulls |
-| 3 | Scott Mejeur | 34.6 / 1.31 | 1,162 | closed a cricket leg with a 5-mark round |
-| 4 | Joe Chavez | 38.2 / 1.32 | 1,012 | 105 |
-| 5 | Keyra Jallah | 31.3 / 1.05 | 987 | 89 |
+Things we tried and dropped:
+- **The old rule with the weighting tuned to 0.4 for Wednesday.** Evened out the groups, but only by tuning after the fact, and a different league needs a different number.
+- **Percentile scoring alone** (the personal part). No tuning and no penalty, but a high average is only neutral.
+- **Blending each turn with the league.** Even a 25% league share gave the higher third 13 of 17 Wednesday weeks and the lower third none: strong players beat the league's typical turn on nearly every turn.
+- **Bigger big-shot bonuses.** At +2 / +4 / +8 or more, the higher third won 12 to 16 of 17 weeks. Big turns are rare, so a big bonus decides weeks by luck.
+- **Consistency (few off turns).** Strongly favors high averages on its own, and the personal and skill parts already reward a steady night.
 
-**MVP standings after week 2** (average of each player's nights so far): 1. Sierra Rensch 1,061 · 2. Karlton Zeitz 1,003 · 3. Scott Mejeur 962 · 4. Keyra Jallah 951 · 5. Billy Guerrero 874 (one night; Savages Vol 2 had a bye in week 1).
-
-**Highlights.** Big turns always earn points; these are just the ones worth a shout-out: 120+ turns, 6+ mark rounds, and checkouts of 60 or more (or at least twice the player's own average).
-
-**Week 1 (Nov 16)**
-- **120+:** Kristen Rosenbach 140 and 135 · Larry Shattuck 140 and 121 · Karlton Zeitz 140 · Jacob Shaw 132 · April Lapthorne 129 · Julie Dirks 121 · Sierra Rensch 120
-- **6+ marks** (darts in brackets): Larry Shattuck 7 (T17, T17, S17) and 6 (T20, T20) · Jacob Shaw 7 (T17, T17, S17) · Josh Bieber 7 (T17, T18, S18) · Tammy Bieber 7 (T20, S19, T19) · Shadd Cordrey 6 (T19, T19) · Lynette Baluja 6 (T16, T15)
-- **Checkouts:** Josh Bieber 93 · Matthew Meyer 70 · Jacob Shaw 65 · Kristen Rosenbach 60
-
-**Week 2 (Nov 23)**
-- **120+:** Josh Bieber 180 · Matthew Meyer 180 · Shadd Cordrey 140 · Jacob Shaw 120
-- **6+ marks** (darts in brackets): Karlton Zeitz 6 (T16, T15) and 6 (T19, T17) · Josh Bieber 6 (T15, T15) · Lynette Baluja 6 (T19, D19, S17)
-- **Checkouts:** Larry Shattuck 81 · Sierra Rensch 80 and 63 · Josh Bieber 76 · Mary Mejeur 56 (twice her average)
+Caveats: Wednesday legs were played under ADA handicaps, where the weaker side wins less often than under ours, so the winning part may favor strong players a little more in that test than it will on Monday. Monday has only three weeks so far.
 
 #### Keeping it honest
 
-- **A weekly fairness check** (average night score for lower, middle and higher-average players, season to date) will be published with the standings.
-- **If any group drifts more than about 5% from the others for 4 or more weeks,** we re-tune the weighting and say so.
-- **Each player can see their own numbers:** the averages used and what each of their turns earned.
-
-**To re-examine when more data is available.** These are our current choices. We'll check them against the weekly results and adjust if the numbers say we should.
+- **The weekly report's fair-play check** shows the average night score by average group and how many weekly winners each group has. Higher averages should come out a little ahead; over a season every group should keep winning weeks.
+- **Each player can see their own numbers:** every part of every night, on the Bar Card's stats panel.
 
 | Question | Current choice | Other options |
 |---|---|---|
-| Weighting strength | 0.65 (tested as the most even) | Adjust if the fairness check drifts |
 | Bull value | Single bull 2 marks, double bull 3 | Double bull 4, closer to its size on the board |
-| Closing bonus | Double the winning turn's points, in 01 and cricket (only turns that beat your average) | 1.5× (tested slightly less even) |
-| Nights counted | Best 10 (all nights until you have 10) | Best half of your team's nights so far (the first rule we used) |
-| Standings | Average of your best 10 nights | Total of your best 10 nights, no minimum needed (see Most Valuable Player Season Standings) |
-| Nights needed to be ranked | Half the league nights played so far, rounded up: 1 after week 2, 3 after week 5, 10 after week 20 | Half your own team's nights (allows for byes) |
+| Nights counted | Best 10 (all nights until you have 10) | Best half of your team's nights so far |
+| Standings | Average of your best 10 nights | Total of your best 10 nights, no minimum needed |
+| Nights needed to be ranked | Half the league nights played so far, rounded up | Half your own team's nights (allows for byes) |
+| First night | Compared with that night's own turns | Compared with the turns of league players at a similar average |
 | Head-start caps | 175 points in 501, 7 marks in cricket (about a third of the game) | Raise toward the ADA/NDA limits (up to 14 marks; 60% in 01) if capped teams keep losing badly |
 
 ### 4. Team standings and special cases

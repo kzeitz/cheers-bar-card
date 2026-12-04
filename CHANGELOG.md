@@ -4,6 +4,12 @@ Every release of the Bar Card, newest first. The version is shown at the bottom 
 
 To release: bump `VERSION` in `source/card/bar_card_template.html`, add an entry here, and use the version in the commit message.
 
+## v0.11.0 beta – 4 Dec 2026
+- **New Player of the Week scoring** (DECISIONS.md item 3). Each night score is now points per 100 turns from five parts: personal (each turn ranked against your own earlier turns, 0–10), skill (a turn below your usual can still earn up to 3 for beating the league's usual turn), big shots (ton or 5 marks +1, 140 or 7 marks +2, 180 or 9 marks +4), finishing (+3 per checkout or cricket close) and winning (+10 per leg won). A high average is no longer a penalty, and no league averages or weighting need re-tuning.
+- **Weeks 1–3 rescored** so the season is on one rule. Scores now run about 300–500 instead of about 1,000. Week 1: Josh Bieber (was April Lapthorne). Week 2: Karlton Zeitz (was Sierra Rensch). Week 3 (provisional): Larry Shattuck (was Mary Mejeur).
+- **Stats panel** shows how your latest night was scored, part by part. The weekly report shows the winner's five parts, and the fair-play check now counts weekly winners by average group.
+- No change to handicaps.
+
 ## v0.10.5 beta – 4 Dec 2026
 - **Look:** the "Weekly report" button in the stats panel matches the card's (trophy graphic), and the report's "Bar Card" button has the faded dartboard.
 - No change to handicaps.
