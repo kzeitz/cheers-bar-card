@@ -42,7 +42,7 @@ FLOOR_3DA, FLOOR_MARKS = 25, 0.80
 LEAGUE_3DA = 40.67     # league average 3DA (week 1), fixed for the season
 LEAGUE_MARKS = 1.5458  # league average marks per turn with bull rule (week 1), fixed for the season
 BEST_NIGHTS = 10      # standing = average of your best 10 nights (all of them until you have 10)
-RANK_MIN_SHARE = 0.5   # ranked once you've played half the league's nights so far, rounded up (any team)
+RANK_MIN_SHARE = 0.5   # ranked once you've played half the league's nights so far, rounded up (regulars only; subs are never ranked)
 MAKEUP_DAYS = 10
 
 TOK = re.compile(r'^([SDT])?(\d+|B)(?:x(\d+))?$')
@@ -343,9 +343,10 @@ def build_weeks(data, matches, rows, makeups, today, old_weeks):
             team = lst[-1][1]; need = math.ceil(league_nights * RANK_MIN_SHARE)
             sc = sorted((s for s, _ in lst), reverse=True); n = min(len(sc), BEST_NIGHTS)
             row = {'p': p, 't': team, 'np': len(lst), 'n': n, 'm': need, 'v': js_round(sum(sc[:n]) / n) if len(sc) >= need and n else None}
-            if p not in rostered: row.update({'sub': True, 'teams': len({t for _, t in lst})})   # nights count for whichever team they subbed for
+            if p not in rostered:   # subs aren't ranked for MVP; their average is kept for the Subs list
+                row.update({'sub': True, 'teams': len({t for _, t in lst}), 'v': js_round(sum(sc[:n]) / n) if n else None})
             st.append(row)
-        st.sort(key=lambda s: (s['v'] is None, -(s['v'] or 0), s['p']))
+        st.sort(key=lambda s: (s.get('sub', False), s['v'] is None, -(s['v'] or 0), s['p']))
         teams = sorted([{'t': t, 'l': team_legs[t], 'n': team_nights[t]} for t in team_nights], key=lambda x: (-x['l'], x['t']))
         old = next((o for o in old_weeks if o['w'] == rnd), {})
         audit = old.get('audit') or ''
@@ -415,11 +416,11 @@ def player_stats(data, matches, rows, weeks):
                     if cur == 0 and ts >= 60: H['outs'].append([w, str(ts), ''])
     # season standing and rank from the latest week
     if weeks:
-        st = weeks[-1]['standings']; ranked = [x for x in st if x['v'] is not None]
+        st = weeks[-1]['standings']; ranked = [x for x in st if x['v'] is not None and not x.get('sub')]
         for x in st:
             if x['p'] in P:
                 P[x['p']].update({'team': x['t'], 'sub': x.get('sub', False), 'teams': x.get('teams', 1), 'v': x['v'], 'np': x['np'], 'N': x['n'], 'M': x['m'],
-                                  'rank': (1 + sum(1 for y in ranked if y['v'] > x['v'])) if x['v'] is not None else None, 'of': len(ranked)})
+                                  'rank': (1 + sum(1 for y in ranked if y['v'] > x['v'])) if x['v'] is not None and not x.get('sub') else None, 'of': len(ranked)})
     return {'asof': weeks[-1]['w'] if weeks else 0, 'names': names, 'players': P, 'legs': legs}
 
 # ------------------------------------------------------------------ main
