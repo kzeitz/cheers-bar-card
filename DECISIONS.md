@@ -7,7 +7,7 @@ The Bar Card and the league Google Sheet follow the rules below. **Everything he
 
 > **Please weigh in before Monday, Nov 30.** Any handicap changes need to be decided before that night so every match is played under the same rules. Send your questions or comments to Beth or Karlton.
 
-_Last updated: 28 Nov 2026 (makeup matches: provisional Player of the Week, 10-day deadline; Player of the Week scoring fix, weeks 1 and 2 corrected; closing turns count double; standings average your best 10 nights; one handicap rule for every game; 3 Dec: why one big turn doesn't win Player of the Week)_
+_Last updated: 28 Nov 2026 (makeup matches: provisional Player of the Week, 10-day deadline; Player of the Week scoring fix, weeks 1 and 2 corrected; closing turns count double; standings average your best 10 nights; one handicap rule for every game; 3 Dec: why one big turn doesn't win Player of the Week; 4 Dec: subs aren't ranked, and the season standings are now the Most Valuable Player Season Standings)_
 
 ## Starting rules (all open to discussion)
 
@@ -127,7 +127,7 @@ Outside stats are also likely to be double-out (SIDO) averages, which run lower 
 | SIDO to SISO stats conversion | • First 9 × ~0.95 `KZ thinks!`<br>• Use as is<br>• Flat adjustment |
 | No usable stats at all | • Team's average for the night<br>• League average (about 39.90 3DA / 1.35 MPR) `KZ thinks!`<br>• Scratch for any game the new player is in: the new player or the new player's team receive no marks or spot. The opponents' handicap is calculated as if the new player were a league average player. No stats needed for the new player.<br>• Captains agree at the board, or the league director decides `KZ thinks! In the spirit of fairness, the league director can always override the numbers. Especially useful when Luke Littler subs for someone!` |
 
-### 3. Player of the Week and season standings
+### 3. Player of the Week and Most Valuable Player Season Standings
 
 > **Heads up: this is probably the most debatable part of the whole document.** There is no established way to rank players of very different skill levels against each other in a handicapped dart league, so we are rolling our own. What follows is our best attempt to use sound, simple math so that anyone, at any level, can win Player of the Week, and nobody feels the system is stacked for or against them. Every number here can be tuned.
 
@@ -218,10 +218,14 @@ Things we tried and dropped:
 - **30 points per mark.** Cricket earned about 61% of all points, and a 5-mark round was worth far more than a 100 even though both happen about as often.
 - **1.5× for closing turns.** Slightly less even (812 / 788 / 800), and "a checkout counts double" is easier to remember, and a little more exciting, so we went with 2×.
 
-#### Season standings
+#### Most Valuable Player Season Standings
+
+Player of the Week is each week's winner. Across the season, players are ranked in the **Most Valuable Player (MVP) Season Standings**.
+
 
 - **Your standing is the average of your best 10 nights.** Until you've played 10, all your nights count, good and bad.
-- **You're ranked once you've played half the league nights so far, rounded up:** 1 night after week 2, 3 after week 5, 10 after week 20. Nights played for any team count, so subs qualify the same way. Rankings start in week 1.
+- **You're ranked once you've played half the league nights so far, rounded up:** 1 night after week 2, 3 after week 5, 10 after week 20. Rankings start in week 1.
+- **Subs aren't ranked**, however many nights they play (changed 4 Dec). They can still win Player of the Week, and the weekly report lists their averages under Subs, below the standings.
 - **From your 11th night on, off nights start to drop out.** Each new night that beats your weakest counted night replaces it.
 - **Steady play counts from the start.** Early in the season one hot night can't carry you; every night you play is in the average.
 
@@ -235,7 +239,7 @@ Things we tried and dropped:
 **Option to consider: total of your best 10 nights instead of the average.** Same per-turn night scores and the same best 10, but the nights are added up, not averaged.
 
 - **How it works:** your standing is the sum of your best 10 night scores. Until you've played 10, every night you play adds to it. From your 11th night, a new good night replaces your weakest one.
-- **No minimum.** Everyone is ranked from week 1. A sub with one great night has one night's points, so they sit low on their own.
+- **No minimum.** Every regular is ranked from week 1. A player with one great night has one night's points, so they sit low on their own.
 
 After week 2 it would read: 1. Sierra Rensch 2,122 · 2. Karlton Zeitz 2,005 · 3. Scott Mejeur 1,923 · 4. Keyra Jallah 1,901 · 5. Joe Chavez 1,725 · … Billy Guerrero 874 (one night; Savages Vol 2 had a bye in week 1).
 
@@ -273,7 +277,7 @@ After week 2 it would read: 1. Sierra Rensch 2,122 · 2. Karlton Zeitz 2,005 · 
 | 4 | Joe Chavez | 38.2 / 1.32 | 1,012 | 105 |
 | 5 | Keyra Jallah | 31.3 / 1.05 | 987 | 89 |
 
-**Standings after week 2** (average of each player's nights so far): 1. Sierra Rensch 1,061 · 2. Karlton Zeitz 1,003 · 3. Scott Mejeur 962 · 4. Keyra Jallah 951 · 5. Billy Guerrero 874 (one night; Savages Vol 2 had a bye in week 1).
+**MVP standings after week 2** (average of each player's nights so far): 1. Sierra Rensch 1,061 · 2. Karlton Zeitz 1,003 · 3. Scott Mejeur 962 · 4. Keyra Jallah 951 · 5. Billy Guerrero 874 (one night; Savages Vol 2 had a bye in week 1).
 
 **Highlights.** Big turns always earn points; these are just the ones worth a shout-out: 120+ turns, 6+ mark rounds, and checkouts of 60 or more (or at least twice the player's own average).
 
@@ -301,8 +305,8 @@ After week 2 it would read: 1. Sierra Rensch 2,122 · 2. Karlton Zeitz 2,005 · 
 | Bull value | Single bull 2 marks, double bull 3 | Double bull 4, closer to its size on the board |
 | Closing bonus | Double the winning turn's points, in 01 and cricket (only turns that beat your average) | 1.5× (tested slightly less even) |
 | Nights counted | Best 10 (all nights until you have 10) | Best half of your team's nights so far (the first rule we used) |
-| Standings | Average of your best 10 nights | Total of your best 10 nights, no minimum needed (see Season standings) |
-| Nights needed to be ranked | Half the league nights played so far, rounded up: 1 after week 2, 3 after week 5, 10 after week 20. Nights played for any team count, so subs qualify too | Half your own team's nights (allows for byes) |
+| Standings | Average of your best 10 nights | Total of your best 10 nights, no minimum needed (see Most Valuable Player Season Standings) |
+| Nights needed to be ranked | Half the league nights played so far, rounded up: 1 after week 2, 3 after week 5, 10 after week 20 | Half your own team's nights (allows for byes) |
 | Head-start caps | 175 points in 501, 7 marks in cricket (about a third of the game) | Raise toward the ADA/NDA limits (up to 14 marks; 60% in 01) if capped teams keep losing badly |
 
 ### 4. Team standings and special cases
@@ -313,7 +317,7 @@ After week 2 it would read: 1. Sierra Rensch 2,122 · 2. Karlton Zeitz 2,005 · 
 |---|---|
 | Two teams tied on legs won | Head-to-head legs won between them first, then legs won against common opponents, then the league director decides |
 | Forfeits and no-shows (a team is a player short) | Forfeited legs count as won by the other team in the team standings. Nobody earns Player of the Week points for a forfeited leg |
-| Subs | Subs can win Player of the Week, because it is about how they threw that night. For the season standings every night counts, whichever team they sub for: a sub who plays 10 nights for 10 different teams is ranked like anyone else. The minimum is the same as everyone's: half the league's nights so far, rounded up (10 by the end of a 20-week season) |
+| Subs | Subs can win Player of the Week, because it is about how they threw that night. Subs aren't ranked in the Most Valuable Player Season Standings, however many nights they play; the weekly report lists their averages under Subs. (Decided 4 Dec; before that, subs were ranked like regulars.) |
 | Makeup matches | Everything counts in the week the match was **scheduled**: handicaps, Player of the Week scores and the averages behind them. That week's Player of the Week is announced as **provisional** until the makeup is played, forfeited or dropped. If the makeup changes the result, the next report and announcement say so ("Week 3 Player of the Week updated"). Season and team standings fill in once the makeup is played, with "makeup pending" shown until then |
 | Makeup deadline | A makeup must be played within **10 days** of the night it was scheduled, and before the last regular-season night |
 | Makeup not played in time | The league director decides: a forfeit by one team, or the match is dropped with no legs to either team. Either way, that week's Player of the Week becomes final |
