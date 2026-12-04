@@ -4,6 +4,10 @@ Every release of the Bar Card, newest first. The version is shown at the bottom 
 
 To release: bump `VERSION` in `source/card/bar_card_template.html`, add an entry here, and use the version in the commit message.
 
+## v0.10.2 beta – 3 Dec 2026
+- **Update banner:** the card and the weekly report check for a newer version or newer stats when you come back to them (and every 5 minutes while open). If there is one, the top banner shows "Updated stats are available" with a Refresh button. The card keeps your night, matchup and lineup through the refresh.
+- No change to handicaps.
+
 ## v0.10.1 beta – 2 Dec 2026
 - **Swap button:** "⇅ Swap" between Player 1 and Player 2 on each side switches them, so the singles order is easy to fix. Works with subs and new players.
 - **Report:** the handicap check lists the games whose entered handicaps differed from the card, with a link to the full audit. The weekly pull request lists them too.
