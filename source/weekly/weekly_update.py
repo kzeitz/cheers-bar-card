@@ -11,7 +11,7 @@ What it does (rules: DECISIONS.md items 3 and 4):
      (the same numbers as the League Portal export) after each new league night.
   3. Scores every player-night for Player of the Week and rebuilds reports/potw_nights.csv
      (the Google Sheet reads this file).
-  4. Rebuilds the weekly report data (source/report/index.html), runs the handicap audit
+  4. Rebuilds the weekly report data (source/report/weeks.json), runs the handicap audit
      for new weeks, and writes Beth's draft message.
   5. Writes a short summary (for the pull request) to --summary.
 
@@ -431,6 +431,7 @@ def main():
     ap.add_argument('--summary', default='')
     a = ap.parse_args()
     data = json.load(open(P('source', 'card', 'data.json'), encoding='utf-8'))
+    data['teams'] = json.load(open(P('source', 'card', 'teams.json'), encoding='utf-8'))['teams']   # rosters live in teams.json
     full_to_key = {v: k for k, v in data['full'].items()}
     have, new, reread = sync_matches(a.offline)
     matches = sorted(have.values(), key=lambda m: (m['date'], m['league_match_id']))
@@ -457,9 +458,8 @@ def main():
     rows = score_nights(matches, data['snapshots'], full_to_key)
 
     # weekly report data (keeps hand-written audit lines for old weeks)
-    rp = P('source', 'report', 'index.html'); html = open(rp, encoding='utf-8').read()
-    mline = re.search(r'^const WEEKS = (.*);$', html, re.M)
-    old_weeks = json.loads(mline.group(1))
+    rp = P('source', 'report', 'weeks.json')
+    old_weeks = json.load(open(rp, encoding='utf-8'))
     weeks, wsum = build_weeks(data, matches, rows, makeups, a.today, old_weeks)
 
     # handicap audit for weeks that have a stats snapshot but no audit yet
@@ -507,8 +507,7 @@ def main():
         state[str(W['w'])] = {'potw': potw, 'score': top, 'status': W['status'], **({'updated': W['updated']} if W.get('updated') else {})}
     json.dump(state, open(stf, 'w'), indent=1)
 
-    html = html[:mline.start(1)] + json.dumps(weeks, ensure_ascii=False, separators=(',', ':')) + html[mline.end(1):]
-    open(rp, 'w', encoding='utf-8').write(html)
+    open(rp, 'w', encoding='utf-8').write(json.dumps(weeks, ensure_ascii=False, separators=(',', ':')) + '\n')
 
     # nights CSV for the Sheet
     wk_of = {W['date']: W['w'] for W in weeks}
@@ -525,7 +524,7 @@ def main():
     pend = [f"Week {s['w']}: {p}" for s in wsum for p in s['pending'] + s['overdue']]
     data['pending'] = pend
     if any(n.startswith('Stats snapshot') for n in notes): data['updated'] = a.today
-    json.dump(data, open(P('source', 'card', 'data.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump({k: v for k, v in data.items() if k != 'teams'}, open(P('source', 'card', 'data.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
     # Beth's draft + PR summary
     if weeks:
