@@ -173,9 +173,9 @@ table.rt tr.grp:first-child td{padding-top:2px}
 .up{color:var(--green)} .dn{color:var(--red)} .fl{color:var(--muted)}
 .arr{font-family:var(--body);font-size:12.5px;font-weight:700;margin-left:5px;white-space:nowrap}
 .spnote{font-size:12.5px;color:var(--muted);margin:0}
-.updbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;width:calc(100% - 32px);max-width:520px;box-sizing:border-box;display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--band);color:var(--band-fg);border:1px solid var(--band-line);border-radius:12px;padding:10px 12px;box-shadow:0 4px 16px #0006;font-size:14px;font-weight:600}
+.updbar{position:relative;z-index:1;display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--amber-bg);color:var(--amber);border-radius:10px;padding:8px 8px 8px 12px;font-size:13.5px;font-weight:600}
 .updbar[hidden]{display:none!important}
-.updbar button{flex:none;font:inherit;font-size:14px;font-weight:700;border-radius:999px;padding:7px 14px;cursor:pointer;background:var(--red);color:#fff;border:0}
+.updbar button{flex:none;font:inherit;font-size:13px;font-weight:700;border-radius:999px;padding:6px 14px;cursor:pointer;background:var(--red);color:#fff;border:0}
 </style>
 
 <main>
@@ -183,6 +183,7 @@ table.rt tr.grp:first-child td{padding-top:2px}
     <svg class="dartboard" id="dboard" viewBox="-230 -230 460 460" aria-hidden="true"></svg>
     <div class="toprow"><h1>@Cheers <span>Bar Card</span><b class="beta" id="betaTag" hidden>BETA</b></h1><a class="league" id="league" target="_blank" rel="noopener"></a></div>
     <div class="bannerrow"><div class="bannerwrap"><div id="banner" class="banner" role="status"></div><button type="button" class="theme mepill" id="meBtn" hidden>My stats</button></div><button type="button" class="theme" id="themeBtn">Dark</button></div>
+    <div class="updbar" id="updBar" hidden role="status"><span id="updMsg">Updated stats are available.</span><button type="button" id="updBtn">Refresh</button></div>
   </header>
 
   <section class="panel" aria-labelledby="h-match">
@@ -274,8 +275,6 @@ table.rt tr.grp:first-child td{padding-top:2px}
     </div>
   </details>
 </main>
-
-<div class="updbar" id="updBar" hidden role="status"><span id="updMsg">Updated stats are available.</span><button type="button" id="updBtn">Refresh</button></div>
 
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="spName">
   <div class="sheetbox" id="sheetbox">
