@@ -4,6 +4,11 @@ Every release of the Bar Card, newest first. The version is shown at the bottom 
 
 To release: bump `VERSION` in `source/card/bar_card_template.html`, add an entry here, and use the version in the commit message.
 
+## v0.10.3 beta – 4 Dec 2026
+- **Most Valuable Player Season Standings:** the season standings have a new name; weekly winners are still Player of the Week.
+- **Subs aren't ranked** in the MVP standings, however many nights they play. They can still win Player of the Week. The weekly report lists their averages under Subs, the card's stats panel says "not ranked (subs aren't ranked for MVP)", and the Sheet's Season Ranking tab shows them in a separate Subs list.
+- No change to handicaps.
+
 ## v0.10.2 beta – 3 Dec 2026
 - **Update banner:** the card and the weekly report check for a newer version or newer stats when you come back to them (and every 5 minutes while open). If there is one, the top banner shows "Updated stats are available" with a Refresh button. The card keeps your night, matchup and lineup through the refresh.
 - No change to handicaps.
