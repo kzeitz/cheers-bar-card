@@ -246,16 +246,17 @@ function renderSingle(full){
       `<table class="rt"><thead><tr><th></th><th>Night</th><th class="r">Score</th></tr></thead><tbody>`+
       [...P.nights].reverse().map(x=>`<tr><td class="rk">${x.w}</td><td>Week ${x.w}<span class="sub">${ord(x.rk)} of ${x.of} · best: ${esc(x.b)}</span></td><td class="r sc">${x.s.toLocaleString()}${counted.includes(x.w)&&P.v!=null?'<span class="counts">✓</span>':''}</td></tr>`).join('')+
       `</tbody></table><p class="spnote">Cricket average with the bull rule: ${P.adj!=null?P.adj.toFixed(2):'–'} marks a turn${now?` (DartConnect MPR ${now.mpr.toFixed(2)}). Single bull counts 2, double bull 3`:''}.</p></div>`;
+    const X=L.parts||[0,0,0,0,0], R=L.raw||[0,0,0,0,0], f1=v=>Number(v).toFixed(1);
     h+=`<div class="sp"><h3>How week ${L.w} was scored</h3><table class="rt"><tbody>`+
-      rowT('Your averages going in','3DA · cricket marks a turn (bull rule)',`${L.t3.toFixed(2)} · ${L.mu.toFixed(2)}`)+
-      rowT('Turns that beat your average',`out of ${L.turns} turns`,`${L.n}`)+
-      rowT('01 points','',L.p01.toLocaleString())+
-      rowT('Cricket points','',L.pcr.toLocaleString())+
-      rowT('Total points',L.pclose?`includes ${L.pclose} from closing turns counting double`:'',L.pts.toLocaleString())+
-      rowT('Night score',`${L.pts.toLocaleString()} ÷ ${L.turns} turns × 80`,L.s.toLocaleString())+
-      `<tr class="grp"><td colspan="2">Top turns</td></tr>`+
-      (L.top||[]).map(t=>rowT(esc(t[0].replace(/ \(.*\)$/,'')),(/\((.*)\)$/.exec(t[0])||[,''])[1]+(/to close|^out /.test(t[0])?((/\(/.test(t[0])?' · ':'')+'doubled'):''),t[1])).join('')+
-      `</tbody></table></div>`;
+      rowT('Personal',`Each turn ranked against your own earlier turns: 0 at your usual level, up to 10 at your best`,X[0])+
+      rowT('Skill',`Turns below your usual that beat the league's usual turn: up to 3 each`,X[1])+
+      rowT('Big shots',`${L.nbig} turn${L.nbig===1?'':'s'}: ton or 5 marks +1, 140 or 7 marks +2, 180 or 9 marks +4`,X[2])+
+      rowT('Finishing',`${L.nfin} checkout${L.nfin===1?'':'s'} or close${L.nfin===1?'':'s'} × 3`,X[3])+
+      rowT('Winning',`${L.won} of ${L.legs} legs won × 10`,X[4])+
+      rowT('Night score',`${f1(R[0]+R[1]+R[2]+R[3]+R[4])} points ÷ ${L.turns} turns × 100`,L.s.toLocaleString())+
+      `<tr class="grp"><td colspan="2">Top turns · points each</td></tr>`+
+      (L.top||[]).map(t=>rowT(esc(t[0].replace(/ \(.*\)$/,'')),(/\((.*)\)$/.exec(t[0])||[,''])[1],f1(t[1]))).join('')+
+      `</tbody></table><p class="spnote">Each part above is already per 100 turns, so they add up to the night score (give or take 1 from rounding). Your 3DA going in: ${L.t3.toFixed(2)}.</p></div>`;
   }
   const H=P.hl||{}; const groups=[['120+ turns',H.t120],['6+ mark rounds',H.m6],['Checkouts 60+',H.outs]].filter(x=>x[1]&&x[1].length);
   if(groups.length) h+=`<div class="sp"><h3>Highlights</h3><table class="rt"><tbody>`+groups.map(([l,v])=>`<tr class="grp"><td colspan="2">${l}</td></tr>`+v.map(x=>rowT(`Week ${x[0]}`,esc(x[2]||''),esc(x[1]))).join('')).join('')+`</tbody></table></div>`;

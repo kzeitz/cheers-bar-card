@@ -49,6 +49,7 @@ h2{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.08e
 .potw .name{font-family:var(--display);font-weight:700;font-size:28px;line-height:1}
 .potw .team{color:var(--muted);font-size:13.5px}
 .potw .best{font-size:13.5px}
+.potw .parts{position:relative;z-index:1;margin-top:6px;font-size:12.5px;color:var(--muted)}
 .score{display:inline-block;font-family:var(--display);font-weight:700;font-size:30px;font-variant-numeric:tabular-nums;background:var(--band);color:var(--band-fg);border-radius:8px;padding:2px 10px 0;line-height:1.15;flex:none}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th,td{padding:6px 4px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
@@ -108,7 +109,7 @@ tr.grp:first-child td{padding-top:2px}
     <details id="allBox"><summary id="allSum">Show the rest</summary>
       <table><tbody id="all"></tbody></table>
     </details>
-    <p class="note">Night score = points for every turn that beat your own average, per 80 turns. <a href="https://github.com/kzeitz/cheers-bar-card/blob/main/DECISIONS.md#3-player-of-the-week-and-most-valuable-player-season-standings" target="_blank" rel="noopener">How scoring works</a></p>
+    <p class="note">Night score = points per 100 turns: personal (beat your own normal), skill, big shots, finishing and legs won. <a href="https://github.com/kzeitz/cheers-bar-card/blob/main/DECISIONS.md#3-player-of-the-week-and-most-valuable-player-season-standings" target="_blank" rel="noopener">How scoring works</a></p>
   </section>
 
   <section class="panel" aria-labelledby="h-hl">
@@ -138,7 +139,7 @@ tr.grp:first-child td{padding-top:2px}
 
   <section class="panel" aria-labelledby="h-fair">
     <h2 id="h-fair">Fair play check</h2>
-    <p class="note">Average night score by average group (3DA), season to date. Level bars mean nobody's average gives them an edge.</p>
+    <p class="note">Average night score by average group (3DA), season to date.</p>
     <div class="bars" id="fair"></div>
     <p class="note" id="fairNote"></p>
     <div class="audit" id="audit"></div>
@@ -161,13 +162,15 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmtDate=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
 const n0=v=>Number(v).toLocaleString('en-US');
+const PARTS=['Personal','Skill','Big shots','Finishing','Winning'];
+const partsTxt=x=>x?x.map((v,i)=>PARTS[i]+' '+n0(v)).join(' · '):'';
 function bestTxt(b){ if(!b) return ''; b=String(b); if(/^\d+$/.test(b)) return 'a '+b; if(b.startsWith('out ')) return 'an out of '+b.slice(4); return b.replace(/^(\d+) marks/,'a $1-mark round'); }
 function rowsHTML(list,start){return list.map((x,i)=>`<tr><td class="rk">${start+i}</td><td>${esc(x.p)}<span class="sub">${esc(x.t)}${x.b?' · best: '+esc(x.b):''}</span></td><td class="r sc">${n0(x.s)}</td></tr>`).join('');}
 function render(w){
   const W=WEEKS.find(x=>x.w===w); if(!W) return;
   const p=W.nights[0];
   const ck=/marks/.test(String(p.b))?'bull':'t20', cs=celebrateSVG(ck); $('cele').setAttribute('viewBox',cs.view); $('cele').innerHTML=cs.html;
-  $('potw').innerHTML=`<div class="name">${esc(p.p)}</div><div class="row"><span class="score">${n0(p.s)}</span><div><div class="team">${esc(p.t)}</div><div class="best">Best turn: ${esc(bestTxt(p.b))}</div></div></div>`+(W.status==='provisional'?`<div class="prov">Provisional: waiting on ${esc((W.pending||[]).join('; '))}</div>`:'')+(W.updated?`<div class="prov">${esc(W.updated)}</div>`:'');
+  $('potw').innerHTML=`<div class="name">${esc(p.p)}</div><div class="row"><span class="score">${n0(p.s)}</span><div><div class="team">${esc(p.t)}</div><div class="best">Best turn: ${esc(bestTxt(p.b))}</div></div></div>`+(p.x?`<div class="parts">${esc(partsTxt(p.x))}</div>`:'')+(W.status==='provisional'?`<div class="prov">Provisional: waiting on ${esc((W.pending||[]).join('; '))}</div>`:'')+(W.updated?`<div class="prov">${esc(W.updated)}</div>`:'');
   $('top').innerHTML=rowsHTML(W.nights.slice(0,5),1);
   const rest=W.nights.slice(5); $('all').innerHTML=rowsHTML(rest,6);
   $('allSum').textContent=`Show the rest (${rest.length})`; $('allBox').hidden=!rest.length; $('allBox').open=false;
@@ -187,10 +190,10 @@ function render(w){
   $('tmNote').textContent=`Bye this week: ${W.bye}. Legs won as shown in DartConnect's standings.`;
   const F=W.fair, mx=Math.max(F.weak[0],F.mid[0],F.strong[0])*1.08;
   $('fair').innerHTML=[['weak','Lower (under 36)'],['mid','Middle (36–45)'],['strong','Higher (45+)']].map(([k,l])=>
-    `<div class="bar"><span>${l}</span><div class="track"><div class="fill" style="width:${(F[k][0]/mx*100).toFixed(1)}%;background:var(--${k==="weak"?"amber":k==="mid"?"num":"green"})"></div></div><b>${F[k][0]}</b></div>`).join('');
-  const spread=Math.max(F.weak[0],F.mid[0],F.strong[0])-Math.min(F.weak[0],F.mid[0],F.strong[0]);
-  const pct=Math.round(spread/((F.weak[0]+F.mid[0]+F.strong[0])/3)*100);
-  $('fairNote').textContent=`${F.weak[1]+F.mid[1]+F.strong[1]} player-nights so far; groups within ${spread} points (${pct<1?'under 1':pct}%). `+(w<4?'With only '+w+' week'+(w===1?'':'s')+' of data this will move around.':(pct>5?'Above our 5% check: we\'ll look at re-tuning.':'Within our 5% check.'));
+    `<div class="bar"><span>${l}</span><div class="track"><div class="fill" style="width:${(F[k][0]/mx*100).toFixed(1)}%;background:var(--${k==="weak"?"amber":k==="mid"?"num":"green"})"></div></div><b>${n0(F[k][0])}</b></div>`).join('');
+  const grp=a=>a<36?'weak':a<45?'mid':'strong', wins={weak:0,mid:0,strong:0};
+  WEEKS.filter(x=>x.w<=w&&x.nights.length).forEach(x=>{const t=x.nights[0].s; x.nights.filter(n=>n.s===t).forEach(n=>wins[grp(n.a)]++);});
+  $('fairNote').textContent=`${F.weak[1]+F.mid[1]+F.strong[1]} player-nights so far. Higher averages should come out a little ahead: skill counts. Player of the Week so far by group: lower ${wins.weak} · middle ${wins.mid} · higher ${wins.strong}. Over a season every group should keep winning weeks.`+(w<4?' With only '+w+' week'+(w===1?'':'s')+' of data this will move around.':'');
   $('audit').innerHTML=`<b>Handicap check:</b> ${esc(W.audit)}`+(W.af?` <a href="https://github.com/kzeitz/cheers-bar-card/blob/main/${esc(W.af)}" target="_blank" rel="noopener">Full audit</a>`:'');
   const AX=W.ax||[]; $('ax').innerHTML=AX.map(x=>`<tr><td>${esc(x.g)}<span class="sub">${esc(x.m)}</span><span class="sub">Entered: ${esc(x.e)}</span><span class="sub">Card: ${esc(x.c)}</span></td></tr>`).join('');
   $('axSum').textContent=`Show the ${AX.length} game${AX.length===1?'':'s'} that differed`; $('axBox').hidden=!AX.length; $('axBox').open=false;

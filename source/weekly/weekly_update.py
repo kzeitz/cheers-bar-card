@@ -9,7 +9,8 @@ What it does (rules: DECISIONS.md items 3 and 4):
      Each completed match is saved once under source/data/matches/ and never fetched again.
   2. Adds a stats snapshot to source/card/data.json from DartConnect's public leaderboard
      (the same numbers as the League Portal export) after each new league night.
-  3. Scores every player-night for Player of the Week and rebuilds reports/potw_nights.csv
+  3. Scores every player-night for Player of the Week (personal, skill, big shots, finishing,
+     winning) and rebuilds reports/potw_nights.csv
      (the Google Sheet reads this file).
   4. Rebuilds the weekly report data (source/report/weeks.json), runs the handicap audit
      for new weeks, and writes Beth's draft message.
@@ -17,7 +18,7 @@ What it does (rules: DECISIONS.md items 3 and 4):
 
 Makeups: everything counts in the week the match was scheduled. A week stays provisional
 while a scheduled match has no result and isn't marked Forfeit/Dropped on the Sheet's
-Makeups tab (read from MAKEUPS_CSV if set). Final weeks are never rescored.
+Makeups tab (read from MAKEUPS_CSV if set). If a final week's winner changes, the summary flags it for a check.
 
 Only Python's standard library is used. No contact details are read or stored.
 """
@@ -33,14 +34,18 @@ LB_ID = 'i20c_26422_all'
 MAKEUPS_CSV = os.environ.get('MAKEUPS_CSV', '')     # published CSV link of the Sheet's Makeups tab (optional)
 UA = {'User-Agent': 'CheersBarCard weekly update (github.com/kzeitz/cheers-bar-card)'}
 
-# ---- Player of the Week settings (DECISIONS.md item 3; Sheet: Settings) ----
-WEIGHT = 0.65          # weighting strength
-PTS_PER_MARK = 19      # cricket marks -> points
-CLOSING = 2.0          # closing turn multiplier (01 checkout or last turn of a cricket leg)
-TURNS_SCALE = 80       # night score = points / turns * 80
-FLOOR_3DA, FLOOR_MARKS = 25, 0.80
-LEAGUE_3DA = 40.67     # league average 3DA (week 1), fixed for the season
-LEAGUE_MARKS = 1.5458  # league average marks per turn with bull rule (week 1), fixed for the season
+# ---- Player of the Week scoring (DECISIONS.md item 3; Sheet: Settings) ----
+# Each turn is ranked against the player's own earlier turns (personal) and the league's earlier turns (skill),
+# 01 and cricket separately. Night score = (all points / turns thrown) x 100.
+PERSONAL_MAX = 10      # a turn at your usual level (median) earns 0, one as good as your best earns 10
+SKILL_MAX = 3          # a turn can instead earn up to 3 for beating the league's usual turn (it takes the better of the two)
+BIG_01 = ((180, 4), (140, 2), (100, 1))   # big-shot bonus: ton +1, 140+ +2, 180 +4
+BIG_MARKS = ((9, 4), (7, 2), (5, 1))      # cricket: 5 marks +1, 7 marks +2, 9 marks +4 (single bull 2 marks, double bull 3)
+FINISH = 3             # each 01 checkout or cricket close (last turn of a leg your side won)
+LEG_WIN = 10           # each leg your side won
+SCALE = 100            # night score = points / turns x 100 ("points per 100 turns"), a whole number
+FLOOR_3DA, FLOOR_MARKS = 25, 0.80          # used only for the fair-play groups' 3DA fallback
+LEAGUE_3DA = 40.67     # fallback 3DA shown for a player with no stats at all
 BEST_NIGHTS = 10      # standing = average of your best 10 nights (all of them until you have 10)
 RANK_MIN_SHARE = 0.5   # ranked once you've played half the league's nights so far, rounded up (regulars only; subs are never ranked)
 MAKEUP_DAYS = 10
@@ -178,23 +183,43 @@ def dart_list(s):
 
 def has_dart_detail(s): return bool(re.search(r'[SDT]', str(s or '')))
 
-def night_turns(matches):
-    """{(sched_date, player): {'team':..,'turns':[(type, turn_score, current_score, is_closing)]}}"""
+def r1(x): return math.floor(x * 10 + 0.5) / 10
+
+def mid_pct(xs, x):
+    """Mid-rank percentile of x in the sorted list xs (0..1): half the ties count below."""
+    import bisect
+    return (bisect.bisect_left(xs, x) + bisect.bisect_right(xs, x)) / 2 / len(xs)
+
+def big_bonus(typ, v):
+    for th, pts in (BIG_MARKS if typ == 'M' else BIG_01):
+        if v >= th: return pts
+    return 0
+
+def score_nights(matches, snapshots, full_to_key):
+    """One row per player-night with the night score and its five parts (DECISIONS.md item 3)."""
+    # turns and legs per player-night
     N = {}
     for m in matches:
         for leg in m['legs']:
             if leg['forfeit'] or not leg['turns']: continue
+            side_of = {'h': leg['home'], 'a': leg['away']}
+            for sd, S in side_of.items():
+                for name in S['players']:
+                    team = m['home'] if sd == 'h' else m['away']
+                    r = N.setdefault((m['date'], name), {'team': team, 'turns': [], 'match': m['league_match_id'], 'legs': 0, 'won': 0})
+                    r['legs'] += 1; r['won'] += 1 if S['win'] else 0
             last = len(leg['turns']) - 1
             for i, (side, name, ts, cur) in enumerate(leg['turns']):
                 team = m['home'] if side == 'h' else m['away']
-                r = N.setdefault((m['date'], name), {'team': team, 'turns': [], 'match': m['league_match_id']})
-                r['turns'].append((leg['st'], ts, cur, i == last))
-    return N
-
-def score_nights(matches, snapshots, full_to_key):
-    N = night_turns(matches)
-    dates = sorted({d for d, _ in N})
-    # own 3DA per night from turn data (points / darts); used only for a player's first night
+                r = N.setdefault((m['date'], name), {'team': team, 'turns': [], 'match': m['league_match_id'], 'legs': 0, 'won': 0})
+                if leg['st'] == 'M':
+                    mk = potw_marks(ts); fin = i == last and side_of[side]['win']
+                    lab = f'{mk} marks' + (' to close' if fin else '') + (f' ({dart_list(ts)})' if has_dart_detail(ts) else '')
+                    r['turns'].append(('M', mk, fin, lab))
+                else:
+                    sc = ts if isinstance(ts, int) else 0; fin = cur == 0 and sc > 0
+                    r['turns'].append(('P', sc, fin, ('out ' if fin else '') + str(sc)))
+    # 3DA going in (shown on the report; used for the fair-play groups)
     own01 = defaultdict(lambda: [0, 0])
     for m in matches:
         for leg in m['legs']:
@@ -206,51 +231,39 @@ def score_nights(matches, snapshots, full_to_key):
                     darts = leg['darts'] - 3 * (sum(1 for t in T if t[0] == side) - 1)
                 own01[(m['date'], name)][0] += darts
                 own01[(m['date'], name)][1] += ts if isinstance(ts, int) else 0
-    marks = {k: (sum(potw_marks(t[1]) for t in v['turns'] if t[0] == 'M'), sum(1 for t in v['turns'] if t[0] == 'M')) for k, v in N.items()}
     def snap_before(d):
         c = [s for s in snapshots if s['through'] < d]
         return max(c, key=lambda s: s['through']) if c else None
     rows = []
-    for (d, n), v in N.items():
-        s = snap_before(d); key = full_to_key.get(n)
-        st = s['players'].get(key) if (s and key) else None
-        if st and st[0]:
-            t3 = r2(st[1] / st[0] * 3)
-        else:
-            dd, pp = own01[(d, n)]; t3 = r2(pp / dd * 3) if dd else LEAGUE_3DA
-        prior = [marks[(dd, nn)] for (dd, nn) in marks if nn == n and dd < d and marks[(dd, nn)][1]]
-        if prior: mu = sum(a for a, _ in prior) / sum(b for _, b in prior)
-        elif marks[(d, n)][1]: mu = marks[(d, n)][0] / marks[(d, n)][1]
-        else: mu = LEAGUE_MARKS
-        a3, am = max(t3, FLOOR_3DA), max(mu, FLOOR_MARKS)
-        pts, best = 0.0, None
-        p01 = pcr = pclose = 0.0; scored = []
-        for (typ, ts, cur, closing) in v['turns']:
-            p, lab = 0.0, ''
-            if typ == 'M':
-                mk = potw_marks(ts); ex = mk - am
-                if ex > 0:
-                    p = ex * PTS_PER_MARK * (LEAGUE_MARKS / am) ** WEIGHT
-                    if closing: p *= CLOSING
-                    lab = f'{mk} marks' + (' to close' if closing else '') + (f' ({dart_list(ts)})' if has_dart_detail(ts) else '')
+    for d in sorted({d for d, _ in N}):
+        today = [(n, v) for (dd, n), v in N.items() if dd == d and v['turns']]
+        earlier = [t for (dd, n), v in N.items() if dd < d for t in v['turns']]
+        lref = {k: sorted(t[1] for t in (earlier or [t for _, v in today for t in v['turns']]) if t[0] == k) for k in 'PM'}
+        for n, v in today:
+            mine = [t for (dd, nn), vv in N.items() if nn == n and dd < d for t in vv['turns']] or v['turns']
+            ref = {k: sorted(t[1] for t in mine if t[0] == k) or sorted(t[1] for t in v['turns'] if t[0] == k) for k in 'PM'}
+            pe = sk = bs = fi = 0.0; nb = nf = 0; scored = []
+            for typ, val, fin, lab in v['turns']:
+                p = PERSONAL_MAX * max(0.0, mid_pct(ref[typ], val) - 0.5) * 2 if ref[typ] else 0.0
+                l = SKILL_MAX * max(0.0, mid_pct(lref[typ], val) - 0.5) * 2 if lref[typ] else 0.0
+                extra = max(0.0, l - p); b = big_bonus(typ, val); f = FINISH if fin else 0
+                pe += p; sk += extra; bs += b; fi += f; nb += 1 if b else 0; nf += 1 if fin else 0
+                tot = p + extra + b + f
+                if tot > 0: scored.append((lab, tot))
+            wn = LEG_WIN * v['won']; nt = len(v['turns']); k = SCALE / nt
+            s = snap_before(d); key = full_to_key.get(n)
+            st = s['players'].get(key) if (s and key) else None
+            if st and st[0]: t3 = r2(st[1] / st[0] * 3)
             else:
-                sc = ts if isinstance(ts, int) else 0
-                out = cur == 0 and sc > 0; ex = sc - a3
-                if ex > 0:
-                    p = ex * (LEAGUE_3DA / a3) ** WEIGHT
-                    if out: p *= CLOSING
-                    lab = ('out ' if out else '') + str(sc)
-            pts += p
-            if p > 0:
-                if typ == 'M': pcr += p
-                else: p01 += p
-                if (typ == 'M' and closing) or (typ != 'M' and cur == 0 and isinstance(ts, int) and ts > 0): pclose += p - p / CLOSING
-                scored.append((lab, p))
-            if p > 0 and (best is None or p > best[1]): best = (lab, p)
-        top = [[l, js_round(x)] for l, x in sorted(scored, key=lambda z: -z[1])[:3]]
-        rows.append({'date': d, 'player': n, 'team': v['team'], 't3': t3, 'mu': mu, 'turns': len(v['turns']),
-                     'score': js_round(pts / len(v['turns']) * TURNS_SCALE), 'best': best[0] if best else '', 'match': v['match'],
-                     'pts': js_round(pts), 'p01': js_round(p01), 'pcr': js_round(pcr), 'pclose': js_round(pclose), 'nscored': len(scored), 'top': top})
+                dd_, pp = own01[(d, n)]; t3 = r2(pp / dd_ * 3) if dd_ else LEAGUE_3DA
+            cm = [t[1] for t in mine if t[0] == 'M']
+            mu = sum(cm) / len(cm) if cm else 0.0
+            top = sorted(scored, key=lambda z: -z[1])
+            rows.append({'date': d, 'player': n, 'team': v['team'], 't3': t3, 'mu': mu, 'turns': nt,
+                         'score': js_round((pe + sk + bs + fi + wn) * k), 'best': top[0][0] if top else '', 'match': v['match'],
+                         'parts': [js_round(pe * k), js_round(sk * k), js_round(bs * k), js_round(fi * k), js_round(wn * k)],
+                         'raw': [r1(pe), r1(sk), bs, fi, wn], 'nbig': nb, 'nfin': nf, 'legs': v['legs'], 'won': v['won'],
+                         'top': [[l_, r1(x)] for l_, x in top[:3]]})
     return rows
 
 def highlights(matches, rows_by_key):
@@ -352,7 +365,7 @@ def build_weeks(data, matches, rows, makeups, today, old_weeks):
         audit = old.get('audit') or ''
         status = 'provisional' if (pending or waiting or overdue) else 'final'
         weeks.append({'w': rnd, 'date': date, 'status': status, 'pending': pending + overdue + waiting,
-                      'nights': [{'p': r['player'], 't': r['team'], 's': r['score'], 'b': r['best'], 'a': r['t3']} for r in W],
+                      'nights': [{'p': r['player'], 't': r['team'], 's': r['score'], 'b': r['best'], 'a': r['t3'], 'x': r['parts']} for r in W],
                       'standings': st, 'teams': teams,
                       'fair': {k: [js_round(sum(v) / len(v)), len(v)] if v else [0, 0] for k, v in ((k, fair[k]) for k in ('weak', 'mid', 'strong'))},
                       'hl': highlights([m for m in matches if m['date'] == date], {(r['date'], r['player']): r for r in rows}),
@@ -392,8 +405,8 @@ def player_stats(data, matches, rows, weeks):
         W = next(x for x in weeks if x['date'] == r['date'])
         rank = 1 + sum(1 for x in W['nights'] if x['s'] > r['score'])
         P[r['player']]['nights'].append({'w': wk_of[r['date']], 's': r['score'], 'rk': rank, 'of': len(W['nights']), 'b': r['best'],
-                                         't3': r['t3'], 'mu': round(r['mu'], 2), 'turns': r['turns'], 'pts': r['pts'], 'p01': r['p01'],
-                                         'pcr': r['pcr'], 'pclose': r['pclose'], 'n': r['nscored'], 'top': r['top'], 'team': r['team']})
+                                         't3': r['t3'], 'mu': round(r['mu'], 2), 'turns': r['turns'], 'parts': r['parts'], 'raw': r['raw'],
+                                         'nbig': r['nbig'], 'nfin': r['nfin'], 'legs': r['legs'], 'won': r['won'], 'top': r['top'], 'team': r['team']})
     for n, (mk, t) in adj.items():
         if n in P and t: P[n]['adj'] = round(mk / t, 2)
     # highlights and head-to-head legs
@@ -513,9 +526,9 @@ def main():
     wk_of = {W['date']: W['w'] for W in weeks}
     with open(P('reports', 'potw_nights.csv'), 'w', newline='', encoding='utf-8') as f:
         w = csv.writer(f, lineterminator='\n')
-        w.writerow(['Week', 'Date', 'Player', 'Team', '3DA used', 'Marks used', 'Turns', 'Night score', 'Best turn'])
+        w.writerow(['Week', 'Date', 'Player', 'Team', '3DA going in', 'Legs won', 'Turns', 'Night score', 'Best turn'])
         for r in sorted([r for r in rows if r['date'] in wk_of], key=lambda r: (r['date'], -r['score'], r['player'])):
-            w.writerow([wk_of[r['date']], r['date'], r['player'], r['team'], f"{r['t3']:.2f}", f"{r['mu']:.2f}", r['turns'], r['score'], r['best']])
+            w.writerow([wk_of[r['date']], r['date'], r['player'], r['team'], f"{r['t3']:.2f}", f"{r['won']}/{r['legs']}", r['turns'], r['score'], r['best']])
 
     # per-player stats for the Bar Card (Your stats / Compare)
     data['stats'] = player_stats(data, matches, rows, weeks)
