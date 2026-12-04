@@ -4,6 +4,10 @@ Every release of the Bar Card, newest first. The version is shown at the bottom 
 
 To release: bump `VERSION` in `source/card/bar_card_template.html`, add an entry here, and use the version in the commit message.
 
+## v0.10.4 beta – 4 Dec 2026
+- **Look:** the Weekly report and DartConnect buttons have a title, a short description and a faded graphic (a trophy; a calendar with a dart), like the Player of the Week panel. The header dartboard on the card and the report is faded the same way.
+- No change to handicaps.
+
 ## Source split – 4 Dec 2026
 - The card's styles and scripts moved to `card.css` and `card.js`, rosters to `card/teams.json`, and the report's data to `report/weeks.json` (page: `report_template.html`). `build_card.py` puts them back together, so the live pages are unchanged. Smaller files make each update quicker.
 
