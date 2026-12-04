@@ -1,6 +1,7 @@
 """Builds the Bar Card.
   python build_card.py           -> ../../index.html (the page GitHub Pages serves)
 Combines bar_card_template.html (the page) with data.json (stats, schedule, rosters, settings).
+Run by .github/workflows/build-card.yml on every push to source/card or source/report.
 """
 import json, os
 HERE=os.path.dirname(os.path.abspath(__file__))
