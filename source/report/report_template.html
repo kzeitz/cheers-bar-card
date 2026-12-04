@@ -73,6 +73,11 @@ tr.grp:first-child td{padding-top:2px}
 .audit{font-size:13.5px;background:var(--chip);border-radius:8px;padding:8px 10px}
 .foot{display:flex;flex-direction:column;gap:8px}
 .btnlink{display:block;text-align:center;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;padding:12px}
+.btnlink.ghost{position:relative;overflow:hidden;text-align:left;display:flex;flex-direction:column;gap:2px;padding:13px 92px 13px 16px;min-height:60px;justify-content:center}
+.btnlink.ghost .gt{position:relative;z-index:1;font-size:15.5px;font-weight:700}
+.btnlink.ghost .gs{position:relative;z-index:1;font-size:12.5px;font-weight:500;color:var(--muted)}
+.btnlink.ghost::after{content:"›";position:absolute;z-index:1;right:16px;top:50%;transform:translateY(-52%);font-size:24px;line-height:1;color:var(--muted)}
+.btnlink.ghost .gsvg{position:absolute;z-index:0;right:6px;top:50%;width:104px;height:104px;transform:translateY(-50%) rotate(-10deg);opacity:.28;pointer-events:none;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 55%);mask-image:linear-gradient(to right,transparent 0,#000 55%)}
 .small{text-align:center;font-size:12px;color:var(--muted)}
 .subbox{display:flex;flex-direction:column;gap:6px;margin-top:6px}
 .subh{font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
@@ -143,7 +148,10 @@ tr.grp:first-child td{padding-top:2px}
   </section>
 
   <div class="foot">
-    <a class="btnlink" href="../">Open the Bar Card</a>
+    <a class="btnlink ghost" href="../">
+      <svg class="gsvg" id="btnBoard" viewBox="-230 -230 460 460" aria-hidden="true"></svg>
+      <span class="gt">Bar Card</span><span class="gs">Tonight's handicaps, lineups and your stats</span>
+    </a>
     <p class="small">Questions or comments? Ask Beth or Karlton.</p>
   </div>
 </main>
@@ -225,7 +233,7 @@ function drawBoard(){
     s+=wedge(15.9,99,a1,a2,single)+wedge(99,107,a1,a2,ring)+wedge(107,162,a1,a2,single)+wedge(162,170,a1,a2,ring);
     const [x,y]=pt(196,i*step); s+=`<text x="${x}" y="${y}" fill="#f2f2f2" font-family="Arial,sans-serif" font-weight="700" font-size="26" text-anchor="middle" dominant-baseline="central">${n}</text>`;});
   s+=`<circle r="15.9" fill="${C.green}" stroke="${C.wire}" stroke-width="1.2"/><circle r="6.35" fill="${C.red}" stroke="${C.wire}" stroke-width="1"/>`;
-  $('dboard').innerHTML=s;
+  $('dboard').innerHTML=s; $('btnBoard').innerHTML=s;
 }
 function applyTheme(t){ if(t) document.documentElement.setAttribute('data-theme',t); else document.documentElement.removeAttribute('data-theme');
   const dark=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches; $('themeBtn').textContent=dark?'Light':'Dark'; }
