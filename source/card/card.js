@@ -256,7 +256,7 @@ function renderSingle(full){
       rowT('Night score',`${f1(R[0]+R[1]+R[2]+R[3]+R[4])} points ÷ ${L.turns} turns × 100`,L.s.toLocaleString())+
       `<tr class="grp"><td colspan="2">Top turns · points each</td></tr>`+
       (L.top||[]).map(t=>rowT(esc(t[0].replace(/ \(.*\)$/,'')),(/\((.*)\)$/.exec(t[0])||[,''])[1],f1(t[1]))).join('')+
-      `</tbody></table><p class="spnote">Each part above is already per 100 turns, so they add up to the night score (give or take 1 from rounding). Scored with Scoring 2 (DECISIONS.md item 3). Your 3DA going in: ${L.t3.toFixed(2)}.</p></div>`;
+      `</tbody></table><p class="spnote">Each part above is already per 100 turns, so they add up to the night score (give or take 1 from rounding). Your 3DA going in: ${L.t3.toFixed(2)}.</p></div>`;
   }
   const H=P.hl||{}; const groups=[['120+ turns',H.t120],['6+ mark rounds',H.m6],['Checkouts 60+',H.outs]].filter(x=>x[1]&&x[1].length);
   if(groups.length) h+=`<div class="sp"><h3>Highlights</h3><table class="rt"><tbody>`+groups.map(([l,v])=>`<tr class="grp"><td colspan="2">${l}</td></tr>`+v.map(x=>rowT(`Week ${x[0]}`,esc(x[2]||''),esc(x[1]))).join('')).join('')+`</tbody></table></div>`;
@@ -344,7 +344,7 @@ function init(){
   if(fm.code) $('fmtRule').textContent=`All 01 games are ${fm.code}: ${fm.name}.`;
   if(DATA.beta&&DATA.beta.on){ $('betaTag').hidden=false; $('betaNote').hidden=false;
     $('betaNote').textContent=`This is a beta. Please double-check anything that looks off and tell ${DATA.beta.contact}. Suggestions welcome too.`; }
-  $('version').textContent=`Bar Card v${VERSION.number}${DATA.beta&&DATA.beta.on?' beta':''} · released ${fmtShort(VERSION.released)}, ${VERSION.released.slice(0,4)}`;
+  $('version').textContent=`Bar Card v${VERSION.number}${DATA.beta&&DATA.beta.on?' beta':''} · released ${fmtShort(VERSION.released)}, ${VERSION.released.slice(0,4)} · Handicap ${RULES.handicap} · Scoring ${RULES.scoring}`;
   fillNights(); fillMatchups();
   $('homeTeam').innerHTML=$('awayTeam').innerHTML=TEAMS.map(t=>`<option>${esc(t)}</option>`).join('');
   $('awayTeam').selectedIndex=1;
