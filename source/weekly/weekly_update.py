@@ -79,7 +79,8 @@ def compact_match(mid, sched):
     """Fetch one completed match and keep only what we need (names, turns, handicaps)."""
     M = props(RECAP.format(kind='matches', mid=mid)); time.sleep(1)
     G = props(RECAP.format(kind='games', mid=mid)); time.sleep(1)
-    meta, legs = M['segments'][''][0], G['segments'][''][0]
+    # a match can be split into several sets (e.g. when it was resumed); join them in order
+    meta = [x for st in M['segments'][''] for x in st]; legs = [x for st in G['segments'][''] for x in st]
     if len(meta) != len(legs): raise RuntimeError(f'Leg count mismatch in {mid}')
     out = []
     for lm, lg in zip(meta, legs):
