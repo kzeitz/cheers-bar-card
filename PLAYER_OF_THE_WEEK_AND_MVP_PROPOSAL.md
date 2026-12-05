@@ -13,7 +13,7 @@ We propose one new formula for Player of the Week (POTW) and the Most Valuable P
 
 ## The formula
 
-Every turn earns points, plus bonuses for big shots, finishing and winning. The night score is the total divided by turns thrown, times 10, so a long night of doubles and a short night of singles compare fairly.
+Every turn earns points, plus bonuses for big shots, finishing and winning. The night score is the total divided by turns thrown, times 100, so a long night of doubles and a short night of singles compare fairly.
 
 | Part | What it rewards | Points |
 |---|---|---|
@@ -23,7 +23,7 @@ Every turn earns points, plus bonuses for big shots, finishing and winning. The 
 | **Finishing** | Checkouts and cricket closes | +3 each |
 | **Winning** | Legs won | +10 per leg won, to each player on the winning side |
 
-**Night score = (total points ÷ turns thrown) × 10.0.** Player of the Week is the highest night score. The MVP standing is unchanged: your average of your best 10 nights, ranked once you have played half the league nights. Subs are not ranked.
+**Night score = (total points ÷ turns thrown) × 100.** Player of the Week is the highest night score. The MVP standing is unchanged: your average of your best 10 nights, ranked once you have played half the league nights. Subs are not ranked.
 
 **Worked example.** Sierra Rensch, Monday 23 November: 61 turns, won 6 of 9 legs.
 
@@ -35,7 +35,7 @@ Every turn earns points, plus bonuses for big shots, finishing and winning. The 
 | Finishing: 5 checkouts or closes × 3 | 15 |
 | Winning: 6 legs × 10 | 60 |
 | **Total** | **268.3** |
-| **Night score: 268.3 ÷ 61 × 10.0** | **440** |
+| **Night score: 268.3 ÷ 61 × 100** | **440** |
 
 Scores are points per 100 turns, so they read as whole numbers in the hundreds: nights run about 300 to 500. Sierra's 440 means she averaged 4.4 points a turn.
 
