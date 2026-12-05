@@ -1,0 +1,169 @@
+# Player of the Week and MVP: proposed scoring
+
+Dec 4, 2026 · @Karlton Zeitz
+
+## Summary
+
+We propose one new formula for Player of the Week (POTW) and the Most Valuable Player (MVP) Season Standings. It keeps the heart of Monday's current rule, beating your own normal, and adds credit for skill, big shots, finishing and winning. We tested it on every turn of both Cheers leagues: Monday (3 weeks) and Wednesday (17 nights, the full ADA season).
+
+- **Same idea as before.** Beating your own normal is still about two-thirds of a typical score, and a lower-average player can still win any week.
+- **A high average is now a small advantage, not a penalty.** On Wednesday, the current rule puts the league's three best averages 17th, 19th and 20th. The proposal puts them 1st, 2nd and 5th.
+- **No numbers to re-tune.** The current rule relies on league averages and a 0.65 weighting that had to be set from early results. The proposal compares turns with your own history and the league's own turns, so it works the same in any league, including next Wednesday season.
+- **Every average group still wins weeks.** On Wednesday the weekly award splits 3 / 5 / 9 across the lower, middle and higher thirds by average.
+
+## The formula
+
+Every turn earns points, plus bonuses for big shots, finishing and winning. The night score is the total divided by turns thrown, times 10, so a long night of doubles and a short night of singles compare fairly.
+
+| Part | What it rewards | Points |
+|---|---|---|
+| **Personal** | Beating your own normal | 0–10 per turn: 0 for a turn at your usual level (your median), 10 for one as good as your best |
+| **Skill** | Good darts by league standards | A turn below your normal can still earn up to 3 if it beats the league's usual turn. Each turn takes the better of its personal or skill points |
+| **Big shots** | The rare turns | +1 for a ton or 5 marks, +2 for 140+ or 7 marks, +4 for 180 or 9 marks |
+| **Finishing** | Checkouts and cricket closes | +3 each |
+| **Winning** | Legs won | +10 per leg won, to each player on the winning side |
+
+**Night score = (total points ÷ turns thrown) × 10.0.** Player of the Week is the highest night score. The MVP standing is unchanged: your average of your best 10 nights, ranked once you have played half the league nights. Subs are not ranked.
+
+**Worked example.** Sierra Rensch, Monday 23 November: 61 turns, won 6 of 9 legs.
+
+| Part | Points |
+|---|---|
+| Personal, across 61 turns | 189.0 |
+| Skill | 1.3 |
+| Big shots: 5 marks, 100, 103 | 3 |
+| Finishing: 5 checkouts or closes × 3 | 15 |
+| Winning: 6 legs × 10 | 60 |
+| **Total** | **268.3** |
+| **Night score: 268.3 ÷ 61 × 10.0** | **440** |
+
+Scores are points per 100 turns, so they read as whole numbers in the hundreds: nights run about 300 to 500. Sierra's 440 means she averaged 4.4 points a turn.
+
+## Where each part's points come from
+
+Average night on Wednesday, for players across the range:
+
+| Player | Season 3DA | Personal | Skill | Big shots | Finishing | Winning | Night score |
+|---|---|---|---|---|---|---|---|
+| Bleu Patino | 56.7 | 235 | 12 | 17 | 21 | 98 | 383 |
+| Nathan Markham | 58.9 | 244 | 11 | 16 | 22 | 85 | 378 |
+| Larry Shattuck Jr. | 50.4 | 255 | 5 | 8 | 17 | 88 | 374 |
+| April Lapthorne | 37.4 | 278 | 0 | 1 | 11 | 72 | 361 |
+| Beth Davis | 38.8 | 254 | 0 | 3 | 6 | 56 | 319 |
+| Kurt Schmelzel | 36.4 | 258 | 0 | 1 | 6 | 50 | 316 |
+
+The personal part averages about 250 for everyone, whatever their average, so it is fair by design. Skill shows up where it is earned on the board that night: more legs won, more checkouts, more big turns. A low-average player who wins legs and plays above their normal, like April Lapthorne, scores close to the league's best.
+
+## What stays the same
+
+- **Beat your own normal.** This is still the core, about two-thirds of a typical score.
+- **Per turn.** Scores are per turn thrown, so format and number of legs don't matter.
+- **01 and cricket on one scale.** Monday's 19-points-a-mark equivalence carries over to big shots, and the league's own data confirms the pairs are about equally rare:
+
+| 01 turn | How often (Wed) | Cricket turn | How often (Wed) |
+|---|---|---|---|
+| Ton (100+) | 4.8% | 5 marks | 6.5% |
+| 140+ | 0.8% | 7 marks | 0.9% |
+| 180 | 0.07% | 9 marks | 0.09% |
+
+- **Closing still counts**, now as its own finishing bonus.
+- **MVP rules**: best 10 nights, ranked after half the league nights, subs listed separately.
+- **Handicaps are unchanged.**
+
+## What is better
+
+- **No numbers set from early results.** The current rule needs the league average (40.7 3DA, 1.55 marks) and the 0.65 weighting, and they only prove right or wrong after weeks of play. The proposal ranks each turn against your own history and the league's turns, so it adjusts itself. The same values work on Monday and Wednesday.
+- **Winning counts.** Darts is about winning legs. The current POTW ignores results.
+- **A 180 earns something extra.** It answers "why didn't my 180 win?" without letting one lucky turn decide the week.
+- **Easy to show.** The Bar Card and weekly report can show each player's five parts, so anyone can see why they placed where they did. The ADA keeps its MOTW values secret.
+
+## How it compares with the ADA's MOTW
+
+Not very different: it's the same family of formula, and three of the five parts have a direct ADA equivalent.
+
+| Our part | ADA's MOTW | Same idea? |
+|---|---|---|
+| **Personal** (beat your own normal) | Game PPDA minus your starting PPDA: how far you beat your own rating that night | Yes, measured differently |
+| **Winning** (+10 per leg) | Weight × percentage of games won | Yes |
+| **Big shots** | Bonuses for hat tricks, ton-80s and 9-mark rounds | Yes, but ours has more tiers and smaller values |
+| **Skill** | Nothing explicit; skill shows up through wins, helped by ADA handicaps that favor the stronger side | Ours is new |
+| **Finishing** | Nothing we could find | Ours is new |
+
+**Where we differ:**
+
+1. **How "beat your normal" is measured.** The ADA takes the difference between your average for the night and your rating, so one 180 moves the needle a lot and a steady night may not. We rank every turn against your own past turns, so each good turn counts and no single turn can count for more than 10.
+2. **Cricket counts.** In the Wednesday data, ADA's MOTW mostly followed singles 01 points per dart. Our personal part treats a good cricket turn the same as a good 01 turn.
+3. **The values are published.** The ADA keeps its weights and bonus values secret. Ours are in DECISIONS.md and on the Sheet, and every player can see their own five parts.
+4. **Fairer handicaps underneath.** Winning counts in both, but Monday's handicaps give the weaker side a better chance, so wins favor strong players less than on Wednesday.
+
+**For Wednesday players:** you keep the scoring idea you know (beat your rating, win games, earn bonuses for big shots). We've opened up the formula, counted cricket properly, and added credit for finishing and steady skill. That's why the season ranking comes out close to the ADA's while the weekly award goes round to more players.
+
+## Is it fairer?
+
+Wednesday, full season, 20 ranked regulars:
+
+| | Current Monday rule | Percentile only | Proposal | ADA MOTW (actual) |
+|---|---|---|---|---|
+| Weekly winners, lower / middle / higher average third | 8 / 6 / 3 | 5 / 7 / 5 | 3 / 5 / 9 | Weeks 9–17: all 9 from the higher third |
+| Bleu Patino's MVP rank | 20th | 16th | 2nd | 1st |
+| Nathan Markham | 17th | 3rd | 1st | 2nd |
+| Kurt Schmelzel | 1st | 11th | 16th | 20th |
+| Agreement with ADA season ranking (1 = same order, −1 = reversed) | −0.67 | 0.32 | 0.82 | — |
+
+The proposal gives Wednesday players a leaderboard close to the one they know from the ADA, while more players still get a shot at a weekly win than under the ADA. The current Monday rule nearly reverses the ADA order.
+
+**Proposal MVP standings, Wednesday season:**
+
+| Rank | Player | Season 3DA | Score | Current rule rank |
+|---|---|---|---|---|
+| 1 | Nathan Markham | 58.9 | 419 | 17 |
+| 2 | Bleu Patino | 56.7 | 412 | 20 |
+| 3 | Larry Shattuck Jr. | 50.4 | 408 | 7 |
+| 4 | Peyton Markham | 53.2 | 401 | 9 |
+| 5 | Joshua Satrom | 56.8 | 392 | 19 |
+| 6 | Danny Reed | 49.3 | 387 | 16 |
+| 7 | Ryan Quist | 39.3 | 385 | 8 |
+| 8 | Kevin Tenorio | 47.4 | 384 | 4 |
+| 9 | Ben Newman | 53.2 | 378 | 14 |
+| 10 | Karlton Zeitz | 50.7 | 378 | 15 |
+
+Ryan Quist (39.3 3DA) holds 7th, so the top 10 is not just the highest averages.
+
+## Monday so far
+
+Only 3 weeks, and week 3 is provisional until the 8 December makeup, so treat this as an example, not evidence.
+
+| Week | Published winner (current rule) | Proposal winner | Proposal 2nd and 3rd |
+|---|---|---|---|
+| 16 Nov | April Lapthorne | Josh Bieber | Larry Shattuck, Matthew Meyer |
+| 23 Nov | Sierra Rensch | Karlton Zeitz | Sierra Rensch, Shadd Cordrey |
+| 30 Nov | Mary Mejeur | Larry Shattuck | April Lapthorne, Donna Larson |
+
+Proposal MVP top 5 so far: Karlton Zeitz, Larry Shattuck, Josh Bieber, Matthew Meyer, Billy Guerrero. Published (current rule): Sierra Rensch, Billy Guerrero, Alicia Rosenbach, Donna Larson, Karlton Zeitz.
+
+**Disclosure:** Karlton Zeitz, who asked for this analysis, would win week 2 and lead the Monday MVP standings under the proposal (he was 2nd in week 2 under the current rule). The committee should weigh the proposal on the Wednesday season, where the sample is large.
+
+## What we tried along the way
+
+1. **Monday rule as written** (points above your average, weighted by league ÷ your average to the 0.65). Balanced on Monday's first weeks but on Wednesday's stronger field it sinks the best players. Fixing it means re-tuning the weighting for each league.
+2. **Weighting tuned to 0.4 for Wednesday.** Evened out the groups, but only by tuning after the fact.
+3. **Percentile scoring** (each turn against your own history). Removes the penalty with no tuning, but a high average is only neutral: Bleu 16th.
+4. **Blend each turn with the league.** Even a 25% league share handed 13 of 17 Wednesday weeks to the higher third and none to the lower third, because strong players beat the league's typical turn on nearly every turn.
+5. **Cushion for below-normal turns.** Works, and it became the proposal's skill part, but on its own it only rewards one aspect.
+6. **Bigger big-shot bonuses.** At +2 / +4 / +8 or more, the higher third won 12 to 16 of 17 weeks. Big turns are rare, so a big bonus decides weeks by luck. We kept it at +1 / +2 / +4.
+7. **Consistency** (few off turns). Considered and left out: it strongly favors high averages (+13% per 10 3DA on its own), and the personal and skill parts already reward a steady night.
+
+## How the values were chosen
+
+The committee's goals came first: a high average should be a small advantage, every average group should still win weeks, and beating your own normal should stay the biggest part. We tested a range of values on both leagues together and picked round numbers that meet those goals. They are then fixed, not re-tuned each season. Because each part is measured against your own turns or the league's own turns, the values do not depend on how strong a league is.
+
+## Caveats
+
+- Wednesday legs were played under ADA handicaps, where the weaker side wins less often than under Monday's. So the winning part probably favors strong players a little more in this test than it would under Monday handicaps.
+- A player's first night has no history, so it is compared with that night's own turns. A pooled comparison with similar-average players is an option.
+- Monday has only 3 weeks of data.
+- Wednesday data and the ADA comparisons come from the separate write-up: [Cheers Wednesday League: an experiment](https://claude.ai/artifact/FYp91UefSi6s5G1eseYofM).
+
+## If the committee approves
+
+The weekly update, weekly report, Bar Card stats panel, DECISIONS.md and the Google Sheet would switch to the new formula, with each player's five parts shown. Weeks 1–3 would be rescored so the season stays on one rule.
