@@ -4,8 +4,12 @@ Every release of the Bar Card, newest first. The version is shown at the bottom 
 
 To release: bump `VERSION` in `source/card/bar_card_template.html`, add an entry here, and use the version in the commit message.
 
+## v0.11.2 beta – 5 Dec 2026
+- **Version names:** rule versions are written "Handicap v1/v2" and "Scoring v1/v2", defined up front in DECISIONS.md. The rest of DECISIONS.md and the card's rules in brief just say handicap and scoring. The card's footer names the versions behind its numbers (Handicap v2 · Scoring v2).
+- No change to handicaps or scores.
+
 ## v0.11.1 beta – 5 Dec 2026
-- **Rule versions named:** rule sets now have numbers instead of "current", "old" or "new". Handicaps 1 (weeks 1–2) and Handicaps 2 (from week 3); Scoring 1 (weeks 1–3 as first published) and Scoring 2 (five-part, from 4 Dec). DECISIONS.md lists each one with its status. The weekly report and the stats panel say which scoring they use.
+- **Rule versions named:** rule sets now have numbers instead of "current", "old" or "new". Handicap v1 (weeks 1–2) and Handicap v2 (from week 3); Scoring v1 (weeks 1–3 as first published) and Scoring v2 (five-part, from 4 Dec). DECISIONS.md defines each one up front, with its status. The weekly report names the scoring version, and the Bar Card's footer names the handicap and scoring versions behind its numbers.
 - **Weekly update:** reads every set of a DartConnect match (a resumed match is split into sets). No Monday scores changed.
 - No change to handicaps or scores.
 
