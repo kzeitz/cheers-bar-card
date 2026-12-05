@@ -4,6 +4,11 @@ Every release of the Bar Card, newest first. The version is shown at the bottom 
 
 To release: bump `VERSION` in `source/card/bar_card_template.html`, add an entry here, and use the version in the commit message.
 
+## v0.11.1 beta – 5 Dec 2026
+- **Rule versions named:** rule sets now have numbers instead of "current", "old" or "new". Handicaps 1 (weeks 1–2) and Handicaps 2 (from week 3); Scoring 1 (weeks 1–3 as first published) and Scoring 2 (five-part, from 4 Dec). DECISIONS.md lists each one with its status. The weekly report and the stats panel say which scoring they use.
+- **Weekly update:** reads every set of a DartConnect match (a resumed match is split into sets). No Monday scores changed.
+- No change to handicaps or scores.
+
 ## v0.11.0 beta – 4 Dec 2026
 - **New Player of the Week scoring** (DECISIONS.md item 3). Each night score is now points per 100 turns from five parts: personal (each turn ranked against your own earlier turns, 0–10), skill (a turn below your usual can still earn up to 3 for beating the league's usual turn), big shots (ton or 5 marks +1, 140 or 7 marks +2, 180 or 9 marks +4), finishing (+3 per checkout or cricket close) and winning (+10 per leg won). A high average is no longer a penalty, and no league averages or weighting need re-tuning.
 - **Weeks 1–3 rescored** so the season is on one rule. Scores now run about 300–500 instead of about 1,000. Week 1: Josh Bieber (was April Lapthorne). Week 2: Karlton Zeitz (was Sierra Rensch). Week 3 (provisional): Larry Shattuck (was Mary Mejeur).

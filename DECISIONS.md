@@ -7,15 +7,28 @@ The Bar Card and the league Google Sheet follow the rules below. **Everything he
 
 > **Please weigh in before Monday, Nov 30.** Any handicap changes need to be decided before that night so every match is played under the same rules. Send your questions or comments to Beth or Karlton.
 
-_Last updated: 28 Nov 2026 (makeup matches: provisional Player of the Week, 10-day deadline; Player of the Week scoring fix, weeks 1 and 2 corrected; closing turns count double; standings average your best 10 nights; one handicap rule for every game; 3 Dec: why one big turn doesn't win Player of the Week; 4 Dec: subs aren't ranked, and the season standings are now the Most Valuable Player Season Standings; new Player of the Week scoring, weeks 1–3 rescored)_
+_Last updated: 28 Nov 2026 (makeup matches: provisional Player of the Week, 10-day deadline; Player of the Week scoring fix, weeks 1 and 2 corrected; closing turns count double; standings average your best 10 nights; one handicap rule for every game; 3 Dec: why one big turn doesn't win Player of the Week; 4 Dec: subs aren't ranked, and the season standings are now the Most Valuable Player Season Standings; new Player of the Week scoring, weeks 1–3 rescored; 5 Dec: rule versions named)_
+
+## Rule versions
+
+Our rules change as we learn. Each rule set gets a number, so any result can be traced to the rules it was scored with. A version's status says whether the rules committee has approved it.
+
+| Rule set | What it is | In use | Status |
+|---|---|---|---|
+| **Handicaps 1** | DartConnect's Pre-Match worksheet charts for doubles 501 and cricket; 501 × (lower ÷ higher) for singles | Weeks 1–2 (Nov 16, 23) | Replaced |
+| **Handicaps 2** | One rule for every game: the lower side's head start is the gap as a share of the game, capped (item 1) | From week 3 (Nov 30) | In use, awaiting committee approval |
+| **Scoring 1** ("above your average") | Points for each turn above your own average × (league average ÷ your average)^0.65, closing turns doubled, per 80 turns | Weeks 1–3 as first published | Replaced 4 Dec |
+| **Scoring 2** ("five-part") | Personal, skill, big shots, finishing and winning, per 100 turns (item 3) | From 4 Dec; weeks 1–3 rescored | In use, awaiting committee approval |
+
+The next change to either becomes Handicaps 3 or Scoring 3. The weekly report and the Bar Card name the version they use.
 
 ## Starting rules (all open to discussion)
 
 | Topic | Rule |
 |---|---|
 | Format | All 01 games are SISO: single in, single out. |
-| 501, singles and doubles (games 3, 4, 6, 7, 8, 10) | The lower side starts at 501 × (lower ÷ higher), but no lower than 326. Doubles use each team's average 3DA. (Changed 28 Nov, see item 1.) |
-| Cricket (games 1, 2, 5, 9) | The lower team gets 21 × (1 − lower ÷ higher) free marks, up to 7, using each team's average MPR. (Changed 28 Nov, see item 1.) |
+| 501, singles and doubles (games 3, 4, 6, 7, 8, 10) | The lower side starts at 501 × (lower ÷ higher), but no lower than 326. Doubles use each team's average 3DA. (Handicaps 2, from Nov 30; see item 1.) |
+| Cricket (games 1, 2, 5, 9) | The lower team gets 21 × (1 − lower ÷ higher) free marks, up to 7, using each team's average MPR. (Handicaps 2, from Nov 30; see item 1.) |
 | Cricket free marks | Any numbers, including the bull, but no more than 2 on one number. They score no points. |
 | 701 doubles (game 11) | Scratch. |
 | New players and subs | New player or sub with no league stats: pick "New player…" and enter their 3DA and MPR. |
@@ -35,7 +48,7 @@ The items below are the ones we already know need a decision. Anything in the st
 
 ### 1. Handicaps: one rule for every game
 
-**From Monday 30 Nov, every handicap works the same way.** Compare the two sides' averages. The lower side gets a head start equal to the gap as a share of the whole game, capped at about a third of the game. It's the same method the ADA's Neutralizer® used (see Precedent below).
+**Handicaps 2: from Monday 30 Nov, every handicap works the same way.** Compare the two sides' averages. The lower side gets a head start equal to the gap as a share of the whole game, capped at about a third of the game. It's the same method the ADA's Neutralizer® used (see Precedent below).
 
 | Game | Each side's average | Whole game | Lower side gets | Cap |
 |---|---|---|---|---|
@@ -129,7 +142,7 @@ Outside stats are also likely to be double-out (SIDO) averages, which run lower 
 
 ### 3. Player of the Week and Most Valuable Player Season Standings
 
-> **Changed 4 Dec: new scoring.** The first scoring rule (points above your own average, with a weighting) turned out to penalize high averages and needed re-tuning for each league. We adopted the five-part scoring below, and weeks 1–3 were rescored so the whole season is on one rule. Why we changed, and what we tested, is at the end of this item.
+> **Scoring 2, in use from 4 Dec (awaiting committee approval).** Scoring 1 (points above your own average, with a weighting) turned out to penalize high averages and needed re-tuning for each league. We switched to Scoring 2, the five-part scoring below, and weeks 1–3 were rescored so the whole season is on one rule. Why we changed, and what we tested, is at the end of this item.
 
 **The idea in one sentence:** you score for beating your own normal, with extra credit for skill, big shots, finishing and winning legs.
 
@@ -200,9 +213,9 @@ Player of the Week is each week's winner. Across the season, players are ranked 
 | Played 10 | all 10, good and bad |
 | Played 8 | not ranked yet (needs 10, half of 20) |
 
-#### Weeks 1–3 under the new scoring
+#### Weeks 1–3 under Scoring 2
 
-| Week | Player of the Week | Night score | Under the old scoring |
+| Week | Player of the Week | Night score | Under Scoring 1 |
 |---|---|---|---|
 | 1 (Nov 16) | Josh Bieber | 395 | April Lapthorne |
 | 2 (Nov 23) | Karlton Zeitz | 498 | Sierra Rensch |
@@ -216,13 +229,13 @@ Karlton Zeitz, who did the analysis behind this change, wins week 2 and leads th
 
 #### Why we changed, and how we checked it
 
-The first rule scored each turn as (turn − your own average) × (league average ÷ your average)^0.65. On Monday's first weeks it looked even, but scoring the Cheers Wednesday league's full ADA season (17 nights, 20 regulars) with it showed the problem: the league's three highest averages finished 17th, 19th and 20th. A high average was hit twice, a higher bar to beat and a weighting below 1, and fixing it meant re-tuning the 0.65 for each league after the fact.
+Scoring 1 scored each turn as (turn − your own average) × (league average ÷ your average)^0.65. On Monday's first weeks it looked even, but scoring the Cheers Wednesday league's full ADA season (17 nights, 20 regulars) with it showed the problem: the league's three highest averages finished 17th, 19th and 20th. A high average was hit twice, a higher bar to beat and a weighting below 1, and fixing it meant re-tuning the 0.65 for each league after the fact.
 
 We set the goals first: a high average should be a small advantage, not a penalty; every average group should still win weeks; and beating your own normal should stay the biggest part. The values above are round numbers that meet those goals on both leagues. They are fixed, not re-tuned each season: because each turn is ranked against your own turns or the league's own turns, they don't depend on how strong a league is.
 
 Wednesday full season, 20 ranked regulars:
 
-| | Old Monday rule | Percentile only (personal part alone) | New scoring | ADA's MOTW (actual) |
+| | Scoring 1 | Percentile only (personal part alone) | Scoring 2 | ADA's MOTW (actual) |
 |---|---|---|---|---|
 | Weekly winners, lower / middle / higher average third | 8 / 6 / 3 | 5 / 7 / 5 | 3 / 5 / 9 | Weeks 9–17: all 9 from the higher third |
 | League's three highest averages, MVP rank | 17th, 19th, 20th | 3rd, 5th, 16th | 1st, 2nd, 5th | 1st, 2nd, 5th |
@@ -231,7 +244,7 @@ Wednesday full season, 20 ranked regulars:
 The personal part averages about 250 per night for every player, whatever their average, so it's fair by design. Skill shows where it is earned on the board that night: more legs won, more checkouts, more big turns.
 
 Things we tried and dropped:
-- **The old rule with the weighting tuned to 0.4 for Wednesday.** Evened out the groups, but only by tuning after the fact, and a different league needs a different number.
+- **Scoring 1 with the weighting tuned to 0.4 for Wednesday.** Evened out the groups, but only by tuning after the fact, and a different league needs a different number.
 - **Percentile scoring alone** (the personal part). No tuning and no penalty, but a high average is only neutral.
 - **Blending each turn with the league.** Even a 25% league share gave the higher third 13 of 17 Wednesday weeks and the lower third none: strong players beat the league's typical turn on nearly every turn.
 - **Bigger big-shot bonuses.** At +2 / +4 / +8 or more, the higher third won 12 to 16 of 17 weeks. Big turns are rare, so a big bonus decides weeks by luck.
