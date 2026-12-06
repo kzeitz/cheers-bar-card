@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" role="img" aria-label="Average Wednesday night score by part for six players">
+  <rect width="720" height="330" fill="#ffffff"/>
+  <text x="20" y="28" font-size="16" fill="#1f2328">Where an average night's points come from (Scoring v2)</text>
+  <text x="20" y="48" fill="#59636e">Wednesday Summer/Fall 2026, points per 100 turns. Personal is about the same for everyone; skill shows in the rest.</text>
+
+  <!-- legend -->
+  <g font-size="11" fill="#1f2328">
+    <rect x="180" y="62" width="11" height="11" fill="#4c72b0"/><text x="195" y="72">Personal</text>
+    <rect x="255" y="62" width="11" height="11" fill="#8172b3"/><text x="270" y="72">Skill</text>
+    <rect x="310" y="62" width="11" height="11" fill="#dd8452"/><text x="325" y="72">Big shots</text>
+    <rect x="390" y="62" width="11" height="11" fill="#55a868"/><text x="405" y="72">Finishing</text>
+    <rect x="470" y="62" width="11" height="11" fill="#c44e52"/><text x="485" y="72">Winning</text>
+  </g>
+
+  <!-- rows: y = 90 + 36*i, bar height 22; x = 180 + points * 1.2 -->
+  <g font-size="12" fill="#1f2328">
+    <text x="20" y="106">Bleu Patino</text><text x="120" y="106" fill="#59636e" font-size="11">56.7 3DA</text>
+    <rect x="180" y="90" width="282" height="22" fill="#4c72b0"/><rect x="462" y="90" width="14.4" height="22" fill="#8172b3"/><rect x="476.4" y="90" width="20.4" height="22" fill="#dd8452"/><rect x="496.8" y="90" width="25.2" height="22" fill="#55a868"/><rect x="522" y="90" width="117.6" height="22" fill="#c44e52"/>
+    <text x="646" y="106">383</text>
+
+    <text x="20" y="142">Nathan Markham</text><text x="120" y="142" fill="#59636e" font-size="11">58.9 3DA</text>
+    <rect x="180" y="126" width="292.8" height="22" fill="#4c72b0"/><rect x="472.8" y="126" width="13.2" height="22" fill="#8172b3"/><rect x="486" y="126" width="19.2" height="22" fill="#dd8452"/><rect x="505.2" y="126" width="26.4" height="22" fill="#55a868"/><rect x="531.6" y="126" width="102" height="22" fill="#c44e52"/>
+    <text x="640" y="142">378</text>
+
+    <text x="20" y="178">Larry Shattuck Jr.</text><text x="120" y="178" fill="#59636e" font-size="11">50.4 3DA</text>
+    <rect x="180" y="162" width="306" height="22" fill="#4c72b0"/><rect x="486" y="162" width="6" height="22" fill="#8172b3"/><rect x="492" y="162" width="9.6" height="22" fill="#dd8452"/><rect x="501.6" y="162" width="20.4" height="22" fill="#55a868"/><rect x="522" y="162" width="105.6" height="22" fill="#c44e52"/>
+    <text x="634" y="178">374</text>
+
+    <text x="20" y="214">April Lapthorne</text><text x="120" y="214" fill="#59636e" font-size="11">37.4 3DA</text>
+    <rect x="180" y="198" width="333.6" height="22" fill="#4c72b0"/><rect x="513.6" y="198" width="1.2" height="22" fill="#dd8452"/><rect x="514.8" y="198" width="13.2" height="22" fill="#55a868"/><rect x="528" y="198" width="86.4" height="22" fill="#c44e52"/>
+    <text x="621" y="214">361</text>
+
+    <text x="20" y="250">Beth Davis</text><text x="120" y="250" fill="#59636e" font-size="11">38.8 3DA</text>
+    <rect x="180" y="234" width="304.8" height="22" fill="#4c72b0"/><rect x="484.8" y="234" width="3.6" height="22" fill="#dd8452"/><rect x="488.4" y="234" width="7.2" height="22" fill="#55a868"/><rect x="495.6" y="234" width="67.2" height="22" fill="#c44e52"/>
+    <text x="569" y="250">319</text>
+
+    <text x="20" y="286">Kurt Schmelzel</text><text x="120" y="286" fill="#59636e" font-size="11">36.4 3DA</text>
+    <rect x="180" y="270" width="309.6" height="22" fill="#4c72b0"/><rect x="489.6" y="270" width="1.2" height="22" fill="#dd8452"/><rect x="490.8" y="270" width="7.2" height="22" fill="#55a868"/><rect x="498" y="270" width="60" height="22" fill="#c44e52"/>
+    <text x="564" y="286">316</text>
+  </g>
+  <line x1="180" x2="180" y1="84" y2="300" stroke="#59636e"/>
+  <g font-size="10" fill="#59636e" text-anchor="middle">
+    <text x="180" y="316">0</text><text x="300" y="316">100</text><text x="420" y="316">200</text><text x="540" y="316">300</text><text x="660" y="316">400</text>
+  </g>
+</svg>

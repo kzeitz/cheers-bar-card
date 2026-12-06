@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 356" width="760" height="356" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" role="img" aria-label="The bigger the skill gap, the less often the weaker side wins">
+  <rect width="760" height="356" fill="#ffffff"/>
+  <text x="40" y="30" font-size="16" fill="#1f2328">The bigger the skill gap, the less often the weaker side wins</text>
+  <text x="40" y="52" fill="#59636e">Share of legs won by the weaker side, Wednesday Summer/Fall 2026, handicaps included</text>
+
+  <!-- 501 panel -->
+  <text x="40" y="80" font-size="13" fill="#1f2328">501 · by team 3DA gap</text>
+  <line x1="40" x2="370" y1="129.3" y2="129.3" stroke="#8c959f" stroke-dasharray="4 3"/>
+  <rect x="56.5" y="114.4" width="49.5" height="181.6" fill="#afb8c1"><title>501, gap under 4: weaker side won 97 of 178 legs (54%)</title></rect>
+  <rect x="139" y="132.2" width="49.5" height="163.8" fill="#afb8c1"><title>501, gap 4–8: weaker side won 58 of 118 legs (49%)</title></rect>
+  <rect x="221.5" y="156.3" width="49.5" height="139.7" fill="#afb8c1"><title>501, gap 8–14: weaker side won 57 of 136 legs (42%)</title></rect>
+  <rect x="304" y="188.2" width="49.5" height="107.8" fill="#cf222e"><title>501, gap 14+: weaker side won 22 of 68 legs (32%)</title></rect>
+  <g text-anchor="middle" fill="#1f2328">
+    <text x="81.25" y="130.4">54%</text>
+    <text x="163.75" y="148.2">49%</text>
+    <text x="246.25" y="172.3">42%</text>
+    <text x="328.75" y="182.2">32%</text>
+  </g>
+  <g text-anchor="middle" fill="#59636e">
+    <text x="81.25" y="314">under 4</text><text x="81.25" y="330" font-size="11">178 legs</text>
+    <text x="163.75" y="314">4–8</text><text x="163.75" y="330" font-size="11">118 legs</text>
+    <text x="246.25" y="314">8–14</text><text x="246.25" y="330" font-size="11">136 legs</text>
+    <text x="328.75" y="314">14+</text><text x="328.75" y="330" font-size="11">68 legs</text>
+  </g>
+  <line x1="40" x2="370" y1="296" y2="296" stroke="#59636e"/>
+
+  <!-- Cricket panel -->
+  <text x="420" y="80" font-size="13" fill="#1f2328">Cricket · by team MPR gap</text>
+  <line x1="420" x2="750" y1="129.3" y2="129.3" stroke="#8c959f" stroke-dasharray="4 3"/>
+  <rect x="436.5" y="150.2" width="49.5" height="145.8" fill="#afb8c1"><title>Cricket, gap under 0.2: weaker side won 63 of 144 legs (44%)</title></rect>
+  <rect x="519" y="182.3" width="49.5" height="113.7" fill="#cf222e"><title>Cricket, gap 0.2–0.4: weaker side won 29 of 85 legs (34%)</title></rect>
+  <rect x="601.5" y="207.6" width="49.5" height="88.4" fill="#cf222e"><title>Cricket, gap 0.4–0.7: weaker side won 26 of 98 legs (27%)</title></rect>
+  <rect x="684" y="295" width="49.5" height="1" fill="#cf222e"><title>Cricket, gap 0.7+: weaker side won 0 of 8 legs (0%)</title></rect>
+  <g text-anchor="middle" fill="#1f2328">
+    <text x="461.25" y="166.2">44%</text>
+    <text x="543.75" y="176.3">34%</text>
+    <text x="626.25" y="201.6">27%</text>
+    <text x="708.75" y="290">0%</text>
+  </g>
+  <g text-anchor="middle" fill="#59636e">
+    <text x="461.25" y="314">under 0.2</text><text x="461.25" y="330" font-size="11">144 legs</text>
+    <text x="543.75" y="314">0.2–0.4</text><text x="543.75" y="330" font-size="11">85 legs</text>
+    <text x="626.25" y="314">0.4–0.7</text><text x="626.25" y="330" font-size="11">98 legs</text>
+    <text x="708.75" y="314">0.7+</text><text x="708.75" y="330" font-size="11">8 legs</text>
+  </g>
+  <line x1="420" x2="750" y1="296" y2="296" stroke="#59636e"/>
+
+  <text x="750" y="123" text-anchor="end" fill="#59636e">fair = 50%</text>
+</svg>

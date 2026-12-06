@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" role="img" aria-label="Wednesday weekly winners by average group under each scoring rule">
+  <rect width="640" height="340" fill="#ffffff"/>
+  <text x="20" y="28" font-size="16" fill="#1f2328">Who wins Player of the Week, by average group</text>
+  <text x="20" y="48" fill="#59636e">Wednesday Summer/Fall 2026, 17 weeks, rescored with each rule. Thirds by each player's average going in.</text>
+
+  <g font-size="11" fill="#1f2328">
+    <rect x="160" y="62" width="11" height="11" fill="#e0a030"/><text x="175" y="72">Lower third</text>
+    <rect x="260" y="62" width="11" height="11" fill="#5b8def"/><text x="275" y="72">Middle third</text>
+    <rect x="365" y="62" width="11" height="11" fill="#3ba55c"/><text x="380" y="72">Higher third</text>
+  </g>
+
+  <!-- y: base 280, 20 px per week -->
+  <g stroke="#d0d7de">
+    <line x1="50" x2="610" y1="180" y2="180"/><line x1="50" x2="610" y1="80" y2="80"/>
+  </g>
+  <g font-size="10" fill="#59636e" text-anchor="end">
+    <text x="44" y="284">0</text><text x="44" y="184">5</text><text x="44" y="84">10</text>
+  </g>
+
+  <!-- Scoring v1: 8 / 6 / 3 -->
+  <rect x="70" y="120" width="40" height="160" fill="#e0a030"/><rect x="120" y="160" width="40" height="120" fill="#5b8def"/><rect x="170" y="220" width="40" height="60" fill="#3ba55c"/>
+  <g text-anchor="middle" fill="#1f2328"><text x="90" y="114">8</text><text x="140" y="154">6</text><text x="190" y="214">3</text></g>
+  <text x="140" y="302" text-anchor="middle" fill="#1f2328">Scoring v1</text>
+
+  <!-- Percentile only: 5 / 7 / 5 -->
+  <rect x="250" y="180" width="40" height="100" fill="#e0a030"/><rect x="300" y="140" width="40" height="140" fill="#5b8def"/><rect x="350" y="180" width="40" height="100" fill="#3ba55c"/>
+  <g text-anchor="middle" fill="#1f2328"><text x="270" y="174">5</text><text x="320" y="134">7</text><text x="370" y="174">5</text></g>
+  <text x="320" y="302" text-anchor="middle" fill="#1f2328">Percentile only</text>
+
+  <!-- Scoring v2: 3 / 5 / 9 -->
+  <rect x="430" y="220" width="40" height="60" fill="#e0a030"/><rect x="480" y="180" width="40" height="100" fill="#5b8def"/><rect x="530" y="100" width="40" height="180" fill="#3ba55c"/>
+  <g text-anchor="middle" fill="#1f2328"><text x="450" y="214">3</text><text x="500" y="174">5</text><text x="550" y="94">9</text></g>
+  <text x="500" y="302" text-anchor="middle" fill="#1f2328">Scoring v2</text>
+
+  <line x1="50" x2="610" y1="280" y2="280" stroke="#59636e"/>
+  <text x="20" y="328" font-size="11" fill="#59636e">For comparison, the ADA's MOTW went to the higher third in all 9 weeks we have reports for (weeks 9–17).</text>
+</svg>
