@@ -45,7 +45,7 @@ The ADA screenshots cover weeks 1 to 17 (every week played so far): weekly MOTW 
 Wednesday uses the ADA Neutralizer®, driven by one whole-number rating per player: their **PPDA** (points per dart average), recalculated every week from all their 01 and cricket games ([ADA rulebook](https://www.adadarters.com/wp-content/uploads/2017/03/ADA-Rulebook.pdf), Section IV). Using the ratings printed on the weekly ADA reports (the preseason ratings for week 1), the rule below reproduces the head start entered at the board exactly in most legs. We compared it with the handicap DartConnect records for each leg, across all 17 weeks. With $L$ the lower side's PPDA and $H$ the higher side's:
 
 ```math
-\text{501 start for the lower side} = \operatorname{round}\!\left(501\cdot\frac{L}{H}\right) \qquad\qquad \text{free cricket marks} = \operatorname{round}\!\left(21\left(1-\frac{L}{H}\right)\right)
+\text{501 start for the lower side} = \text{round}\!\left(501\cdot\frac{L}{H}\right) \qquad\qquad \text{free cricket marks} = \text{round}\!\left(21\left(1-\frac{L}{H}\right)\right)
 ```
 
 | Game | What is compared | Head start for the lower side | Head starts reproduced exactly (legs) |
