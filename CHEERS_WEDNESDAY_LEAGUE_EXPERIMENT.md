@@ -13,12 +13,14 @@ Dec 4, 2026 · Karlton Zeitz
 
 ## Summary
 
-The Wednesday Cheers doubles league is handicapped, but the stronger side still wins most legs, and its Member of the Week points mostly reward raw scoring. We pulled the whole Summer/Fall 2026 season from DartConnect (17 nights, 85 matches, 918 legs), matched it against 31 ADA report screenshots, and rescored it with Monday's rules, including Scoring v2, the Player of the Week scoring Monday has used since 4 Dec.
+Wednesday and Monday play the same game under closely related rules: the same 11-leg format, team points from legs won, and the same ratio rule for 501 head starts. This write-up uses the Wednesday season as a large test of Monday's rules. The two sets of rules agree on the core and differ in a few small ways, each explained below.
 
-1. **Handicaps:** Wednesday uses the ADA Neutralizer: 501 × (lower ÷ higher) with whole-number PPDA ratings that change weekly, and cricket marks from the same PPDA ratings. This reproduces about 4 in 5 head starts exactly.
+The Wednesday Cheers doubles league is handicapped, but the stronger side still wins most legs, and its Member of the Week points mostly reward raw scoring. We pulled the whole Summer/Fall 2026 season from DartConnect (17 nights, 85 matches, 918 legs), matched it against 67 ADA report screenshots (weeks 1 to 17), and rescored it with Monday's rules, including Scoring v2, the Player of the Week scoring Monday has used since 4 Dec.
+
+1. **Handicaps:** Wednesday uses the ADA Neutralizer: 501 × (lower ÷ higher) with whole-number PPDA ratings that change weekly, and cricket marks from the same PPDA ratings. This reproduces about 3 in 4 head starts exactly (588 of 793 legs). That is the same ratio rule Monday uses for 501.
 2. **Leg results:** the weaker side won 35% of cricket legs, 47% of 501 legs and 29% of 701 legs. Fair would be 50%.
 3. **Team standings follow skill:** team average and legs won per match correlate at 0.69.
-4. **Member of the Week (MOTW) favours stronger players:** points rise about 7 per point of 01 points-per-dart, and the higher-rated third averages 113 a week against 78 for the lower third (38% apart).
+4. **Member of the Week (MOTW) follows raw scoring, so stronger players earn more:** points rise about 7 per point of 01 points-per-dart, and players rated 17 or more average 116 a week against 78 for those rated 13 or less (about 50% more).
 5. **Monday's rules applied to Wednesday:** under Scoring v2, 11 different players win Player of the Week, every average group wins weeks (3 / 5 / 9 from lower to higher), and the MVP standings line up with the ADA's: Nathan Markham 1st, Bleu Patino 2nd. Scoring v1 put Bleu last, which is why it was replaced.
 
 ## The data
@@ -32,33 +34,33 @@ The league is a division of the American Darters Association on DartConnect: **8
 | Matches with turn-by-turn data | 85 |
 | Legs (cricket / 501 / 701) | 918 (335 / 500 / 83) |
 | Players (regulars and subs) | 33 |
-| ADA report screenshots transcribed | 31 |
+| ADA report screenshots transcribed (weeks 1 to 17) | 67 |
 
 The format is the same 11 legs as Monday: cricket in legs 1, 2, 5 and 9, 501 doubles in 3 and 7, 501 singles in 4, 6, 8 and 10, and 701 in leg 11. Every leg's turns, handicap and winner came from the public DartConnect recaps. Players' averages were worked out from those turns because DartConnect's season leaderboard for this division is incomplete.
 
-The ADA screenshots cover weeks 9 to 17: weekly MOTW lists with each player's PPDA rating, running MOTW totals, and division standings with team points per week. They were cross-checked against each other: summaries rise by exactly each week's points, and team points per week add to the totals.
+The ADA screenshots cover weeks 1 to 17 (every week played so far): weekly MOTW lists with each player's PPDA rating, running MOTW totals, and division standings with team points per week. They were cross-checked against each other: summaries rise by exactly each week's points, and team points per week add to the totals.
 
 ## How Wednesday handicaps work
 
-Wednesday uses the ADA Neutralizer®, driven by one whole-number rating per player: their **PPDA** (points per dart average), recalculated every week from all their 01 and cricket games ([ADA rulebook](https://www.adadarters.com/wp-content/uploads/2017/03/ADA-Rulebook.pdf), Section IV). Using the ratings printed on the weekly ADA reports, the rule below reproduces the head start entered at the board exactly in most legs. With $L$ the lower side's PPDA and $H$ the higher side's:
+Wednesday uses the ADA Neutralizer®, driven by one whole-number rating per player: their **PPDA** (points per dart average), recalculated every week from all their 01 and cricket games ([ADA rulebook](https://www.adadarters.com/wp-content/uploads/2017/03/ADA-Rulebook.pdf), Section IV). Using the ratings printed on the weekly ADA reports (the preseason ratings for week 1), the rule below reproduces the head start entered at the board exactly in most legs. We compared it with the handicap DartConnect records for each leg, across all 17 weeks. With $L$ the lower side's PPDA and $H$ the higher side's:
 
 ```math
 \text{501 start for the lower side} = \operatorname{round}\!\left(501\cdot\frac{L}{H}\right) \qquad\qquad \text{free cricket marks} = \operatorname{round}\!\left(21\left(1-\frac{L}{H}\right)\right)
 ```
 
-| Game | What is compared | Head start for the lower side | Exact matches |
+| Game | What is compared | Head start for the lower side | Head starts reproduced exactly (legs) |
 | --- | --- | --- | --- |
-| 501 singles | Each player's PPDA | Starts at 501 × (lower ÷ higher), rounded; no cap | 142 of 173 (82%) |
-| 501 doubles | Each team's PPDA total (an odd total goes up to the next even number) | Same formula | 66 of 87 (76%) |
-| Cricket | Each team's PPDA total, rounded up to even | 21 × (1 − lower ÷ higher) free marks, rounded | 131 of 175 (75%) |
+| 501 singles | Each player's PPDA | Starts at 501 × (lower ÷ higher), rounded; no cap | 249 of 325 (77%) |
+| 501 doubles | Each team's PPDA total (an odd total goes up to the next even number) | Same formula | 111 of 153 (73%) |
+| Cricket | Each team's PPDA total, rounded up to even | 21 × (1 − lower ÷ higher) free marks, rounded | 228 of 315 (72%) |
 | 701 | – | Scratch | – |
 
-Most misses are whole matches where one player's rating was a point different from the report, which points to the rating being updated mid-week, not to a different rule. Because ratings move every week, no single fixed rating per player fits the season (that version matched only about 1 in 4).
+About 6 in 10 of the 501 misses (70 of 118) disappear if one player's rating is a point different from the report, which points to ratings being updated mid-week, not to a different rule. Because ratings move every week, no single fixed rating per player fits the season (that version matched only about 1 in 6). 42 legs are left out because a sub's rating was not on the reports.
 
-Two differences from Monday matter:
+Two small differences from Monday, and why Monday chose differently:
 
 - **Cricket is handicapped from 01 skill, not cricket skill.** A pair who are stronger at cricket than at 01 gets more help than it needs, and the reverse.
-- **There is no cap.** Wednesday head starts reached 240 points; Monday caps at 175.
+- **There is no cap.** Wednesday head starts reached 240 points; Monday caps at 175. Monday's cap keeps any team from starting more than about a third of the game ahead, because the biggest gaps tend to come from the shakiest numbers.
 
 ## How Wednesday points work
 
@@ -70,20 +72,20 @@ Two differences from Monday matter:
 \text{MOTW} = A\cdot\frac{\text{games won}}{\text{games played}} + B\cdot\left(\text{game PPDA} - \text{starting PPDA}\right) + \text{hat tricks} + \text{ton-80s} + \text{nine-marks}
 ```
 
-We fitted that against 164 player-weeks (weeks 9 to 17) using each player's own turns. What the numbers show:
+We fitted that against 313 player-weeks (weeks 1 to 17), using each player's own turns from DartConnect and the weekly points on the ADA reports. What the numbers show:
 
-- **Raw 01 scoring drives it.** A player's 01 points per dart that night, mostly from the singles games, explains about 80% of the weekly MOTW points: roughly 7 points per point of PPD.
-- **The "minus your rating" part is weak.** Each rating point costs only about 0.8 MOTW points, nowhere near the 7 that each PPD point earns. So a high-rated player throwing their normal game still scores far more than a low-rated player throwing above theirs.
-- **Winning counts little.** Going from no games won to all nine games is worth about 23 points.
+- **Raw 01 scoring drives it.** A player's 01 points per dart that night, mostly from the singles games, explains about 63% of the weekly MOTW points on its own, and 67% with everything else we could measure: roughly 7 points per point of PPD.
+- **The "minus your rating" part is weak.** Each rating point costs under half a MOTW point (about 0.4), nowhere near the 7 that each PPD point earns. So a high-rated player throwing their normal game still scores far more than a low-rated player throwing above theirs.
+- **Winning counts little.** Going from no games won to all nine games is worth about 21 points.
 - **Cricket barely registers** once 01 scoring is known.
 
 The season MOTW table is a running total, so players who miss nights or sub fall behind regardless of how they throw.
 
-We could not reproduce MOTW to the decimal: the ADA's values are secret and its inputs come from the paper scoresheets, which differ slightly from DartConnect. The remaining error is about ±11 points a week.
+We could not reproduce MOTW to the decimal: the ADA's values aren't published and its inputs come from the paper scoresheets, which differ slightly from DartConnect. The remaining error is about ±16 points a week.
 
-## Is the Wednesday league fair?
+## How well do the handicaps level the field?
 
-Not for big skill gaps. With a handicap on, a fair system would give the weaker side about half the legs; overall it won 35% of cricket legs, 47% of 501 legs and 29% of 701 legs (701 is scratch).
+For close matches, yes; for big skill gaps, less so. With a handicap on, a fair system would give the weaker side about half the legs; overall it won 35% of cricket legs, 47% of 501 legs and 29% of 701 legs (701 is scratch).
 
 ![Share of legs won by the weaker side, by skill gap, Wednesday Summer/Fall 2026](docs/img/weaker_side_win_rate.svg)
 
@@ -92,7 +94,7 @@ Not for big skill gaps. With a handicap on, a fair system would give the weaker 
 - **501 is fair for close matches and falls away for big gaps:** 54% with a gap under 4 points of 3DA, 32% at 14 or more. Wednesday's head starts at those gaps average 158 points, the same as Monday's rule would give, so the 501 × (lower ÷ higher) formula itself falls short for large gaps.
 - **Cricket is under-handicapped:** at a 0.4–0.7 MPR gap Wednesday gave about 3.4 free marks where Monday's rule gives 5.5, and the weaker side won 27%.
 - **Team standings follow skill:** team average and legs won per match correlate at 0.69. Duck Farts leads with 7.2 legs a match; the three weakest teams (Caress of Steel, Cognitive Dissonance, Rogue One) are the bottom three.
-- **MOTW favours stronger players:** weekly points average 113 for players rated 17 or more, 91 for 14–16 and 78 for 13 or less. Every weekly MOTW from week 9 to 17 went to a player rated 16 or higher.
+- **MOTW follows raw scoring, so stronger players earn more:** across all 17 weeks, weekly points average 116 for players rated 17 or more, 92 for 14–16 and 78 for 13 or less (328 player-weeks). Every weekly MOTW from week 1 to 17 went to a player rated 16 or higher.
 
 ## The Wednesday season under Monday's Scoring v2
 
@@ -120,7 +122,7 @@ On 4 Dec Monday adopted new Player of the Week scoring (DECISIONS.md item 3). Ev
 
 ![Wednesday Player of the Week winners by average group, under each rule](docs/img/potw_winners_by_group.svg)
 
-Across the season the weekly award splits 3 / 5 / 9 across the lower, middle and higher thirds by average (Scoring v1: 8 / 6 / 3). For weeks 9 to 17, where we have the ADA reports, the ADA's MOTW went to a player rated 16 or higher every week (Bleu Patino four times); under Scoring v2 the same nine weeks went to six different players, including April Lapthorne, a sub averaging 37.4. Karlton Zeitz, who did this analysis, wins three Wednesday weeks under Scoring v2.
+Across the season the weekly award splits 3 / 5 / 9 across the lower, middle and higher thirds by average (Scoring v1: 8 / 6 / 3). The ADA's MOTW went to a player rated 16 or higher in all 17 weeks (seven different winners; Bleu Patino six times); under Scoring v2 weeks 9 to 17 went to six different players, including April Lapthorne, a sub averaging 37.4. Karlton Zeitz, who did this analysis, wins three Wednesday weeks under Scoring v2.
 
 **Most Valuable Player Season Standings** (average of each player's best 10 nights; regulars who played at least half the nights):
 
@@ -232,7 +234,7 @@ Monday's approach holds up, with two changes worth taking to the rules committee
 Three things Wednesday confirms Monday got right:
 
 - **Cricket handicaps from MPR, not 01 skill.** Wednesday's cricket marks come from PPDA ratings and are about 2 marks short at a 0.4–0.7 MPR gap; the weaker side won 27%.
-- **Giving everyone a real chance at Player of the Week.** The ADA's MOTW tracks raw 01 scoring, and every weekly winner from week 9 on was rated 16 or higher.
+- **Giving everyone a real chance at Player of the Week.** The ADA's MOTW tracks raw 01 scoring, and every weekly winner in weeks 1 to 17 was rated 16 or higher.
 - **Average of best nights, not a running total.** MOTW's running total penalises byes, missed nights and subs.
 
 ## Method notes and caveats
@@ -240,7 +242,7 @@ Three things Wednesday confirms Monday got right:
 - **Skill measure for fairness:** each side's season average from the turn data (team = average of the two players). It is the best estimate of true skill, but it includes the night being judged.
 - **Makeups:** a makeup is counted on the Wednesday of the week it was played. The ADA reports place a few of them in a different week, so weeks 4, 5, 8, 10 and 11 differ slightly between the two.
 - **Missing data:** two matches are only partly recorded on DartConnect (4 legs and 1 leg). Player-weeks with fewer than 8 legs were left out of the MOTW fit.
-- **ADA reports:** we had weeks 9 to 17 only. Joshua Satrom's running total is off by exactly 3 points in three weeks, and four week-10 scores were entered late; both are in the ADA's own reports.
-- **MOTW fit:** a least-squares fit on 164 player-weeks; the remaining error is about ±11 points a week.
+- **ADA reports:** every figure here uses all 17 weeks played. Joshua Satrom's running total is off by exactly 3 points in three weeks, and four week-10 scores were entered late; both are in the ADA's own reports.
+- **MOTW fit:** a least-squares fit on 313 player-weeks; the remaining error is about ±16 points a week.
 
-Sources: [DartConnect TV, ADA Summer/Fall 2026](https://tv.dartconnect.com/league/ada/matches/24394) · [DartConnect recaps](https://recap.dartconnect.com/) · [ADA League Rules (Neutralizer®)](https://www.adadarters.com/wp-content/uploads/2017/03/ADA-Rulebook.pdf) · [ADA Member of the Week](https://americandartsassociation.rsportz.com/pages/memberoftheweek) · ADA MOTW and Division Standings reports, weeks 9–17 (screenshots).
+Sources: [DartConnect TV, ADA Summer/Fall 2026](https://tv.dartconnect.com/league/ada/matches/24394) · [DartConnect recaps](https://recap.dartconnect.com/) · [ADA League Rules (Neutralizer®)](https://www.adadarters.com/wp-content/uploads/2017/03/ADA-Rulebook.pdf) · [ADA Member of the Week](https://americandartsassociation.rsportz.com/pages/memberoftheweek) · ADA MOTW and Division Standings reports, weeks 1–17 (screenshots).

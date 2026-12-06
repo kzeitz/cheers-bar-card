@@ -4,6 +4,11 @@ Every release of the Bar Card, newest first. The version is shown at the bottom 
 
 To release: bump `VERSION` in `source/card/bar_card_template.html`, add an entry here, and use the version in the commit message.
 
+## v0.11.3 beta – 5 Dec 2026
+- **Rules in brief:** a new first line says the handicap is the ADA Neutralizer's method, and names the two differences (cricket uses MPR; head starts are capped) with the reason for the cap. DECISIONS.md, the Sheet's How It Works tab and the Wednesday and Player of the Week write-ups now lead with how closely the rules follow the ADA's, and give a reason beside each difference.
+- **Sheet:** the Players and Teams tabs, the Handicap tab's date and week, and the rule-status wording now update themselves from the weekly update (see source/workbook/sheet_automation.gs).
+- No change to handicaps or scores.
+
 ## v0.11.2 beta – 5 Dec 2026
 - **Version names:** rule versions are written "Handicap v1/v2" and "Scoring v1/v2", defined up front in DECISIONS.md. The rest of DECISIONS.md and the card's rules in brief just say handicap and scoring. The card's footer names the versions behind its numbers (Handicap v2 · Scoring v2).
 - No change to handicaps or scores.

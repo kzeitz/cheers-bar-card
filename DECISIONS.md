@@ -3,11 +3,29 @@
 Cheers Monday Doubles Dart League · Monday Mixed Doubles · Winter/Spring 2026/27
 Bar Card: https://kzeitz.github.io/cheers-bar-card/ (v0.11 beta)
 
-The Bar Card and the league Google Sheet follow the rules below. **Everything here is open to discussion.** The starting rules were chosen because they seemed obvious and straightforward, not because they are final. Final rulings belong to the league rules committee.
+The Bar Card and the league Google Sheet follow the rules below. **Everything here is open to discussion.** The starting rules were chosen because they seemed obvious and straightforward, not because they are final. Final rulings belong to the league rules committee. Once the open questions below are settled, this document will be renamed **Rules v1.0**.
 
 > **Please weigh in before Monday, Nov 30.** Any handicap changes need to be decided before that night so every match is played under the same rules. Send your questions or comments to Beth or Karlton.
 
-_Last updated: 28 Nov 2026 (makeup matches: provisional Player of the Week, 10-day deadline; Player of the Week scoring fix, weeks 1 and 2 corrected; closing turns count double; standings average your best 10 nights; one handicap rule for every game; 3 Dec: why one big turn doesn't win Player of the Week; 4 Dec: subs aren't ranked, and the season standings are now the Most Valuable Player Season Standings; new Player of the Week scoring, weeks 1–3 rescored; 5 Dec: rule versions named)_
+_Last updated: 28 Nov 2026 (makeup matches: provisional Player of the Week, 10-day deadline; Player of the Week scoring fix, weeks 1 and 2 corrected; closing turns count double; standings average your best 10 nights; one handicap rule for every game; 3 Dec: why one big turn doesn't win Player of the Week; 4 Dec: subs aren't ranked, and the season standings are now the Most Valuable Player Season Standings; new Player of the Week scoring, weeks 1–3 rescored; 5 Dec: rule versions named; comparison with the ADA's rules added up front; Handicap v2 marked settled)_
+
+## How this compares with the ADA's rules
+
+The handicap and the scoring follow the ADA's own rules closely. Where we differ, the reason is given next to the difference.
+
+**What is the same**
+
+- **The handicap is the Neutralizer's method.** The lower side starts at 501 × (lower ÷ higher), and cricket free marks are 21 × (1 − lower ÷ higher). Both match the worked examples in the ADA rulebook exactly (see item 1), and free marks are placed the ADA's way: any numbers, no more than 2 on one number.
+- **Player of the Week uses Member of the Week's recipe.** You score for beating your own rating, for winning games and for big shots (hat tricks, ton-80s, 9-mark rounds). All three are in the scoring (item 3).
+- **Same game, same team points.** The 11-leg format is the same, and team points are legs won.
+
+**Where we differ, and why**
+
+- **Cricket head starts come from cricket averages (MPR).** The Neutralizer uses one 01-based rating for both games, so a pair better at cricket than at 01 gets more help than it needs, and the reverse. On Wednesday the weaker side won 27% of cricket legs at gaps of 0.4–0.7 MPR.
+- **Head starts are capped (175 points, 7 marks).** The ADA rulebook states no cap on 01 head starts (Wednesday's reached 240 points), and its two-marks-per-number limit allows up to 14 free marks in cricket. The biggest gaps tend to come from the shakiest numbers, like one bad first night, and the caps keep any team from starting more than about a third of the game ahead.
+- **Beating your own rating is counted per turn.** The ADA compares your night's average with your rating, so one 180 moves it a lot. Ranking every turn means each good turn counts and no single turn can decide a week.
+- **Two parts are added: skill and finishing.** Skill makes a high average a small advantage instead of a penalty. Finishing rewards closing legs.
+- **The values are published.** Every player can see how their night was scored.
 
 ## Rule versions
 
@@ -16,7 +34,7 @@ Our rules change as we learn, so each version of the handicap and scoring rules 
 | Rule set | What it is | In use | Status |
 |---|---|---|---|
 | **Handicap v1** | DartConnect's Pre-Match worksheet charts for doubles 501 and cricket; 501 × (lower ÷ higher) for singles | Weeks 1–2 (Nov 16, 23) | Replaced |
-| **Handicap v2** | One rule for every game: the lower side's head start is the gap as a share of the game, capped (item 1) | From week 3 (Nov 30) | In use, awaiting committee approval |
+| **Handicap v2** | One rule for every game: the lower side's head start is the gap as a share of the game, capped (item 1) | From week 3 (Nov 30) | In use, settled |
 | **Scoring v1** ("above your average") | Points for each turn above your own average × (league average ÷ your average)^0.65, closing turns doubled, per 80 turns | Weeks 1–3 as first published | Replaced 4 Dec |
 | **Scoring v2** ("five-part") | Personal, skill, big shots, finishing and winning, per 100 turns (item 3) | From 4 Dec; weeks 1–3 rescored | In use, awaiting committee approval |
 
@@ -27,6 +45,7 @@ The next change to either becomes Handicap v3 or Scoring v3. The weekly report a
 | Topic | Rule |
 |---|---|
 | Format | All 01 games are SISO: single in, single out. |
+| Method | Same method as the ADA Neutralizer: the lower side's head start comes from the ratio of the two averages. We use cricket averages (MPR) for cricket, and cap head starts so no team starts more than about a third of the game ahead. |
 | 501, singles and doubles (games 3, 4, 6, 7, 8, 10) | The lower side starts at 501 × (lower ÷ higher), but no lower than 326. Doubles use each team's average 3DA. (Changed Nov 30; see item 1.) |
 | Cricket (games 1, 2, 5, 9) | The lower team gets 21 × (1 − lower ÷ higher) free marks, up to 7, using each team's average MPR. (Changed Nov 30; see item 1.) |
 | Cricket free marks | Any numbers, including the bull, but no more than 2 on one number. They score no points. |
@@ -144,7 +163,7 @@ Outside stats are also likely to be double-out (SIDO) averages, which run lower 
 
 > **Changed 4 Dec (awaiting committee approval).** The original scoring (points above your own average, with a weighting) turned out to penalize high averages and needed re-tuning for each league. We switched to the five-part scoring below, and weeks 1–3 were rescored so the whole season is on one rule. Why we changed, and what we tested, is at the end of this item.
 
-**The idea in one sentence:** you score for beating your own normal, with extra credit for skill, big shots, finishing and winning legs.
+**The idea in one sentence:** you score for beating your own normal, with extra credit for skill, big shots, finishing and winning legs. It is the ADA's Member of the Week recipe (beat your own rating, win games, earn big-shot bonuses) plus credit for skill and finishing.
 
 #### How a night is scored
 
@@ -237,7 +256,7 @@ Wednesday full season, 20 ranked regulars:
 
 | | Original scoring | Percentile only (personal part alone) | Five-part scoring | ADA's MOTW (actual) |
 |---|---|---|---|---|
-| Weekly winners, lower / middle / higher average third | 8 / 6 / 3 | 5 / 7 / 5 | 3 / 5 / 9 | Weeks 9–17: all 9 from the higher third |
+| Weekly winners, lower / middle / higher average third | 8 / 6 / 3 | 5 / 7 / 5 | 3 / 5 / 9 | Weeks 1–17: all 17 from the higher third |
 | League's three highest averages, MVP rank | 17th, 19th, 20th | 3rd, 5th, 16th | 1st, 2nd, 5th | 1st, 2nd, 5th |
 | Agreement with the ADA season ranking (1 = same order, −1 = reversed) | −0.67 | 0.32 | 0.82 | — |
 

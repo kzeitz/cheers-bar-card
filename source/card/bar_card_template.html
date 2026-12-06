@@ -96,6 +96,7 @@
     <summary><h2 id="h-rules">The rules in brief</h2></summary>
     <div class="rulesbody">
     <div id="fmtRule"></div>
+    <div>Same method as the ADA Neutralizer: the lower side's head start comes from the ratio of the two averages. We use cricket averages (MPR) for cricket, and cap head starts so no team starts more than about a third of the game ahead.</div>
     <div>501, singles and doubles: the lower side starts at 501 × (lower ÷ higher), but no lower than 326. Doubles use each team's average 3DA.</div>
     <div>Cricket: the lower team gets 21 × (1 − lower ÷ higher) free marks, up to 7, using each team's average MPR.</div>
     <div>Cricket free marks: any numbers, including the bull, but no more than 2 on one number. They score no points.</div>
@@ -119,7 +120,7 @@
 
 <script>
 const DATA = /*DATA*/;
-const VERSION = {number:'0.11.2', released:'2026-12-05'};
+const VERSION = {number:'0.11.3', released:'2026-12-05'};
 const RULES = {handicap:'v2', scoring:'v2'};  // rule versions behind the card's numbers (DECISIONS.md, Rule versions)  // bump on each release
 
 /* ---------- pure calculation (tested against the workbook) ---------- */

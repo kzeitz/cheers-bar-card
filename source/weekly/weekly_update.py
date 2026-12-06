@@ -9,7 +9,8 @@ What it does (rules: DECISIONS.md items 3 and 4):
      Each completed match is saved once under source/data/matches/ and never fetched again.
   2. Adds a stats snapshot to source/card/data.json from DartConnect's public leaderboard
      (the same numbers as the League Portal export) after each new league night.
-  2b. Writes reports/player_stats.csv (latest snapshot: 3DA, MPR, legs played) for the Sheet's Stats Feed tab.
+  2b. Writes the Sheet's feeds in reports/: player_stats.csv (latest snapshot: 3DA, MPR, legs, team), sheet_teams.csv,
+      sheet_schedule.csv and rule_status.csv (from source/data/rule_status.json). The Sheet reads them on its Stats Feed tab.
   3. Scores every player-night for Player of the Week (personal, skill, big shots, finishing,
      winning) and rebuilds reports/potw_nights.csv
      (the Google Sheet reads this file).
@@ -439,18 +440,43 @@ def player_stats(data, matches, rows, weeks):
     return {'asof': weeks[-1]['w'] if weeks else 0, 'names': names, 'players': P, 'legs': legs}
 
 # ------------------------------------------------------------------ Sheet stats
-def write_player_stats_csv(snapshots, path):
+def write_player_stats_csv(snapshots, path, teams=None):
     """reports/player_stats.csv: one row per player from the latest stats snapshot, for the Sheet's Stats Feed tab.
-    Same arithmetic as the Bar Card: 3DA = '01 points / darts x 3, MPR = cricket marks / darts x 3, legs = '01 + cricket legs."""
+    Same arithmetic as the Bar Card: 3DA = '01 points / darts x 3, MPR = cricket marks / darts x 3, legs = '01 + cricket legs.
+    Team is the player's roster team, or 'Sub' for anyone not on a roster. (New columns go on the end so older Sheet lookups keep working.)"""
     if not snapshots: return
     s = max(snapshots, key=lambda x: x['through'])
+    team_of = {k: t for t, keys in (teams or {}).items() for k in keys}
     with open(path, 'w', newline='', encoding='utf-8') as f:
         w = csv.writer(f, lineterminator='\n')
-        w.writerow(['Player', '3DA', 'MPR', 'Legs played', 'Stats through'])
+        w.writerow(['Player', '3DA', 'MPR', 'Legs played', 'Stats through', 'Team'])
         for key in sorted(s['players']):
             v = s['players'][key]
             w.writerow([key, f'{r2(v[1] / v[0] * 3):.2f}' if v[0] else '', f'{r2(v[4] / v[3] * 3):.2f}' if v[3] else '',
-                        v[2] + v[5], s['through']])
+                        v[2] + v[5], s['through'], team_of.get(key, 'Sub')])
+
+def write_sheet_feeds(data):
+    """Small CSVs the Sheet's Stats Feed tab reads, so nothing on the Sheet has to be typed by hand:
+    sheet_teams.csv (rosters, captains, subs from teams.json), sheet_schedule.csv (league nights),
+    rule_status.csv (from source/data/rule_status.json: where each rule version stands)."""
+    with open(P('reports', 'sheet_teams.csv'), 'w', newline='', encoding='utf-8') as f:
+        w = csv.writer(f, lineterminator='\n')
+        w.writerow(['Kind', 'Team', 'Captain', 'Other regular'])
+        for team, keys in data['teams'].items():
+            w.writerow(['roster', team, keys[0] if keys else '', keys[1] if len(keys) > 1 else ''])
+        for s in data.get('subs', []):
+            w.writerow(['sub', '', s, ''])
+    nights = sorted({(d, rnd) for rnd, d, _, _ in data['schedule']})
+    with open(P('reports', 'sheet_schedule.csv'), 'w', newline='', encoding='utf-8') as f:
+        w = csv.writer(f, lineterminator='\n')
+        w.writerow(['Week', 'Date'])
+        for d, rnd in nights: w.writerow([rnd, d])
+    sf = P('source', 'data', 'rule_status.json')
+    if os.path.exists(sf):
+        with open(P('reports', 'rule_status.csv'), 'w', newline='', encoding='utf-8') as f:
+            w = csv.writer(f, lineterminator='\n')
+            w.writerow(['Rule', 'Status'])
+            for rule, status in json.load(open(sf, encoding='utf-8')).items(): w.writerow([rule, status])
 
 # ------------------------------------------------------------------ main
 def main():
@@ -546,11 +572,12 @@ def main():
         for r in sorted([r for r in rows if r['date'] in wk_of], key=lambda r: (r['date'], -r['score'], r['player'])):
             w.writerow([wk_of[r['date']], r['date'], r['player'], r['team'], f"{r['t3']:.2f}", f"{r['won']} of {r['legs']}", r['turns'], r['score'], r['best']])
 
-    # season stats for the Sheet's Players tab (same numbers as the Bar Card's latest stats snapshot)
+    # feeds for the Sheet's Stats Feed tab (stats, teams, schedule, rule status)
     try:
-        write_player_stats_csv(data['snapshots'], P('reports', 'player_stats.csv'))
+        write_player_stats_csv(data['snapshots'], P('reports', 'player_stats.csv'), data['teams'])
+        write_sheet_feeds(data)
     except Exception as e:   # never let this stop the weekly update
-        print('warning: player_stats.csv not written:', e)
+        print('warning: Sheet feeds not written:', e)
 
     # per-player stats for the Bar Card (Your stats / Compare)
     data['stats'] = player_stats(data, matches, rows, weeks)

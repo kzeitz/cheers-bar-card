@@ -13,12 +13,30 @@ Dec 4, 2026 · Karlton Zeitz
 
 ## Summary
 
-This is the case for **Scoring v2**, the five-part formula for Player of the Week (POTW) and the Most Valuable Player (MVP) Season Standings. It has been in use since 4 Dec and is awaiting committee approval. **Scoring v1** is the original rule: points for each turn above your own average, with a 0.65 weighting. Scoring v2 keeps its heart, beating your own normal, and adds credit for skill, big shots, finishing and winning. We tested it on every turn of both Cheers leagues: Monday (3 weeks) and Wednesday (17 nights, the full ADA season).
+This is the case for **Scoring v2**, the five-part formula for Player of the Week (POTW) and the Most Valuable Player (MVP) Season Standings. It has been in use since 4 Dec and is awaiting committee approval. **Scoring v1** is the original rule: points for each turn above your own average, with a 0.65 weighting. Scoring v2 keeps what the ADA's Member of the Week is built on (beating your own normal, winning games, bonuses for big shots) and adds credit for skill and finishing. We tested it on every turn of both Cheers leagues: Monday (3 weeks) and Wednesday (17 nights, the full ADA season).
 
-- **Same idea as before.** Beating your own normal is still about two-thirds of a typical score, and a lower-average player can still win any week.
+- **Same ingredients as the ADA's Member of the Week.** Beating your own normal is still about two-thirds of a typical score, and a lower-average player can still win any week.
 - **A high average is now a small advantage, not a penalty.** On Wednesday, Scoring v1 puts the league's three best averages 17th, 19th and 20th. Scoring v2 puts them 1st, 2nd and 5th.
 - **No numbers to re-tune.** Scoring v1 relies on league averages and a 0.65 weighting that had to be set from early results. Scoring v2 compares turns with your own history and the league's own turns, so it works the same in any league, including next Wednesday season.
 - **Every average group still wins weeks.** On Wednesday the weekly award splits 3 / 5 / 9 across the lower, middle and higher thirds by average.
+
+## Built on the ADA rules you know
+
+Scoring v2 and Handicap v2 follow the ADA's own rules closely. Where we differ, the reason is given next to the difference.
+
+**What is the same**
+
+- **Handicaps use the Neutralizer's method.** The lower side starts at 501 × (lower ÷ higher), and cricket free marks are 21 × (1 − lower ÷ higher). Both match the worked examples in the ADA rulebook exactly, and free marks are placed the ADA's way: any numbers, no more than 2 on one number.
+- **Player of the Week uses Member of the Week's recipe.** You score for beating your own rating, for winning games and for big shots (hat tricks, ton-80s, 9-mark rounds). All three are in Scoring v2.
+- **Same game, same team points.** The 11-leg format is the same, and team points are legs won.
+
+**Where we differ, and why**
+
+- **Cricket head starts come from cricket averages (MPR).** The Neutralizer uses one 01-based rating for both games, so a pair better at cricket than at 01 gets more help than it needs, and the reverse. On Wednesday the weaker side won 27% of cricket legs at gaps of 0.4–0.7 MPR.
+- **Head starts are capped (175 points, 7 marks).** The ADA rulebook states no cap on 01 head starts (Wednesday's reached 240 points), and its two-marks-per-number limit allows up to 14 free marks in cricket. The biggest gaps tend to come from the shakiest numbers, like one bad first night, and the caps keep any team from starting more than about a third of the game ahead.
+- **Beating your own rating is counted per turn.** The ADA compares your night's average with your rating, so one 180 moves it a lot. Ranking every turn means each good turn counts and no single turn can decide a week.
+- **Two parts are added: skill and finishing.** Skill makes a high average a small advantage instead of a penalty. Finishing rewards closing legs.
+- **The values are published.** Every player can see how their night was scored.
 
 ## The formula
 
@@ -75,7 +93,7 @@ The personal part averages about 250 for everyone, whatever their average, so it
 
 ## What stays the same
 
-- **Beat your own normal.** This is still the core, about two-thirds of a typical score.
+- **Beat your own normal.** This is still the core, about two-thirds of a typical score. It is the same idea as the ADA's rating-based Member of the Week.
 - **Per turn.** Scores are per turn thrown, so format and number of legs don't matter.
 - **01 and cricket on one scale.** Monday's 19-points-a-mark equivalence carries over to big shots, and the league's own data confirms the pairs are about equally rare:
 
@@ -87,18 +105,26 @@ The personal part averages about 250 for everyone, whatever their average, so it
 
 - **Closing still counts**, now as its own finishing bonus.
 - **MVP rules**: best 10 nights, ranked after half the league nights, subs listed separately.
-- **Handicaps are unchanged.**
+- **Handicaps are unchanged.** They use the ADA Neutralizer's own ratio rule (Handicap v2).
 
-## What is better
+## Why the differences help
 
 - **No numbers set from early results.** Scoring v1 needs the league average (40.7 3DA, 1.55 marks) and the 0.65 weighting, and they only prove right or wrong after weeks of play. Scoring v2 ranks each turn against your own history and the league's turns, so it adjusts itself. The same values work on Monday and Wednesday.
 - **Winning counts.** Darts is about winning legs. Scoring v1 ignores results.
 - **A 180 earns something extra.** It answers "why didn't my 180 win?" without letting one lucky turn decide the week.
-- **Easy to show.** The Bar Card and weekly report show each player's five parts, so anyone can see why they placed where they did. The ADA keeps its MOTW values secret.
+- **Easy to show.** The Bar Card and weekly report show each player's five parts, so anyone can see why they placed where they did. The ADA's MOTW values aren't published.
 
-## How it compares with the ADA's MOTW
+## What we kept from the ADA's MOTW
 
-Not very different: it's the same family of formula, and three of the five parts have a direct ADA equivalent.
+Very close: it's the same family of formula. Everything in the ADA's MOTW (beating your own rating, winning games, bonuses for big shots) has a direct equivalent here, and skill and finishing are the two additions.
+
+In symbols, the ADA publishes the shape of its Member of the Week but not the weights $w_1$ and $w_2$:
+
+```math
+\text{MOTW} = w_1\cdot\frac{\text{games won}}{\text{games played}} + w_2\cdot\left(\text{game PPDA} - \text{starting PPDA}\right) + \text{hat tricks} + \text{ton-80s} + \text{nine-marks}
+```
+
+Each ADA ingredient has a matching part in our formula above: $w_1\cdot\text{games won}/\text{games played}$ matches the winning part ($10W$), $w_2\cdot(\text{game PPDA} - \text{starting PPDA})$, how far you beat your own rating, matches the personal part, and the bonuses match the big shots ($B$). The skill credit and the finishing bonus ($3F$) are our two additions.
 
 | Our part | ADA's MOTW | Same idea? |
 | --- | --- | --- |
@@ -108,14 +134,14 @@ Not very different: it's the same family of formula, and three of the five parts
 | **Skill** | Nothing explicit; skill shows up through wins, helped by ADA handicaps that favor the stronger side | Ours is new |
 | **Finishing** | Nothing we could find | Ours is new |
 
-**Where we differ:**
+**Where we differ, and why:**
 
 1. **How "beat your normal" is measured.** The ADA takes the difference between your average for the night and your rating, so one 180 moves the needle a lot and a steady night may not. We rank every turn against your own past turns, so each good turn counts and no single turn can count for more than 10.
-2. **Cricket counts.** In the Wednesday data, ADA's MOTW mostly followed singles 01 points per dart. Our personal part treats a good cricket turn the same as a good 01 turn.
-3. **The values are published.** The ADA keeps its weights and bonus values secret. Ours are in DECISIONS.md and on the Sheet, and every player can see their own five parts.
-4. **Fairer handicaps underneath.** Winning counts in both, but Monday's handicaps give the weaker side a better chance, so wins favor strong players less than on Wednesday.
+2. **Cricket counts.** In the Wednesday data, ADA's MOTW mostly followed singles 01 points per dart. Our personal part treats a good cricket turn the same as a good 01 turn. Cricket is four of the 11 legs, so it should count toward the award.
+3. **The values are published.** The ADA's weights and bonus values aren't published. Ours are in DECISIONS.md and on the Sheet, and every player can see their own five parts.
+4. **Handicaps use the same rule, with two small differences.** Winning counts in both, but Monday's handicaps give the weaker side a better chance, so wins favor strong players less than on Wednesday.
 
-**For Wednesday players:** you keep the scoring idea you know (beat your rating, win games, earn bonuses for big shots). We've opened up the formula, counted cricket properly, and added credit for finishing and steady skill. That's why the season ranking comes out close to the ADA's while the weekly award goes round to more players.
+**For Wednesday players:** you keep the scoring idea you know (beat your rating, win games, earn bonuses for big shots). We've published the formula, counted cricket alongside 01, and added credit for finishing and steady skill. That's why the season ranking comes out close to the ADA's while the weekly award goes round to more players.
 
 ## Is it fairer?
 
@@ -123,7 +149,7 @@ Wednesday, full season, 20 ranked regulars:
 
 | | Scoring v1 | Percentile only | Scoring v2 | ADA MOTW (actual) |
 | --- | --- | --- | --- | --- |
-| Weekly winners, lower / middle / higher average third | 8 / 6 / 3 | 5 / 7 / 5 | 3 / 5 / 9 | Weeks 9–17: all 9 from the higher third |
+| Weekly winners, lower / middle / higher average third | 8 / 6 / 3 | 5 / 7 / 5 | 3 / 5 / 9 | Weeks 1–17: all 17 from the higher third |
 | Bleu Patino's MVP rank | 20th | 16th | 2nd | 1st |
 | Nathan Markham | 17th | 3rd | 1st | 2nd |
 | Kurt Schmelzel | 1st | 11th | 16th | 20th |
