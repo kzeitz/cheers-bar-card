@@ -9,6 +9,7 @@ What it does (rules: DECISIONS.md items 3 and 4):
      Each completed match is saved once under source/data/matches/ and never fetched again.
   2. Adds a stats snapshot to source/card/data.json from DartConnect's public leaderboard
      (the same numbers as the League Portal export) after each new league night.
+  2b. Writes reports/player_stats.csv (latest snapshot: 3DA, MPR, legs played) for the Sheet's Stats Feed tab.
   3. Scores every player-night for Player of the Week (personal, skill, big shots, finishing,
      winning) and rebuilds reports/potw_nights.csv
      (the Google Sheet reads this file).
@@ -437,6 +438,20 @@ def player_stats(data, matches, rows, weeks):
                                   'rank': (1 + sum(1 for y in ranked if y['v'] > x['v'])) if x['v'] is not None and not x.get('sub') else None, 'of': len(ranked)})
     return {'asof': weeks[-1]['w'] if weeks else 0, 'names': names, 'players': P, 'legs': legs}
 
+# ------------------------------------------------------------------ Sheet stats
+def write_player_stats_csv(snapshots, path):
+    """reports/player_stats.csv: one row per player from the latest stats snapshot, for the Sheet's Stats Feed tab.
+    Same arithmetic as the Bar Card: 3DA = '01 points / darts x 3, MPR = cricket marks / darts x 3, legs = '01 + cricket legs."""
+    if not snapshots: return
+    s = max(snapshots, key=lambda x: x['through'])
+    with open(path, 'w', newline='', encoding='utf-8') as f:
+        w = csv.writer(f, lineterminator='\n')
+        w.writerow(['Player', '3DA', 'MPR', 'Legs played', 'Stats through'])
+        for key in sorted(s['players']):
+            v = s['players'][key]
+            w.writerow([key, f'{r2(v[1] / v[0] * 3):.2f}' if v[0] else '', f'{r2(v[4] / v[3] * 3):.2f}' if v[3] else '',
+                        v[2] + v[5], s['through']])
+
 # ------------------------------------------------------------------ main
 def main():
     ap = argparse.ArgumentParser()
@@ -530,6 +545,12 @@ def main():
         w.writerow(['Week', 'Date', 'Player', 'Team', '3DA going in', 'Legs won', 'Turns', 'Night score', 'Best turn'])
         for r in sorted([r for r in rows if r['date'] in wk_of], key=lambda r: (r['date'], -r['score'], r['player'])):
             w.writerow([wk_of[r['date']], r['date'], r['player'], r['team'], f"{r['t3']:.2f}", f"{r['won']} of {r['legs']}", r['turns'], r['score'], r['best']])
+
+    # season stats for the Sheet's Players tab (same numbers as the Bar Card's latest stats snapshot)
+    try:
+        write_player_stats_csv(data['snapshots'], P('reports', 'player_stats.csv'))
+    except Exception as e:   # never let this stop the weekly update
+        print('warning: player_stats.csv not written:', e)
 
     # per-player stats for the Bar Card (Your stats / Compare)
     data['stats'] = player_stats(data, matches, rows, weeks)
