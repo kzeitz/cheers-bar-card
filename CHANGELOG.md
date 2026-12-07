@@ -4,6 +4,12 @@ Every release of the Bar Card, newest first. The version is shown at the bottom 
 
 To release: bump `VERSION` in `source/card/bar_card_template.html`, add an entry here, and use the version in the commit message.
 
+## v0.11.4 beta – 7 Dec 2026
+- **Board assignments:** the card shows "Match assigned Board-3" (the venue's own board label) for the selected matchup when one is known, and otherwise keeps the "No board assignments yet" line. A board typed on the Sheet's Boards tab wins, then a board from DartConnect (if it ever provides one), then the Sheet's random draw.
+- **Sheet:** a new Boards tab and menu (source/workbook/boards.gs). It lists each venue and its boards (Cheers: Board-1, 2, 3, 4, 6), draws the boards for the night with no repeats, and lets you type over any of them. More venues go in the same table.
+- The card reads the Sheet's published Boards Feed tab (BOARDS_URL in source/card/card.js) and remembers the last boards it saw if the phone is offline.
+- No change to handicaps or scores.
+
 ## v0.11.3 beta – 5 Dec 2026
 - **Rules in brief:** a new first line says the handicap is the ADA Neutralizer's method, and names the two differences (cricket uses MPR; head starts are capped) with the reason for the cap. DECISIONS.md, the Sheet's How It Works tab and the Wednesday and Player of the Week write-ups now lead with how closely the rules follow the ADA's, and give a reason beside each difference.
 - **Sheet:** the Players and Teams tabs, the Handicap tab's date and week, and the rule-status wording now update themselves from the weekly update (see source/workbook/sheet_automation.gs).

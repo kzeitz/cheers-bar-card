@@ -14,6 +14,43 @@ const PIDS=['h1','h2','a1','a2'];
 const nights=[...new Set(DATA.schedule.map(r=>r[1]))].sort();
 const nextNight=nights.find(n=>n>=todayISO())||nights[nights.length-1];
 
+/*BOARDS-START*/
+/* Board assignments. Sources, in order: a board typed on the Sheet's Boards tab (override), the board DartConnect gives
+   (schedule row[4], when it ever does), then the Sheet's random draw. Nothing from any of them -> "No board assignments yet". */
+const BOARDS_URL='';   // paste the published CSV link of the Sheet's "Boards Feed" tab here (File > Share > Publish to web)
+let BOARDS=[]; try{BOARDS=JSON.parse(localStorage.getItem('boardsFeed')||'[]')||[]}catch(e){BOARDS=[]}
+function parseCSV(t){
+  const rows=[]; let row=[], f='', q=false;
+  for(let i=0;i<t.length;i++){ const c=t[i];
+    if(q){ if(c==='"'){ if(t[i+1]==='"'){f+='"';i++} else q=false } else f+=c; }
+    else if(c==='"') q=true;
+    else if(c===','){ row.push(f); f=''; }
+    else if(c==='\n'||c==='\r'){ if(c==='\r'&&t[i+1]==='\n') i++; row.push(f); f=''; rows.push(row); row=[]; }
+    else f+=c;
+  }
+  if(f!==''||row.length){ row.push(f); rows.push(row); }
+  return rows;
+}
+function boardRows(csv){ return parseCSV(csv).slice(1).filter(x=>x[0]&&x[1]&&x[2]).map(x=>({d:x[0].trim(),h:x[1].trim(),a:x[2].trim(),o:(x[3]||'').trim(),r:(x[4]||'').trim()})); }
+function boardFor(night,home,away,dc,feed){
+  const b=(feed||BOARDS).find(x=>x.d===night&&x.h===home&&x.a===away);
+  if(b&&b.o) return b.o;
+  if(dc) return String(dc);
+  if(b&&b.r) return b.r;
+  return '';
+}
+let lastBoards=0;
+async function loadBoards(force){
+  if(!BOARDS_URL||(!force&&Date.now()-lastBoards<30000)) return; lastBoards=Date.now();
+  try{
+    const r=await fetch(BOARDS_URL+(BOARDS_URL.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'}); if(!r.ok) return;
+    const rows=boardRows(await r.text()); if(JSON.stringify(rows)===JSON.stringify(BOARDS)) return;
+    BOARDS=rows; try{localStorage.setItem('boardsFeed',JSON.stringify(rows))}catch(e){}
+    render();
+  }catch(e){}   // offline or blocked: keep the last boards this phone saw
+}
+/*BOARDS-END*/
+
 function fillNights(){
   $('night').innerHTML=nights.map(n=>{
     const r=DATA.schedule.find(x=>x[1]===n)[0];
@@ -121,7 +158,8 @@ function render(){
   const [home,away]=currentTeams();
   const row=DATA.schedule.find(x=>x[1]===night&&x[2]===home&&x[3]===away);
   $('r701').innerHTML=matchLine(home,away)+startRow('Scratch ·','both start at',701);
-  $('board').innerHTML=row&&row[4]?`Board <b>${esc(row[4])}</b>`:'No board assignments yet. Pick any open board.';
+  const bd=boardFor(night,home,away,row&&row[4]);
+  $('board').innerHTML=bd?`Match assigned <b>${esc(bd)}</b>`:'No board assignments yet. Pick any open board.';
   const P=PIDS.map(picked), names=P.map((p,i)=>$(PIDS[i]).value==='__new'?'__new'+i:p.name);
   const L=P.map(p=>resolve(p.name,ps,p.entered));
   const warn=[];
@@ -348,13 +386,13 @@ function init(){
   fillNights(); fillMatchups();
   $('homeTeam').innerHTML=$('awayTeam').innerHTML=TEAMS.map(t=>`<option>${esc(t)}</option>`).join('');
   $('awayTeam').selectedIndex=1;
-  setupLineup(); restoreState(); render();
+  setupLineup(); restoreState(); render(); loadBoards(true);
   setMe(ME&&ST.players[ME]?ME:null);
   $('meBtn').addEventListener('click',()=>{ if(ME) openStats(ME); });
   $('updBtn').addEventListener('click',()=>{ saveState(); location.replace(location.pathname+'?u='+Date.now()); });
-  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') checkUpdate(); });
-  window.addEventListener('pageshow',e=>{ if(e.persisted) checkUpdate(); });
-  setInterval(()=>{ if(document.visibilityState==='visible') checkUpdate(); },300000);
+  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'){ checkUpdate(); loadBoards(); } });
+  window.addEventListener('pageshow',e=>{ if(e.persisted){ checkUpdate(); loadBoards(); } });
+  setInterval(()=>{ if(document.visibilityState==='visible'){ checkUpdate(); loadBoards(); } },300000);
   $('spClose').addEventListener('click',closeStats);
   $('sheet').addEventListener('click',e=>{ if(e.target===$('sheet')) closeStats(); });
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('sheet').hidden) closeStats(); });
