@@ -4,6 +4,10 @@ Every release of the Bar Card, newest first. The version is shown at the bottom 
 
 To release: bump `VERSION` in `source/card/bar_card_template.html`, add an entry here, and use the version in the commit message.
 
+## v0.11.5 beta – 7 Dec 2026
+- **Board assignments are live:** the card now reads the Sheet's published Boards Feed, so a drawn or typed board shows as "Match assigned Board-N". Sheet script fixes: the draw now reads the schedule's dates correctly.
+- No change to handicaps or scores.
+
 ## v0.11.4 beta – 7 Dec 2026
 - **Board assignments:** the card shows "Match assigned Board-3" (the venue's own board label) for the selected matchup when one is known, and otherwise keeps the "No board assignments yet" line. A board typed on the Sheet's Boards tab wins, then a board from DartConnect (if it ever provides one), then the Sheet's random draw.
 - **Sheet:** a new Boards tab and menu (source/workbook/boards.gs). It lists each venue and its boards (Cheers: Board-1, 2, 3, 4, 6), draws the boards for the night with no repeats, and lets you type over any of them. More venues go in the same table.

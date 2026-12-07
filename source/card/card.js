@@ -17,7 +17,7 @@ const nextNight=nights.find(n=>n>=todayISO())||nights[nights.length-1];
 /*BOARDS-START*/
 /* Board assignments. Sources, in order: a board typed on the Sheet's Boards tab (override), the board DartConnect gives
    (schedule row[4], when it ever does), then the Sheet's random draw. Nothing from any of them -> "No board assignments yet". */
-const BOARDS_URL='';   // paste the published CSV link of the Sheet's "Boards Feed" tab here (File > Share > Publish to web)
+const BOARDS_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vS3oosGCe73bS0EEsBcwjCZj8HCqHlb5wL1qsUXIDdnNjPlZ_U0SGcncSXerEE4irsUn9FINj9xJ87C/pub?gid=1488047281&single=true&output=csv';   // paste the published CSV link of the Sheet's "Boards Feed" tab here (File > Share > Publish to web)
 let BOARDS=[]; try{BOARDS=JSON.parse(localStorage.getItem('boardsFeed')||'[]')||[]}catch(e){BOARDS=[]}
 function parseCSV(t){
   const rows=[]; let row=[], f='', q=false;

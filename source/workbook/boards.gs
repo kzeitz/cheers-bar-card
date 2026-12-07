@@ -75,7 +75,7 @@ function setupBoards() {
   // menu, via an installable open trigger (the project already has an onOpen for the Cheers menu)
   var has = ScriptApp.getProjectTriggers().some(function (g) { return g.getHandlerFunction() === 'addBoardsMenu_'; });
   if (!has) ScriptApp.newTrigger('addBoardsMenu_').forSpreadsheet(ss).onOpen().create();
-  addBoardsMenu_();
+  try { addBoardsMenu_(); } catch (e) { Logger.log('Menu will appear when the Sheet is reloaded (' + e.message + ')'); }   // no menu from the editor; the open trigger adds it
 
   if (typeof protectAll === 'function') protectAll();
   Logger.log('Boards set up. Venues in A7:B12, trigger ' + (has ? 'already there' : 'created') + '. Next: publish the Boards Feed tab as CSV.');
@@ -101,17 +101,28 @@ function venueBoards_(sh) {
 }
 
 /** Matches for one night (yyyy-mm-dd) from the DartConnect schedule on Stats Feed S:V, byes left out. */
+function isoOf_(v) {
+  if (Object.prototype.toString.call(v) === '[object Date]') return Utilities.formatDate(v, Session.getScriptTimeZone(), 'yyyy-MM-dd');
+  if (typeof v === 'number' && v > 30000 && v < 80000) return new Date(Date.UTC(1899, 11, 30) + Math.round(v) * 86400000).toISOString().slice(0, 10);   // a date typed as a serial number
+  var d = String(v).trim(), m = d.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  return m ? m[3] + '-' + ('0' + m[1]).slice(-2) + '-' + ('0' + m[2]).slice(-2) : d.slice(0, 10);
+}
+var SCHEDULE_NOTE_ = '';
 function matchesFor_(ss, iso) {
   var feed = ss.getSheetByName('Stats Feed'), out = [];
-  if (!feed || feed.getLastRow() < 2) return out;
-  var vals = feed.getRange(2, 19, feed.getLastRow() - 1, 4).getDisplayValues();   // S:V = Round, Date, Home, Away
-  vals.forEach(function (r) {
-    var d = String(r[1]).trim(), m = d.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/), day = m ? m[3] + '-' + ('0' + m[1]).slice(-2) + '-' + ('0' + m[2]).slice(-2) : d.slice(0, 10);
+  SCHEDULE_NOTE_ = '';
+  if (!feed) { SCHEDULE_NOTE_ = 'There is no Stats Feed tab.'; return out; }
+  if (feed.getLastRow() < 2) { SCHEDULE_NOTE_ = 'Stats Feed S1 shows "' + feed.getRange('S1').getDisplayValue() + '" and no rows loaded.'; return out; }
+  var rng = feed.getRange(2, 19, feed.getLastRow() - 1, 4);                       // S:V = Round, Date, Home, Away
+  var vals = rng.getValues(), shown = rng.getDisplayValues();
+  vals.forEach(function (r, i) {
+    var day = isoOf_(r[1]);
     if (day !== iso) return;
-    var home = String(r[2]).trim(), away = String(r[3]).trim();
+    var home = String(shown[i][2]).trim(), away = String(shown[i][3]).trim();
     if (!home || !away || home === '- BYE -' || away === '- BYE -') return;
     out.push([home, away]);
   });
+  if (!out.length) SCHEDULE_NOTE_ = 'Stats Feed S:V has ' + vals.length + ' row(s); the first reads "' + shown[0].join(' | ') + '". S1 shows "' + feed.getRange('S1').getDisplayValue() + '".';
   return out;
 }
 
@@ -129,7 +140,7 @@ function drawBoards() {
   var boards = venueBoards_(sh);
   if (!boards.length) throw new Error('No boards listed for the venue in B1. Check A7:B12');
   var ms = matchesFor_(ss, night);
-  if (!ms.length) throw new Error('No matches on the schedule for ' + night + '. Is the Stats Feed loaded?');
+  if (!ms.length) throw new Error('No matches on the schedule for ' + night + '. ' + SCHEDULE_NOTE_);
 
   var data = sh.getRange(B_FIRST, 1, B_LAST - B_FIRST + 1, 5).getDisplayValues(), keep = [], over = {};
   data.forEach(function (r) {
