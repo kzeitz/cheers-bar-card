@@ -5,7 +5,8 @@
  * runs every day from a trigger that setupAutomation() creates.
  *
  * What it makes automatic (everything reads the CSVs the weekly update publishes to reports/ on GitHub):
- *   - Stats Feed tab: imports player_stats.csv, sheet_teams.csv, sheet_schedule.csv and rule_status.csv.
+ *   - Stats Feed tab: imports player_stats.csv, sheet_teams.csv, sheet_schedule.csv, rule_status.csv and waiting_matches.csv
+ *     (every scheduled match with no DartConnect result: Waiting, or Overdue after 10 days; it drops off by itself once the result is in).
  *   - Players: Team, 3DA, MPR and Legs played look themselves up by player name. The typed numbers move to
  *     columns M:P as a fallback in case the feed can't be read. Entered 3DA/MPR (J:L) are not touched.
  *   - Players: a new player or sub in the weekly stats gets a row added automatically (daily job).
@@ -13,8 +14,8 @@
  *   - Handicap: Date and Round/Week show the next scheduled league night.
  *   - How It Works: "(... awaiting committee approval)" for Handicap v2 and Scoring v2 reads source/data/rule_status.json.
  *   - Settings H10: when the daily job last ran, so a stalled job is easy to spot.
- * Still typed by you, by design: the Bar Card picks and lineup, the Makeups tab, and entered 3DA/MPR for a brand-new
- * player with no league stats.
+ * Still typed by you, by design: the Bar Card picks and lineup, the Makeups tab (now only for a new date, or Forfeit/Dropped),
+ * and entered 3DA/MPR for a brand-new player with no league stats.
  *
  * Safe to run before or after the CSVs are on GitHub (fallbacks show until then) and safe to run again.
  *
@@ -68,9 +69,9 @@ function setupAutomation() {
       hw = ss.getSheetByName('How It Works');
   if (!pl || !tm || !ha || !hw) throw new Error('Players, Teams, Handicap or How It Works tab not found');
 
-  // 1. Stats Feed: four imports side by side (each CSV only grows downward)
+  // 1. Stats Feed: five imports side by side (each CSV only grows downward)
   var feed = ss.getSheetByName('Stats Feed') || ss.insertSheet('Stats Feed');
-  var feeds = [['A1', 'player_stats.csv'], ['H1', 'sheet_teams.csv'], ['M1', 'sheet_schedule.csv'], ['P1', 'rule_status.csv']];
+  var feeds = [['A1', 'player_stats.csv'], ['H1', 'sheet_teams.csv'], ['M1', 'sheet_schedule.csv'], ['P1', 'rule_status.csv'], ['X1', 'waiting_matches.csv']];
   feeds.forEach(function (f) {
     feed.getRange(f[0]).setFormula('=IMPORTDATA("' + FEED_URL + f[1] + '")');
     feed.getRange(f[0]).setNote('Read automatically from reports/' + f[1] + ' on GitHub, written by the weekly update. Don\'t type here.');
