@@ -18,9 +18,12 @@ What it does (rules: DECISIONS.md items 3 and 4):
      for new weeks, and writes Beth's draft message.
   5. Writes a short summary (for the pull request) to --summary.
 
-Makeups: everything counts in the week the match was scheduled. A week stays provisional
-while a scheduled match has no result and isn't marked Forfeit/Dropped on the Sheet's
-Makeups tab (read from MAKEUPS_CSV if set). If a final week's winner changes, the summary flags it for a check.
+Waiting matches: everything counts in the week the match was scheduled. A scheduled match with no
+DartConnect result is simply "waiting" (no one has to log it as a makeup), and the week stays provisional
+until the result appears; the next run picks it up by itself. A match still unreported after MAKEUP_DAYS
+becomes "overdue" for the league director. The Sheet's Makeups tab (read from MAKEUPS_CSV if set) is optional:
+it can add the new date to a waiting match or mark it Forfeit/Dropped. reports/waiting_matches.csv lists every
+waiting or overdue match for the Sheet to read. If a final week's winner changes, the summary flags it for a check.
 
 Only Python's standard library is used. No contact details are read or stored.
 """
@@ -330,18 +333,19 @@ def build_weeks(data, matches, rows, makeups, today, old_weeks):
         games = sched[(rnd, date)]
         bye = [a if h == '- BYE -' else h for h, a in games if '- BYE -' in (h, a)]
         real = [(h, a) for h, a in games if '- BYE -' not in (h, a)]
-        pending, waiting, overdue, done = [], [], [], []
+        waiting, overdue, done, feed = [], [], [], []
         for h, a in real:
             m = played.get((rnd, h, a))
             mk = mk_by.get((rnd, h, a))
             if m: done.append(m); continue
             if mk and mk['status'] in ('Forfeit', 'Dropped'): continue
             deadline = (dt.date.fromisoformat(date) + dt.timedelta(days=MAKEUP_DAYS)).isoformat()
-            label = f'{h} v {a}'
-            if mk: (overdue if today > deadline else pending).append(label + (f' (makeup {mk["date"]})' if mk.get('date') else ' (makeup)'))
-            else: waiting.append(label)
+            label = f'{h} v {a}' + (f' (set for {mk["date"]})' if mk and mk.get('date') else '')
+            late = today > deadline
+            (overdue if late else waiting).append(label)
+            feed.append([rnd, date, h, a, 'Overdue' if late else 'Waiting', deadline])
         if not done:
-            if waiting or pending or overdue: summary.append({'w': rnd, 'date': date, 'pending': pending, 'waiting': waiting, 'overdue': overdue})
+            if waiting or overdue: summary.append({'w': rnd, 'date': date, 'waiting': waiting, 'overdue': overdue, 'feed': feed})
             break
         league_nights += 1
         for m in done:
@@ -366,14 +370,14 @@ def build_weeks(data, matches, rows, makeups, today, old_weeks):
         teams = sorted([{'t': t, 'l': team_legs[t], 'n': team_nights[t]} for t in team_nights], key=lambda x: (-x['l'], x['t']))
         old = next((o for o in old_weeks if o['w'] == rnd), {})
         audit = old.get('audit') or ''
-        status = 'provisional' if (pending or waiting or overdue) else 'final'
-        weeks.append({'w': rnd, 'date': date, 'status': status, 'pending': pending + overdue + waiting,
+        status = 'provisional' if (waiting or overdue) else 'final'
+        weeks.append({'w': rnd, 'date': date, 'status': status, 'pending': overdue + waiting,
                       'nights': [{'p': r['player'], 't': r['team'], 's': r['score'], 'b': r['best'], 'a': r['t3'], 'x': r['parts']} for r in W],
                       'standings': st, 'teams': teams,
                       'fair': {k: [js_round(sum(v) / len(v)), len(v)] if v else [0, 0] for k, v in ((k, fair[k]) for k in ('weak', 'mid', 'strong'))},
                       'hl': highlights([m for m in matches if m['date'] == date], {(r['date'], r['player']): r for r in rows}),
                       'audit': audit, 'bye': ', '.join(bye)})
-        summary.append({'w': rnd, 'date': date, 'pending': pending, 'waiting': waiting, 'overdue': overdue})
+        summary.append({'w': rnd, 'date': date, 'waiting': waiting, 'overdue': overdue, 'feed': feed})
     return weeks, summary
 
 # ------------------------------------------------------------------ Bar Card stats
@@ -578,12 +582,20 @@ def main():
         write_sheet_feeds(data)
     except Exception as e:   # never let this stop the weekly update
         print('warning: Sheet feeds not written:', e)
+    try:   # every match still waiting (or overdue); a match drops off this list by itself once DartConnect has its result
+        with open(P('reports', 'waiting_matches.csv'), 'w', newline='', encoding='utf-8') as f:
+            w = csv.writer(f, lineterminator='\n')
+            w.writerow(['Week', 'Date', 'Home', 'Away', 'Status', 'Deadline'])
+            for s_ in wsum:
+                for r_ in s_['feed']: w.writerow(r_)
+    except Exception as e:
+        print('warning: waiting_matches.csv not written:', e)
 
     # per-player stats for the Bar Card (Your stats / Compare)
     data['stats'] = player_stats(data, matches, rows, weeks)
 
     # card data
-    pend = [f"Week {s['w']}: {p}" for s in wsum for p in s['pending'] + s['overdue']]
+    pend = [f"Week {s['w']}: {p}" for s in wsum for p in s['waiting'] + s['overdue']]
     data['pending'] = pend
     if any(n.startswith('Stats snapshot') for n in notes): data['updated'] = a.today
     json.dump({k: v for k, v in data.items() if k != 'teams'}, open(P('source', 'card', 'data.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -606,9 +618,8 @@ def main():
         open(P('reports', 'messages', f"week_{L['w']:02d}.md"), 'w', encoding='utf-8').write('\n'.join(msg) + '\n')
     S = []
     for s in wsum:
-        if s['waiting']: S.append(f"**Waiting for scores, week {s['w']}:** " + '; '.join(s['waiting']) + '. Don\'t merge until they\'re in; press Run workflow again.')
-        if s['overdue']: S.append(f"**Makeup overdue, week {s['w']}:** " + '; '.join(s['overdue']) + '. League director decides (Forfeit or Dropped on the Makeups tab).')
-        if s['pending']: S.append(f"Makeup pending, week {s['w']}: " + '; '.join(s['pending']) + ' (Player of the Week provisional).')
+        if s['waiting']: S.append(f"**Waiting for scores, week {s['w']}:** " + '; '.join(s['waiting']) + '. Player of the Week is provisional until they\'re in. Press Run workflow again once DartConnect has them.')
+        if s['overdue']: S.append(f"**Overdue, week {s['w']}:** " + '; '.join(s['overdue']) + f'. Past the {MAKEUP_DAYS}-day deadline: league director decides (Forfeit or Dropped on the Makeups tab).')
     if weeks:
         L = weeks[-1]
         S.append(f"**Week {L['w']} ({L['date']}) Player of the Week{' (provisional)' if L['status'] == 'provisional' else ''}: {L['nights'][0]['p']} {L['nights'][0]['s']:,}**")
