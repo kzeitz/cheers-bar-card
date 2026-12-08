@@ -330,7 +330,7 @@ def build_weeks(data, matches, rows, makeups, today, old_weeks):
         games = sched[(rnd, date)]
         bye = [a if h == '- BYE -' else h for h, a in games if '- BYE -' in (h, a)]
         real = [(h, a) for h, a in games if '- BYE -' not in (h, a)]
-        pending, waiting, overdue, done = [], [], [], []
+        pending, waiting, overdue, done, rows_to_add = [], [], [], [], []
         for h, a in real:
             m = played.get((rnd, h, a))
             mk = mk_by.get((rnd, h, a))
@@ -339,9 +339,11 @@ def build_weeks(data, matches, rows, makeups, today, old_weeks):
             deadline = (dt.date.fromisoformat(date) + dt.timedelta(days=MAKEUP_DAYS)).isoformat()
             label = f'{h} v {a}'
             if mk: (overdue if today > deadline else pending).append(label + (f' (makeup {mk["date"]})' if mk.get('date') else ' (makeup)'))
-            else: waiting.append(label)
+            else:
+                waiting.append(label)
+                rows_to_add.append(f'{rnd}\t{date}\t{h}\t{a}\tPending\t\t')   # paste-ready Makeups tab row
         if not done:
-            if waiting or pending or overdue: summary.append({'w': rnd, 'date': date, 'pending': pending, 'waiting': waiting, 'overdue': overdue})
+            if waiting or pending or overdue: summary.append({'w': rnd, 'date': date, 'pending': pending, 'waiting': waiting, 'overdue': overdue, 'rows': rows_to_add})
             break
         league_nights += 1
         for m in done:
@@ -373,7 +375,7 @@ def build_weeks(data, matches, rows, makeups, today, old_weeks):
                       'fair': {k: [js_round(sum(v) / len(v)), len(v)] if v else [0, 0] for k, v in ((k, fair[k]) for k in ('weak', 'mid', 'strong'))},
                       'hl': highlights([m for m in matches if m['date'] == date], {(r['date'], r['player']): r for r in rows}),
                       'audit': audit, 'bye': ', '.join(bye)})
-        summary.append({'w': rnd, 'date': date, 'pending': pending, 'waiting': waiting, 'overdue': overdue})
+        summary.append({'w': rnd, 'date': date, 'pending': pending, 'waiting': waiting, 'overdue': overdue, 'rows': rows_to_add})
     return weeks, summary
 
 # ------------------------------------------------------------------ Bar Card stats
@@ -607,6 +609,7 @@ def main():
     S = []
     for s in wsum:
         if s['waiting']: S.append(f"**Waiting for scores, week {s['w']}:** " + '; '.join(s['waiting']) + '. Don\'t merge until they\'re in; press Run workflow again.')
+        if s.get('rows'): S.append('If a match was postponed, paste this into the Makeups tab (one row per match; fill in the makeup date when it is set):\n\n```\n' + '\n'.join(s['rows']) + '\n```')
         if s['overdue']: S.append(f"**Makeup overdue, week {s['w']}:** " + '; '.join(s['overdue']) + '. League director decides (Forfeit or Dropped on the Makeups tab).')
         if s['pending']: S.append(f"Makeup pending, week {s['w']}: " + '; '.join(s['pending']) + ' (Player of the Week provisional).')
     if weeks:
