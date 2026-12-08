@@ -71,6 +71,7 @@ function setupAutomation() {
 
   // 1. Stats Feed: five imports side by side (each CSV only grows downward)
   var feed = ss.getSheetByName('Stats Feed') || ss.insertSheet('Stats Feed');
+  if (feed.getMaxColumns() < 29) feed.insertColumnsAfter(feed.getMaxColumns(), 29 - feed.getMaxColumns());   // waiting_matches.csv fills X:AC
   var feeds = [['A1', 'player_stats.csv'], ['H1', 'sheet_teams.csv'], ['M1', 'sheet_schedule.csv'], ['P1', 'rule_status.csv'], ['X1', 'waiting_matches.csv']];
   feeds.forEach(function (f) {
     feed.getRange(f[0]).setFormula('=IMPORTDATA("' + FEED_URL + f[1] + '")');
