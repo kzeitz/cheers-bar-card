@@ -362,7 +362,7 @@ After each night we compare the handicaps actually entered in DartConnect with w
 - **501 doubles:** all correct.
 - **Can't check:** Savages Vol 2 had a bye in week 1 and Samantha Cochran was new, so there were no league stats for games involving them.
 
-**How far off were the singles?** Not by much in any one game, but always in the same direction: **in all 14 games the lower-average player started higher than the worksheet gives**, so they got less help than they should.
+**How far off were the singles?** Not by much in any one game, but always in the same direction: **in all 14 games the lower-average player started higher than the worksheet gives**, so they got less help than they should have.
 
 - Average: **17 points** of help missed per game; range 2 to 29.
 - 4 games were within 10 points; 6 were off by 20 or more.
