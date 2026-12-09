@@ -1,13 +1,13 @@
 # Cheers Bar Card – Decisions and Discussion Items
 
 Cheers Monday Doubles Dart League · Monday Mixed Doubles · Winter/Spring 2026/27
-Bar Card: https://kzeitz.github.io/cheers-bar-card/ (v0.11 beta)
+Bar Card: https://kzeitz.github.io/cheers-bar-card/ (v0.12 beta)
 
 The Bar Card and the league Google Sheet follow the rules below. **Everything here is open to discussion.** The starting rules were chosen because they seemed obvious and straightforward, not because they are final. Final rulings belong to the league rules committee. Once the open questions below are settled, this document will be renamed **Rules v1.0**.
 
 > **Please weigh in before Monday, Nov 30.** Any handicap changes need to be decided before that night so every match is played under the same rules. Send your questions or comments to Beth or Karlton.
 
-_Last updated: 28 Nov 2026 (makeup matches: provisional Player of the Week, 10-day deadline; Player of the Week scoring fix, weeks 1 and 2 corrected; closing turns count double; standings average your best 10 nights; one handicap rule for every game; 3 Dec: why one big turn doesn't win Player of the Week; 4 Dec: subs aren't ranked, and the season standings are now the Most Valuable Player Season Standings; new Player of the Week scoring, weeks 1–3 rescored; 5 Dec: rule versions named; comparison with the ADA's rules added up front; Handicap v2 marked settled)_
+_Last updated: 28 Nov 2026 (makeup matches: provisional Player of the Week, 10-day deadline; Player of the Week scoring fix, weeks 1 and 2 corrected; closing turns count double; standings average your best 10 nights; one handicap rule for every game; 3 Dec: why one big turn doesn't win Player of the Week; 4 Dec: subs aren't ranked, and the season standings are now the Most Valuable Player Season Standings; new Player of the Week scoring, weeks 1–3 rescored; 5 Dec: rule versions named; comparison with the ADA's rules added up front; Handicap v2 marked settled; 9 Dec: ALPR, a display-only ADA-like player rating)_
 
 ## How this compares with the ADA's rules
 
@@ -22,10 +22,11 @@ The handicap and the scoring follow the ADA's own rules closely. Where we differ
 **Where we differ, and why**
 
 - **Cricket head starts come from cricket averages (MPR).** The Neutralizer uses one 01-based rating for both games, so a pair better at cricket than at 01 gets more help than it needs, and the reverse. On Wednesday the weaker side won 27% of cricket legs at gaps of 0.4–0.7 MPR.
-- **Head starts are capped (175 points, 7 marks).** The ADA rulebook states no cap on 01 head starts (Wednesday's reached 240 points), and its two-marks-per-number limit allows up to 14 free marks in cricket. The biggest gaps tend to come from the shakiest numbers, like one bad first night, and the caps keep any team from starting more than about a third of the game ahead.
+- **Head starts are capped (175 points, 7 marks).** The ADA's 301 chart stops at a start of 121 (a 180-point head start, 60% of the game, the same floor the NDA uses), and the rulebook prints no 501 chart (Wednesday's 501 head starts reached 240 points). Its two-marks-per-number limit allows up to 14 free marks in cricket. The biggest gaps tend to come from the shakiest numbers, like one bad first night, and the caps keep any team from starting more than about a third of the game ahead.
 - **Beating your own rating is counted per turn.** The ADA compares your night's average with your rating, so one 180 moves it a lot. Ranking every turn means each good turn counts and no single turn can decide a week.
 - **Two parts are added: skill and finishing.** Skill makes a high average a small advantage instead of a penalty. Finishing rewards closing legs.
 - **The values are published.** Every player can see how their night was scored.
+- **We show a rating like the ADA's PPDA, but only as an estimate.** The ALPR (see below) is worked out from 3DA and MPR and is usually within one point of the ADA's number. It is for information and never sets a handicap, because the ADA's ratings carry history we can't see and one point of rating moves a 501 head start by about 25 to 30 points.
 
 ## Rule versions
 
@@ -39,6 +40,27 @@ Our rules change as we learn, so each version of the handicap and scoring rules 
 | **Scoring v2** ("five-part") | Personal, skill, big shots, finishing and winning, per 100 turns (item 3) | From 4 Dec; weeks 1–3 rescored | In use, awaiting committee approval |
 
 The next change to either becomes Handicap v3 or Scoring v3. The weekly report and the Bar Card name the versions they use.
+
+## ALPR: an ADA-like player rating
+
+Players who know their ADA number (PPDA) asked where they would stand here. The ADA does not publish how it works out PPDA, so the **ALPR** (ADA-like player rating) is our own estimate, fitted to the ADA's published weekly ratings. It uses the same whole-number scale, so a 17 here means about what a 17 means there.
+
+**ALPR = 3DA ÷ 4 + 1.75 × MPR + 1.25, rounded to the nearest whole number.**
+
+Example: 3DA 51.22 and MPR 1.94 give 12.81 + 3.40 + 1.25 = 17.46, so ALPR 17.
+
+| Question | Answer |
+|---|---|
+| What it is for | Information. It shows on the Bar Card beside 3DA and MPR, on each player's stats screen, and in comparisons (from Bar Card v0.12). |
+| What it does not do | It never sets a handicap, Player of the Week points or the standings. Handicaps still come from 3DA and MPR (item 1). |
+| How close it is | Checked against 343 weekly ADA ratings for 16 Wednesday players: exactly the ADA's number 47% of the time, within 1 point 91%, within 2 points 99%. |
+| Where it is off | About a point low for the highest-rated players and about a point high for the lowest-rated. |
+
+**Why it is not exact.** The ADA's rating moves slowly (unchanged in 63% of weeks, within 1 point in 97%), so it carries history that one season's 3DA and MPR cannot show, such as preseason ratings. Rolling windows, singles-only fits, a week-by-week update and tuning for exact matches all came out the same: about 45% exact and 90% within 1. The research is in [CHEERS_WEDNESDAY_LEAGUE_EXPERIMENT.md](CHEERS_WEDNESDAY_LEAGUE_EXPERIMENT.md).
+
+**Why it does not set handicaps.** One point of rating moves a 501 head start by about 25 to 30 points. Head starts built from ALPR matched the real Wednesday starting scores exactly 24% of the time, with a typical miss of 24 points. The ADA's own printed ratings matched 92% of the time. If the committee ever wants ADA-style ratings to drive handicaps, the ratings would have to come from the ADA, or from a rule of our own, not from ALPR.
+
+**Status:** shown from Bar Card v0.12 (beta). Anyone who would rather not see it can say so before the rules are final.
 
 ## Starting rules (all open to discussion)
 
@@ -55,6 +77,7 @@ The next change to either becomes Handicap v3 or Scoring v3. The weekly report a
 | Cork | Closest to the bull throws first. On a tie, cork again in the reverse order. |
 | Makeups | Makeups use the handicaps from the night they were scheduled. (Proposed: played within 10 days, see item 4.) |
 | Stats used | 3DA from every 01 leg (singles 501, doubles 501, doubles 701). MPR from doubles cricket. Free handicap marks are not counted. Currently based on the **first two weeks of play** (stats through Nov 23). |
+| Player rating (ALPR) | Shown for information only: 3DA ÷ 4 + 1.75 × MPR + 1.25, rounded. It never sets a handicap or a score. |
 | Names | Full player names are shown on the Bar Card. |
 
 The Bar Card's "rules in brief" uses the same wording, in the same order. Rounding, the 175-point cap and how free marks work are explained in item 1.
@@ -93,7 +116,7 @@ The NDA, the other large US league body, publishes the same 01 rule as a formula
 | | ADA Neutralizer® | NDA | This league |
 |---|---|---|---|
 | 01 handicap | Lower starts at X01 × lower ÷ higher (charts) | X01 × lower ÷ higher | 501 × lower ÷ higher, singles and doubles |
-| 01 cap | Not stated in the rulebook | Lower side starts at no less than 40% of the game (head start up to 60%) | Head start up to 175 points (35%), singles and doubles |
+| 01 cap | 301 chart stops at a start of 121 (head start up to 60%); no 501 chart | Lower side starts at no less than 40% of the game (head start up to 60%) | Head start up to 175 points (35%), singles and doubles |
 | Cricket handicap | Free marks from a chart; example = 21 × (1 − lower ÷ higher) | Free marks from a chart, 1 to 14 | 21 × (1 − lower ÷ higher) |
 | Cricket cap | 2 per number, so up to 14 | Up to 14 | 7 (about a third of the game) |
 | Cricket stat used | Players' 01 averages (PPDA) | MPR | MPR, team average |
@@ -339,7 +362,7 @@ After each night we compare the handicaps actually entered in DartConnect with w
 - **501 doubles:** all correct.
 - **Can't check:** Savages Vol 2 had a bye in week 1 and Samantha Cochran was new, so there were no league stats for games involving them.
 
-**How far off were the singles?** Not by much in any one game, but always in the same direction: **in all 14 games the lower-average player started higher than the worksheet gives**, so they got less help than they should have.
+**How far off were the singles?** Not by much in any one game, but always in the same direction: **in all 14 games the lower-average player started higher than the worksheet gives**, so they got less help than they should.
 
 - Average: **17 points** of help missed per game; range 2 to 29.
 - 4 games were within 10 points; 6 were off by 20 or more.
