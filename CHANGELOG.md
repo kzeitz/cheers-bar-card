@@ -4,6 +4,10 @@ Every release of the Bar Card, newest first. The version is shown at the bottom 
 
 To release: bump `VERSION` in `source/card/bar_card_template.html`, add an entry here, and use the version in the commit message.
 
+## v0.12.0 beta – 9 Dec 2026
+- **ALPR (ADA-like player rating):** a whole-number estimate of the ADA's PPDA rating, shown next to 3DA and MPR under each player in the lineup, on the stats screen and in comparisons. ALPR = 3DA ÷ 4 + 1.75 × MPR + 1.25, rounded. It is within 1 of the ADA's number about 9 times in 10 and exactly right about half the time. For information only: it never sets a handicap or a score. See DECISIONS.md ("ALPR") and the Wednesday write-up.
+- No change to handicaps or scores.
+
 ## v0.11.5 beta – 7 Dec 2026
 - **Board assignments are live:** the card now reads the Sheet's published Boards Feed, so a drawn or typed board shows as "Match assigned Board-N". Sheet script fixes: the draw now reads the schedule's dates correctly.
 - No change to handicaps or scores.
