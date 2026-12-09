@@ -120,7 +120,7 @@
 
 <script>
 const DATA = /*DATA*/;
-const VERSION = {number:'0.11.5', released:'2026-12-07'};
+const VERSION = {number:'0.12.0', released:'2026-12-09'};
 const RULES = {handicap:'v2', scoring:'v2'};  // rule versions behind the card's numbers (DECISIONS.md, Rule versions)  // bump on each release
 
 /* ---------- pure calculation (tested against the workbook) ---------- */
@@ -162,6 +162,10 @@ function start01(lo, hi, settings){
   if(!(hi>0)||lo>=hi) return S;
   return Math.max(S-cap, Math.round(S*lo/hi));
 }
+// ALPR ("ADA-like player rating"): a whole-number estimate of the ADA's PPDA rating, from 3DA and MPR.
+// Fitted to 343 weekly ADA ratings (16 Wednesday players): the ADA's number exactly about half the time, within 1 about 9 times in 10.
+// For information only. It never sets a handicap or a score (DECISIONS.md, "ALPR").
+function alpr(tda, mpr){ return tda>0&&mpr>0 ? Math.round(tda/4+1.75*mpr+1.25) : null; }
 function computeMatch(lineup, settings){
   const [H1,H2,A1,A2]=lineup, S=settings.start;
   const hAvg=(H1.tda+H2.tda)/2, aAvg=(A1.tda+A2.tda)/2, d01=Math.abs(hAvg-aAvg);
