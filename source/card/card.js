@@ -170,8 +170,8 @@ function render(){
 
   PIDS.forEach((id,i)=>{const p=L[i],el=$(id+'stat');
     el.className='pstat '+p.basis; el.hidden=$(id).value==='__new';
-    el.textContent=p.basis==='own'?`${f2(p.tda)} 3DA · ${f2(p.mpr)} MPR`
-      :p.basis==='entered'?`Entered · ${f2(p.tda)} 3DA · ${f2(p.mpr)} MPR · edit`
+    el.textContent=p.basis==='own'?`${f2(p.tda)} 3DA · ${f2(p.mpr)} MPR · ALPR ${alpr(p.tda,p.mpr)}`
+      :p.basis==='entered'?`Entered · ${f2(p.tda)} 3DA · ${f2(p.mpr)} MPR · ALPR ${alpr(p.tda,p.mpr)} · edit`
       :'No league stats · tap to enter 3DA & MPR';
     el.title=p.basis==='own'?`${p.legs} legs of league stats. Tap for this player's stats.`:p.basis==='entered'?'Typed in for a new player. Tap to change.':'';});
   const need=L.filter((p,i)=>p.basis==='missing'||$(PIDS[i]).value==='__new');
@@ -264,8 +264,9 @@ function renderSingle(full){
   h+=`<div class="sp"><h3>Handicap numbers</h3>`+(now?`<table class="rt"><tbody>`+
       rowT('3DA',`Season average, all 01`,`${now.tda.toFixed(2)}${ar.tda}`)+
       rowT('MPR',`Season average, doubles cricket`,`${now.mpr.toFixed(2)}${ar.mpr}`)+
+      rowT('ALPR',`ADA-like rating, estimated (usually within 1)`,alpr(now.tda,now.mpr))+
       rowT('Legs played','01 and cricket',now.legs)+`</tbody></table>`:`<p class="spnote">No league stats yet.</p>`)+
-    `<p class="spnote">From DartConnect, stats through ${fmtShort(snap.through)}. These set tonight's handicaps. ▲▼ = change since the week before.</p></div>`;
+    `<p class="spnote">From DartConnect, stats through ${fmtShort(snap.through)}. These set tonight's handicaps (ALPR is for information only). ▲▼ = change since the week before.</p></div>`;
   if((P.trend||[]).length){
     h+=`<div class="sp"><h3>Week by week</h3><table class="rt"><thead><tr><th>Wk</th><th class="r">Night 3DA</th><th class="r">Night MPR</th><th class="r">Season 3DA</th><th class="r">Season MPR</th></tr></thead><tbody>`+
       P.trend.map((t,i)=>{const p=P.trend[i-1];const f=v=>v!=null?v.toFixed(2):'–';return `<tr><td class="rk">${t[0]}</td><td class="r">${f(t[1])}</td><td class="r">${f(t[2])}</td><td class="r">${f(t[3])}${p?arrow(t[3],p[3],0.1):''}</td><td class="r">${f(t[4])}${p?arrow(t[4],p[4],0.01):''}</td></tr>`}).join('')+`</tbody></table></div>`;
@@ -332,6 +333,7 @@ function renderCompare(A,B){
     row('Best night',BA?n0(BA.s):'–',BB?n0(BB.s):'–',BA&&BA.s,BB&&BB.s,true)+
     row('3DA',na?na.tda.toFixed(2)+aa.tda:'–',nb?nb.tda.toFixed(2)+ab.tda:'–',na&&na.tda,nb&&nb.tda,true)+
     row('MPR',na?na.mpr.toFixed(2)+aa.mpr:'–',nb?nb.mpr.toFixed(2)+ab.mpr:'–',na&&na.mpr,nb&&nb.mpr,true)+
+    row('ALPR',na?alpr(na.tda,na.mpr):'–',nb?alpr(nb.tda,nb.mpr):'–',na&&alpr(na.tda,na.mpr),nb&&alpr(nb.tda,nb.mpr),true)+
     row('Cricket, bull rule',PA.adj!=null?PA.adj.toFixed(2):'–',PB.adj!=null?PB.adj.toFixed(2):'–',PA.adj,PB.adj,true)+
     row('120+ turns',hlCount(PA,'t120'),hlCount(PB,'t120'),hlCount(PA,'t120'),hlCount(PB,'t120'),true)+
     row('6+ mark rounds',hlCount(PA,'m6'),hlCount(PB,'m6'),hlCount(PA,'m6'),hlCount(PB,'m6'),true)+
