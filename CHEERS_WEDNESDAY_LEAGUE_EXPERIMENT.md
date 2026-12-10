@@ -1,6 +1,6 @@
 # Cheers Wednesday League: an experiment
 
-Dec 4, 2026 · Karlton Zeitz
+Dec 4, 2026 (ALPR section added Dec 9) · Karlton Zeitz
 
 > **Rule versions used in this doc** (defined in [DECISIONS.md, under Rule versions](DECISIONS.md#rule-versions))
 >
@@ -22,6 +22,7 @@ The Wednesday Cheers doubles league is handicapped, but the stronger side still 
 3. **Team standings follow skill:** team average and legs won per match correlate at 0.69.
 4. **Member of the Week (MOTW) follows raw scoring, so stronger players earn more:** points rise about 7 per point of 01 points-per-dart, and players rated 17 or more average 116 a week against 78 for those rated 13 or less (about 50% more).
 5. **Monday's rules applied to Wednesday:** under Scoring v2, 11 different players win Player of the Week, every average group wins weeks (3 / 5 / 9 from lower to higher), and the MVP standings line up with the ADA's: Nathan Markham 1st, Bleu Patino 2nd. Scoring v1 put Bleu last, which is why it was replaced.
+6. **Player rating:** the ADA's PPDA rating can be estimated from 3DA and MPR (ALPR = 3DA ÷ 4 + 1.75 × MPR + 1.25). It is exactly right about half the time and within 1 point about nine times in ten, which is good enough to show on the card but not to set handicaps (see "Can we reproduce the ADA's player rating?").
 
 ## The data
 
@@ -60,7 +61,7 @@ About 6 in 10 of the 501 misses (70 of 118) disappear if one player's rating is 
 Two small differences from Monday, and why Monday chose differently:
 
 - **Cricket is handicapped from 01 skill, not cricket skill.** A pair who are stronger at cricket than at 01 gets more help than it needs, and the reverse.
-- **There is no cap.** Wednesday head starts reached 240 points; Monday caps at 175. Monday's cap keeps any team from starting more than about a third of the game ahead, because the biggest gaps tend to come from the shakiest numbers.
+- **The ADA's limit is far looser than Monday's cap.** The ADA's 501 chart never starts anyone below 201 (a head start of up to 300 points, 60% of the game). Wednesday's head starts reached 240, so that floor never applied. Monday caps head starts at 175 points, which keeps any team from starting more than about a third of the game ahead, because the biggest gaps tend to come from the shakiest numbers.
 
 ## How Wednesday points work
 
@@ -224,6 +225,40 @@ A half-share cushion gives the gentle tilt the committee asked for: about 2% mor
 
 **Scoring v2, in use from 4 Dec.** Monday switched to five-part scoring built on percentile scoring: personal points, a skill part that works like the cushion above (a turn takes the better of its personal points or up to 3 for beating the league's usual turn), plus big shots, finishing and legs won. The section "The Wednesday season under Monday's Scoring v2" shows the result; the rules are in [DECISIONS.md item 3](DECISIONS.md) and the case for them in [Player of the Week and MVP: Scoring v2](PLAYER_OF_THE_WEEK_AND_MVP_PROPOSAL.md).
 
+## Can we reproduce the ADA's player rating?
+
+Karlton's ADA rating is 17 or 18 depending on the week, and the question was whether the ADA's whole-number rating (PPDA) can be worked out from the 3DA and MPR Monday already tracks. The ADA rulebook only says PPDA is recalculated each week from all 01 and cricket play, and publishes no formula, so we fitted it from this season's data. The result is called **ALPR** (ADA-like player rating). It is on the Bar Card from v0.12, for information only.
+
+**What we compared.** The 343 weekly ratings printed on the ADA's division standings for 16 regulars (weeks 5 to 17), each against that player's season 3DA and MPR, worked out from the DartConnect turns through the same night. 3DA counts every 01 turn. MPR counts cricket marks on 15 to 20 and the bull, per round. Our MPR ran 0.07 below the ADA's own printed MPR on average (spread 0.17), so the two count a little differently.
+
+**The formula.** ALPR = 3DA ÷ 4 + 1.75 × MPR + 1.25, rounded to the nearest whole number. A plain least-squares fit gave 0.255 × 3DA + 1.82 × MPR + 1.07; the rounder numbers do as well. Bleu Patino's season (3DA 54.8, MPR 2.40) gives ALPR 19, and the ADA has him at 20.
+
+| Version | Exactly the ADA's rating | Within 1 point |
+|---|---|---|
+| Least-squares fit, rounded to the nearest whole number | 45% | 91% |
+| Same, rounded down | 38% | 88% |
+| Same, rounded up | 38% | 85% |
+| **ALPR (rounder constants), rounded to the nearest** | **47%** | **91%** |
+| Constants tuned for exact matches, tested on players left out of the fit | 39% | 92% |
+
+ALPR is within 2 points 99% of the time. It runs about a point low for the highest ratings (it averages 19.9 where the ADA says 21) and about a point high for the lowest.
+
+**Other things we tried** that did no better (all about 45% exact and 90% within 1): rolling windows of 4 to 12 weeks instead of the whole season; 501 singles only, then with doubles, then with 701; the ADA's own MPR as the input; a rating that moves a little each week toward the latest play; and a rule that moves one point at a time once the formula has drifted far enough away.
+
+**Why it cannot be exact.** The ADA's ratings barely move: 63% of player-weeks are unchanged from the week before and 97% are within 1 point. The ADA's [2023 rulebook](https://www.adadarters.com/wp-content/uploads/2023/09/2023-ADA-Rulebook.pdf) says why: the local league office works out each PPDA from the weekly scoresheets, a returning member's old average never expires, a new member takes their team's average for the first week, and a Skill Level Review Committee can assign or review the PPDA of highly skilled members and of everyone entering the national championship. The rating leans on history and human decisions that we cannot see, so no formula built on this season alone will match it.
+
+**What the handicaps show.** The starting scores in the Wednesday data check the ADA's side of the arithmetic.
+
+- Using the ratings printed after the previous week, with halves rounded up, **146 of 161 singles legs (91%)** reproduce the real starting score exactly. With the same week's ratings it is 34%. So the rating used on a night is the one printed after the week before, and a whole-number rating is all the ADA uses.
+- The other 15 legs are off by about one rating point. For example, Ryan Quist and Lori Hartley are both printed as 14, yet the leg started at 465, which is a 13 against a 14. The printed ratings are sometimes stale or adjusted during the week.
+- Head starts built from ALPR, not the ADA's rating, matched the real starting score **24% of the time** (222 legs from week 6 on; typical miss 24 points; 59% within 25 points). The ADA's printed ratings matched 92% on the 130 legs where both ratings were printed. One rating point moves a 501 head start by 25 to 30 points, which is why ALPR does not set handicaps.
+
+**The ADA's Neutralizer charts.** Chart A (301 singles) and Chart B (cricket doubles), on pages 31 and 32 of the rulebook, are the same formulas Handicap v2 starts from, before our caps. Chart A is 301 × lower ÷ higher, rounded to the nearest whole number, with a floor of 121 (40% of the game, the same floor the NDA uses). Chart B is 21 × (1 − lower ÷ higher) on each team's combined PPDA (even numbers from 20 to 60), with exact halves rounded up. We checked all 210 cells of each against the formulas. Six cells in the 301 chart differ by one point (five are exact halves that the chart rounds down, such as 11 against 14 printing 236 for 236.5), and four cells in the cricket chart are off by one mark (32 v 50, 34 v 48, 54 v 58 and 56 v 60), which look like typos in the printed chart. The ADA's 501 chart, published on its website as a spreadsheet in 2024 ([PDF](https://www.adadarters.com/wp-content/uploads/2024/06/ADA-501-Neutralizer-Chart.pdf)), is 501 × lower ÷ higher with a floor of 201, for PPDAs from 10 to 30. Wednesday's starting scores agree with it just as they do with the formula: 161 of 178 singles legs (90%) and 40 of 46 doubles legs (87%), using last week's ratings.
+
+**DARTSLIVE's rating is a different thing.** It also turns the 01 and cricket averages into one number, but it has 18 fixed levels from a published table. [Level 4 starts at an 01 stat of 50 and a cricket stat of 1.70, and level 18 at 130 and 4.75](https://www.dartslive.com/au/guide/rating/), which is professional play. Its 01 stat counts only until 80% of the score is gone, so it runs well above a full-leg 3DA. A 3DA of 50 is about a level 4 there. The ADA's PPDA has no top (Bleu Patino reached 21), so the two cannot be converted directly.
+
+**A correction to the Summary.** The Summary's "3 in 4 head starts" (588 of 793 legs) came before this check. The tests above use last week's ratings: 501 singles 90% (161 of 178) and 501 doubles 87% (40 of 46, with team totals rounded up to an even number; using the raw totals matches only 17%). We have not repeated it for cricket and 701.
+
 ## What this means for Monday
 
 Monday's approach holds up, with two changes worth taking to the rules committee:
@@ -237,6 +272,8 @@ Three things Wednesday confirms Monday got right:
 - **Giving everyone a real chance at Player of the Week.** The ADA's MOTW tracks raw 01 scoring, and every weekly winner in weeks 1 to 17 was rated 16 or higher.
 - **Average of best nights, not a running total.** MOTW's running total penalises byes, missed nights and subs.
 
+One more thing from the rating work: **a player rating is worth showing, not using.** The Bar Card now shows ALPR, an ADA-like rating worked out from 3DA and MPR. Because one point of rating moves a 501 head start by 25 to 30 points and ALPR is only within a point 91% of the time, handicaps stay on 3DA and MPR.
+
 ## Method notes and caveats
 
 - **Skill measure for fairness:** each side's season average from the turn data (team = average of the two players). It is the best estimate of true skill, but it includes the night being judged.
@@ -245,4 +282,4 @@ Three things Wednesday confirms Monday got right:
 - **ADA reports:** every figure here uses all 17 weeks played. Joshua Satrom's running total is off by exactly 3 points in three weeks, and four week-10 scores were entered late; both are in the ADA's own reports.
 - **MOTW fit:** a least-squares fit on 313 player-weeks; the remaining error is about ±16 points a week.
 
-Sources: [DartConnect TV, ADA Summer/Fall 2026](https://tv.dartconnect.com/league/ada/matches/24394) · [DartConnect recaps](https://recap.dartconnect.com/) · [ADA League Rules (Neutralizer®)](https://www.adadarters.com/wp-content/uploads/2017/03/ADA-Rulebook.pdf) · [ADA Member of the Week](https://americandartsassociation.rsportz.com/pages/memberoftheweek) · ADA MOTW and Division Standings reports, weeks 1–17 (screenshots).
+Sources: [DartConnect TV, ADA Summer/Fall 2026](https://tv.dartconnect.com/league/ada/matches/24394) · [DartConnect recaps](https://recap.dartconnect.com/) · [ADA League Rules (Neutralizer®)](https://www.adadarters.com/wp-content/uploads/2017/03/ADA-Rulebook.pdf) · [ADA Member of the Week](https://americandartsassociation.rsportz.com/pages/memberoftheweek) · ADA MOTW and Division Standings reports, weeks 1–17 (screenshots) · [DARTSLIVE rating levels](https://www.dartslive.com/au/guide/rating/) · [ADA 2023 rulebook](https://www.adadarters.com/wp-content/uploads/2023/09/2023-ADA-Rulebook.pdf) · [ADA 301 and cricket charts](https://www.adadarters.com/wp-content/uploads/2022/12/Neutralizer-Charts-for-Backoffice.pdf) · [ADA 501 chart](https://www.adadarters.com/wp-content/uploads/2024/06/ADA-501-Neutralizer-Chart.pdf).

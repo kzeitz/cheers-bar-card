@@ -25,5 +25,6 @@ See DECISIONS.md for the full rules. In short:
 - Cricket: the lower team gets 21 x (1 - lower / higher team average MPR) free marks, rounded, up to 7.
 - 701: scratch.
 - Players with any league stats use them. New players need 3DA and MPR entered.
+- ALPR (display only): 3DA / 4 + 1.75 x MPR + 1.25, rounded. It never sets a handicap or a score.
 - Makeup matches use the stats snapshot from before their scheduled night.
 - League format: SISO.
