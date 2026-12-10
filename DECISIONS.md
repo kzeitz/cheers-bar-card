@@ -22,7 +22,7 @@ The handicap and the scoring follow the ADA's own rules closely. Where we differ
 **Where we differ, and why**
 
 - **Cricket head starts come from cricket averages (MPR).** The Neutralizer uses one 01-based rating for both games, so a pair better at cricket than at 01 gets more help than it needs, and the reverse. On Wednesday the weaker side won 27% of cricket legs at gaps of 0.4–0.7 MPR.
-- **Head starts are capped (175 points, 7 marks).** The ADA's 301 chart stops at a start of 121 (a 180-point head start, 60% of the game, the same floor the NDA uses), and the rulebook prints no 501 chart (Wednesday's 501 head starts reached 240 points). Its two-marks-per-number limit allows up to 14 free marks in cricket. The biggest gaps tend to come from the shakiest numbers, like one bad first night, and the caps keep any team from starting more than about a third of the game ahead.
+- **Head starts are capped (175 points, 7 marks).** The ADA's charts stop at a start of 121 in 301 and 201 in 501 (a head start of up to 60% of the game, the same floor the NDA uses); Wednesday's 501 head starts reached 240 points. Its two-marks-per-number limit allows up to 14 free marks in cricket. The biggest gaps tend to come from the shakiest numbers, like one bad first night, and the caps keep any team from starting more than about a third of the game ahead.
 - **Beating your own rating is counted per turn.** The ADA compares your night's average with your rating, so one 180 moves it a lot. Ranking every turn means each good turn counts and no single turn can decide a week.
 - **Two parts are added: skill and finishing.** Skill makes a high average a small advantage instead of a penalty. Finishing rewards closing legs.
 - **The values are published.** Every player can see how their night was scored.
@@ -56,7 +56,7 @@ Example: 3DA 51.22 and MPR 1.94 give 12.81 + 3.40 + 1.25 = 17.46, so ALPR 17.
 | How close it is | Checked against 343 weekly ADA ratings for 16 Wednesday players: exactly the ADA's number 47% of the time, within 1 point 91%, within 2 points 99%. |
 | Where it is off | About a point low for the highest-rated players and about a point high for the lowest-rated. |
 
-**Why it is not exact.** The ADA's rating moves slowly (unchanged in 63% of weeks, within 1 point in 97%), so it carries history that one season's 3DA and MPR cannot show, such as preseason ratings. Rolling windows, singles-only fits, a week-by-week update and tuning for exact matches all came out the same: about 45% exact and 90% within 1. The research is in [CHEERS_WEDNESDAY_LEAGUE_EXPERIMENT.md](CHEERS_WEDNESDAY_LEAGUE_EXPERIMENT.md).
+**Why it is not exact.** The ADA's rating moves slowly (unchanged in 63% of weeks, within 1 point in 97%), and its rulebook explains why: the local league office works out each PPDA from the weekly scoresheets, a returning member's old average never expires, and a Skill Level Review Committee can assign or review the PPDA of highly skilled members ([2023 ADA Rulebook](https://www.adadarters.com/wp-content/uploads/2023/09/2023-ADA-Rulebook.pdf), Section IV and the committee rules). So it carries history and human decisions that one season's 3DA and MPR cannot show. Rolling windows, singles-only fits, a week-by-week update and tuning for exact matches all came out the same: about 45% exact and 90% within 1. The research is in [CHEERS_WEDNESDAY_LEAGUE_EXPERIMENT.md](CHEERS_WEDNESDAY_LEAGUE_EXPERIMENT.md).
 
 **Why it does not set handicaps.** One point of rating moves a 501 head start by about 25 to 30 points. Head starts built from ALPR matched the real Wednesday starting scores exactly 24% of the time, with a typical miss of 24 points. The ADA's own printed ratings matched 92% of the time. If the committee ever wants ADA-style ratings to drive handicaps, the ratings would have to come from the ADA, or from a rule of our own, not from ALPR.
 
@@ -109,6 +109,7 @@ Cricket and 501 use the same calculation: 501 states it as a new starting score,
 
 - **Cricket:** in its worked example, two teams with combined averages of 24 and 36 get "seven marks". 21 × (1 − 24 ÷ 36) = **7.0 → 7**, exactly.
 - **01:** a 13 average against a 20 in 301 singles starts at 196. 301 × 13 ÷ 20 = **195.7 → 196**, exactly.
+- **501:** the ADA's 501 chart, published on its website in 2024, uses the same rule with a floor of 201. A 13 against a 20 starts at 326, and 501 × 13 ÷ 20 = **325.7 → 326**, exactly.
 - **Placing marks:** the lower team "can place marks anywhere on their side of the game but are limited to two marks per number", the same as our rule.
 
 The NDA, the other large US league body, publishes the same 01 rule as a formula: starting score = X01 × (lower ÷ higher average). Its cricket "Spot Marks" chart gives 1 to 14 marks. The Pre-Match worksheet charts used in the first two weeks of the season (25 points per 3.0 of 3DA gap; 1 mark per 0.50 of MPR gap) don't match either system, and we couldn't find where they came from.
@@ -116,14 +117,14 @@ The NDA, the other large US league body, publishes the same 01 rule as a formula
 | | ADA Neutralizer® | NDA | This league |
 |---|---|---|---|
 | 01 handicap | Lower starts at X01 × lower ÷ higher (charts) | X01 × lower ÷ higher | 501 × lower ÷ higher, singles and doubles |
-| 01 cap | 301 chart stops at a start of 121 (head start up to 60%); no 501 chart | Lower side starts at no less than 40% of the game (head start up to 60%) | Head start up to 175 points (35%), singles and doubles |
+| 01 cap | 301 chart stops at a start of 121, 501 chart at 201 (head start up to 60%) | Lower side starts at no less than 40% of the game (head start up to 60%) | Head start up to 175 points (35%), singles and doubles |
 | Cricket handicap | Free marks from a chart; example = 21 × (1 − lower ÷ higher) | Free marks from a chart, 1 to 14 | 21 × (1 − lower ÷ higher) |
 | Cricket cap | 2 per number, so up to 14 | Up to 14 | 7 (about a third of the game) |
 | Cricket stat used | Players' 01 averages (PPDA) | MPR | MPR, team average |
 
 Handicapping is mostly a US league tradition: pub leagues in England, the Netherlands and Germany, and the professional game, are generally played without handicaps. So the ADA and NDA are the right precedents for us.
 
-Sources: [ADA League Rules (Neutralizer®), rev. Jan 2016](https://www.adadarters.com/wp-content/uploads/2017/03/ADA-Rulebook.pdf), Section IV; [Arachnid/NDA Handicapping](https://www.arachnid360.com/wp-content/uploads/2010/03/Handicapping.pdf).
+Sources: [ADA League Rules (Neutralizer®), rev. Jan 2016](https://www.adadarters.com/wp-content/uploads/2017/03/ADA-Rulebook.pdf), Section IV, and its [2023 edition](https://www.adadarters.com/wp-content/uploads/2023/09/2023-ADA-Rulebook.pdf); the ADA's [301 and cricket charts](https://www.adadarters.com/wp-content/uploads/2022/12/Neutralizer-Charts-for-Backoffice.pdf) and [501 chart](https://www.adadarters.com/wp-content/uploads/2024/06/ADA-501-Neutralizer-Chart.pdf); [Arachnid/NDA Handicapping](https://www.arachnid360.com/wp-content/uploads/2010/03/Handicapping.pdf).
 
 **Why the worksheet charts were dropped.** The Pre-Match worksheet gave 25 points per 3.0 of team 3DA gap (up to 175) in 501 doubles, and 1 free mark per 0.50 of combined MPR gap (up to 5) in cricket.
 - **Their steps are too big for this league.** Most of our gaps fall in the bottom step, so most matches got nothing however uneven they were.
@@ -181,6 +182,8 @@ Outside stats are also likely to be double-out (SIDO) averages, which run lower 
 | How old outside stats can be (DartConnect or elsewhere) | • Last 12 months<br>• Last two seasons `KZ thinks!`<br>• No limit<br>• Other |
 | SIDO to SISO stats conversion | • First 9 × ~0.95 `KZ thinks!`<br>• Use as is<br>• Flat adjustment |
 | No usable stats at all | • Team's average for the night<br>• League average (about 39.90 3DA / 1.35 MPR) `KZ thinks!`<br>• Scratch for any game the new player is in: the new player or the new player's team receive no marks or spot. The opponents' handicap is calculated as if the new player were a league average player. No stats needed for the new player.<br>• Captains agree at the board, or the league director decides `KZ thinks! In the spirit of fairness, the league director can always override the numbers. Especially useful when Luke Littler subs for someone!` |
+
+**What the ADA does** ([2023 rulebook](https://www.adadarters.com/wp-content/uploads/2023/09/2023-ADA-Rulebook.pdf), Section IV). A new member takes the average of their team's members for the first week, and that week's results set their own average from then on; a team with too few averaged members, and any singles player with no average, plays scratch. Anyone returning after a break must disclose their old PPDA, and no time limit ever cancels an average. The first rule is the "team's average for the night" option above, and the second matches "no limit" on outside stats.
 
 ### 3. Player of the Week and Most Valuable Player Season Standings
 
