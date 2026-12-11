@@ -288,7 +288,7 @@ def highlights(matches, rows_by_key):
                     if cur == 0 and ts > 0:
                         avg = rows_by_key.get((m['date'], name), {}).get('t3', 99)
                         if ts >= 60: outs.append({'p': name, 't': team, 'v': str(ts), 'd': '', 'n': ts})
-                        elif ts >= 2 * avg: outs.append({'p': name, 't': team, 'v': str(ts), 'd': 'twice their average', 'n': ts})
+                        elif ts >= 2 * avg: outs.append({'p': name, 't': team, 'v': str(ts), 'd': f"twice {name.split()[0]}'s average", 'n': ts})
     srt = lambda L: sorted(L, key=lambda x: (-x['n'], x['p']))
     return {'t120': srt(t120), 'm6': srt(m6), 'outs': srt(outs)}
 
