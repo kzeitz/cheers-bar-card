@@ -285,17 +285,20 @@ function renderSingle(full){
       `<table class="rt"><thead><tr><th></th><th>Night</th><th class="r">Score</th></tr></thead><tbody>`+
       [...P.nights].reverse().map(x=>`<tr><td class="rk">${x.w}</td><td>Week ${x.w}<span class="sub">${ord(x.rk)} of ${x.of} · best: ${esc(x.b)}</span></td><td class="r sc">${x.s.toLocaleString()}${counted.includes(x.w)&&P.v!=null?'<span class="counts">✓</span>':''}</td></tr>`).join('')+
       `</tbody></table><p class="spnote">Cricket average with the bull rule: ${P.adj!=null?P.adj.toFixed(2):'–'} marks a turn${now?` (DartConnect MPR ${now.mpr.toFixed(2)}). Single bull counts 2, double bull 3`:''}.</p></div>`;
-    const X=L.parts||[0,0,0,0,0], R=L.raw||[0,0,0,0,0], f1=v=>Number(v).toFixed(1);
-    h+=`<div class="sp"><h3>How week ${L.w} was scored</h3><table class="rt"><tbody>`+
-      rowT('Personal',`Each turn ranked against your own earlier turns: 0 at your usual level, up to 10 at your best`,X[0])+
-      rowT('Skill',`Turns below your usual that beat the league's usual turn: up to 3 each`,X[1])+
-      rowT('Big shots',`${L.nbig} turn${L.nbig===1?'':'s'}: ton or 5 marks +1, 140 or 7 marks +2, 180 or 9 marks +4`,X[2])+
-      rowT('Finishing',`${L.nfin} checkout${L.nfin===1?'':'s'} or close${L.nfin===1?'':'s'} × 3`,X[3])+
-      rowT('Winning',`${L.won} of ${L.legs} legs won × 10`,X[4])+
-      rowT('Night score',`${f1(R[0]+R[1]+R[2]+R[3]+R[4])} points ÷ ${L.turns} turns × 100`,L.s.toLocaleString())+
-      `<tr class="grp"><td colspan="2">Top turns · points each</td></tr>`+
+    const R=L.raw||[0,0,0,0,0], f1=v=>Number(v).toFixed(1), tot=R[0]+R[1]+R[2]+R[3]+R[4], s1=n=>n===1?'':'s';
+    h+=`<div class="sp"><h3>How week ${L.w} was scored</h3>`+
+      `<p class="spnote">Every turn you threw earns points. Add them up, divide by your ${L.turns} turns, then multiply by 100. That is your night score.</p>`+
+      `<table class="rt"><thead><tr><th>Part</th><th class="r">Points</th></tr></thead><tbody>`+
+      rowT('Personal',`Your turns against your own history. Each turn earns 0 to 10: 0 for a turn like your usual, 10 for one as good as your best. Added up over all ${L.turns} turns.`,f1(R[0]))+
+      rowT('Skill',`Your turns against the league. A turn below your usual can still earn up to 3 if it beats the league's usual turn. Added up over all ${L.turns} turns.`,f1(R[1]))+
+      rowT('Big shots',`${L.nbig} big turn${s1(L.nbig)}. A ton or 5 marks earns 1, 140 or 7 marks earns 2, 180 or 9 marks earns 4.`,R[2])+
+      rowT('Finishing',`${L.nfin} checkout${s1(L.nfin)} or cricket close${s1(L.nfin)} × 3`,R[3])+
+      rowT('Winning',`${L.won} of ${L.legs} legs won × 10`,R[4])+
+      rowT('Total points',`The five parts added up`,f1(tot))+
+      rowT('Night score',`${f1(tot)} ÷ ${L.turns} turns × 100`,L.s.toLocaleString())+
+      `<tr class="grp"><td colspan="2">Your best turns · points each</td></tr>`+
       (L.top||[]).map(t=>rowT(esc(t[0].replace(/ \(.*\)$/,'')),(/\((.*)\)$/.exec(t[0])||[,''])[1],f1(t[1]))).join('')+
-      `</tbody></table><p class="spnote">Each part above is already per 100 turns, so they add up to the night score (give or take 1 from rounding). Your 3DA going in: ${L.t3.toFixed(2)}.</p></div>`;
+      `</tbody></table><p class="spnote">Dividing by turns lets a long night of doubles and a short night of singles compare fairly. Points are shown to one decimal, so the night score can differ by 1 from the arithmetic. Your 3DA going in: ${L.t3.toFixed(2)}.</p></div>`;
   }
   const H=P.hl||{}; const groups=[['120+ turns',H.t120],['6+ mark rounds',H.m6],['Checkouts 60+',H.outs]].filter(x=>x[1]&&x[1].length);
   if(groups.length) h+=`<div class="sp"><h3>Highlights</h3><table class="rt"><tbody>`+groups.map(([l,v])=>`<tr class="grp"><td colspan="2">${l}</td></tr>`+v.map(x=>rowT(`Week ${x[0]}`,esc(x[2]||''),esc(x[1]))).join('')).join('')+`</tbody></table></div>`;
