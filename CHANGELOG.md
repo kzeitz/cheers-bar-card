@@ -4,6 +4,10 @@ Every release of the Bar Card, newest first. The version is shown at the bottom 
 
 To release: bump `VERSION` in `source/card/bar_card_template.html`, add an entry here, and use the version in the commit message.
 
+## v0.12.2 beta – 11 Dec 2026
+- **Stats panel, "How week N was scored":** rewritten so the numbers add up. Each part now shows its points (not points per 100 turns, which didn't match the explanations), in plain words, with a Total points row and the night score worked out underneath: total points ÷ turns × 100. The "best turns" list below uses the same points.
+- No change to handicaps or scores.
+
 ## v0.12.1 beta – 10 Dec 2026
 - **My stats button:** after you tap "This is me", the My stats button in the header is no longer greyed out and can be tapped. The header banner was sitting on top of it.
 - **Stats panel on a phone:** the Close button stays visible at the top as you scroll, and the panel now fits the visible screen, so it can't open with Close off the top of the page.
