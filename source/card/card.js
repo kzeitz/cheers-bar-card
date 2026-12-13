@@ -242,7 +242,7 @@ function cmpOptions(cur){ const opts=ST.names.filter(n=>n!==cur&&ST.players[n]);
   let h='<option value="">Compare with…</option>';
   if(ME&&ME!==cur&&ST.players[ME]) h+=`<option value="${esc(ME)}">Me (${esc(ME)})</option>`;
   return h+opts.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join(''); }
-function openStats(full,cmp){
+function openStats(full,cmp,wk,jump){
   const P=ST.players[full]; if(!P) return;
   $('sheet').hidden=false; document.body.style.overflow='hidden';
   $('sheet').dataset.who=full;
@@ -251,15 +251,20 @@ function openStats(full,cmp){
   $('spMe').title=ME?`Switch "me" from ${ME} to ${full} on this phone`:'Remember this player as you on this phone (adds a My stats button)';
   $('spCmp').innerHTML=cmpOptions(full); $('spCmp').value=cmp||'';
   if(cmp&&ST.players[cmp]){ const A=cmp===ME?cmp:full, B=cmp===ME?full:cmp; renderCompare(A,B); }
-  else renderSingle(full);
+  else renderSingle(full,wk);
   $('sheetbox').scrollTop=0;
+  if(jump&&!(cmp&&ST.players[cmp])){ const sc=[...document.querySelectorAll('#spBody .sp')].find(e=>/how week/i.test(e.textContent)); if(sc) sc.scrollIntoView({block:'start'}); }   // go straight to the breakdown
 }
-function closeStats(){ $('sheet').hidden=true; document.body.style.overflow=''; }
+function closeStats(){ $('sheet').hidden=true; document.body.style.overflow=''; if((location.hash||'').startsWith('#stats=')) history.replaceState(null,'',location.pathname+location.search); }
+function openFromHash(){   // a link like .../#stats=Karlton%20Zeitz (from the weekly report) opens that player's stats panel
+  const m=/^#stats=([^&]+)(?:&w=(\d+))?$/.exec(location.hash||''); if(!m) return; let n; try{ n=decodeURIComponent(m[1]); }catch(e){ return; }
+  if(ST.players[n]) openStats(n,'',m[2]?+m[2]:0,!!m[2]);
+}
 function rowT(main,sub,val,cls){ return `<tr><td>${main}${sub?`<span class="sub">${sub}</span>`:''}</td><td class="r sc ${cls||''}">${val}</td></tr>`; }
-function renderSingle(full){
+function renderSingle(full,wk){
   const P=ST.players[full], now=nowStats(full), ar=trendArrows(P), snap=latestSnap();
   $('spName').textContent=full; const tl=P.sub?(P.teams>1?`Sub for ${P.teams} teams`:`Sub · ${P.team}`):(P.team||''); $('spSub').textContent=`${tl}${tl?' · ':''}MVP rank: ${rankTxt(P)}`;
-  const L=lastNight(P), B=bestNight(P), first=full.split(' ')[0];
+  const L=(wk&&(P.nights||[]).find(x=>x.w===wk))||lastNight(P), B=bestNight(P), first=full.split(' ')[0];
   let h='';
   h+=`<div class="sp"><h3>Handicap numbers</h3>`+(now?`<table class="rt"><tbody>`+
       rowT('3DA',`Season average, all 01`,`${now.tda.toFixed(2)}${ar.tda}`)+
@@ -280,19 +285,20 @@ function renderSingle(full){
     else if(np<=10) why=`Your standing is the average of ${np===1?'your 1 night':np===2?'both your nights':'all '+np+' of your nights'} so far. Once you've played more than 10, only your best 10 count${np>1?' (marked ✓)':''}.`;
     else why=`Average of your best 10 of ${np} nights, marked ✓ below.`;
     h+=`<div class="sp"><h3>Player of the Week</h3>`+
-      `<div class="heroline"><span class="score">${P.v!=null?P.v.toLocaleString():'–'}</span><div class="what">${P.sub?'Sub average':'MVP standing'}${P.rank?` · ${ord(P.rank)} of ${P.of}`:''}<span class="sub">Best night ${B.s.toLocaleString()} (week ${B.w}) · this week ${L.s.toLocaleString()}</span></div></div>`+
+      `<div class="heroline"><span class="score">${P.v!=null?P.v.toLocaleString():'–'}</span><div class="what">${P.sub?'Sub average':'MVP standing'}${P.rank?` · ${ord(P.rank)} of ${P.of}`:''}<span class="sub">Best night ${B.s.toLocaleString()} (week ${B.w}) · week ${L.w} ${L.s.toLocaleString()}</span></div></div>`+
       `<p class="spnote">${why}</p>`+
       `<table class="rt"><thead><tr><th></th><th>Night</th><th class="r">Score</th></tr></thead><tbody>`+
-      [...P.nights].reverse().map(x=>`<tr><td class="rk">${x.w}</td><td>Week ${x.w}<span class="sub">${ord(x.rk)} of ${x.of} · best: ${esc(x.b)}</span></td><td class="r sc">${x.s.toLocaleString()}${counted.includes(x.w)&&P.v!=null?'<span class="counts">✓</span>':''}</td></tr>`).join('')+
-      `</tbody></table><p class="spnote">Cricket average with the bull rule: ${P.adj!=null?P.adj.toFixed(2):'–'} marks a turn${now?` (DartConnect MPR ${now.mpr.toFixed(2)}). Single bull counts 2, double bull 3`:''}.</p></div>`;
+      [...P.nights].reverse().map(x=>`<tr data-wk="${x.w}"${x.w===L.w?' class="sel"':''}><td class="rk">${x.w}</td><td>Week ${x.w}<span class="sub">${ord(x.rk)} of ${x.of} · best: ${esc(x.b)}</span></td><td class="r sc">${x.s.toLocaleString()}${counted.includes(x.w)&&P.v!=null?'<span class="counts">✓</span>':''}</td></tr>`).join('')+
+      `</tbody></table><p class="spnote">Tap a week to see how it was scored. Cricket average with the bull rule: ${P.adj!=null?P.adj.toFixed(2):'–'} marks a turn${now?` (DartConnect MPR ${now.mpr.toFixed(2)}). Single bull counts 2, double bull 3`:''}.</p></div>`;
     const R=L.raw||[0,0,0,0,0], f1=v=>Number(v).toFixed(1), tot=R[0]+R[1]+R[2]+R[3]+R[4], s1=n=>n===1?'':'s';
+    const md=L.med||[], fm=v=>Number.isInteger(v)?String(v):Number(v).toFixed(1), mk=v=>`${fm(v)} mark${v===1?'':'s'}`;
     h+=`<div class="sp"><h3>How week ${L.w} was scored</h3>`+
-      `<p class="spnote">Every turn you threw earns points. Add them up, divide by your ${L.turns} turns, then multiply by 100. That is your night score.</p>`+
+      `<p class="spnote">Every turn you threw earns points. Add them up, divide by your ${L.turns} turns, then multiply by 100. That is your night score. A median turn is the middle one: half the turns are better, half are worse.${(P.nights||[]).length===1?' This is your first night, so your median comes from tonight\'s own turns.':''}</p>`+
       `<table class="rt"><thead><tr><th>Part</th><th class="r">Points</th></tr></thead><tbody>`+
-      rowT('Personal',`Your turns against your own history. Each turn earns 0 to 10: 0 for a turn like your usual, 10 for one as good as your best. Added up over all ${L.turns} turns.`,f1(R[0]))+
-      rowT('Skill',`Your turns against the league. A turn below your usual can still earn up to 3 if it beats the league's usual turn. Added up over all ${L.turns} turns.`,f1(R[1]))+
+      rowT('Personal achievement',`Each turn earns 0 to 10 against your own earlier turns: 0 for your median turn${md[0]!=null?` (${fm(md[0])} points in 01, ${mk(md[1])} in cricket)`:''}, up to 10 for your best. Added up over all ${L.turns} turns.`,f1(R[0]))+
+      rowT('Skill',`A turn below your median still earns up to 3 if it beats the league's median turn${md[2]!=null?` (${fm(md[2])} points in 01, ${mk(md[3])} in cricket)`:''}. Added up over all ${L.turns} turns.`,f1(R[1]))+
       rowT('Big shots',`${L.nbig} big turn${s1(L.nbig)}. A ton or 5 marks earns 1, 140 or 7 marks earns 2, 180 or 9 marks earns 4.`,R[2])+
-      rowT('Finishing',`${L.nfin} checkout${s1(L.nfin)} or cricket close${s1(L.nfin)} × 3`,R[3])+
+      rowT('Finishing',`You threw the winning turn in ${L.nfin} leg${s1(L.nfin)}: the checkout in 01, or the turn that closed out cricket. 3 points each (${L.nfin} × 3).`,R[3])+
       rowT('Winning',`${L.won} of ${L.legs} legs won × 10`,R[4])+
       rowT('Total points',`The five parts added up`,f1(tot))+
       rowT('Night score',`${f1(tot)} ÷ ${L.turns} turns × 100`,L.s.toLocaleString())+
@@ -399,6 +405,7 @@ function init(){
   window.addEventListener('pageshow',e=>{ if(e.persisted){ checkUpdate(); loadBoards(); } });
   setInterval(()=>{ if(document.visibilityState==='visible'){ checkUpdate(); loadBoards(); } },300000);
   $('spClose').addEventListener('click',closeStats);
+  $('spBody').addEventListener('click',e=>{ const tr=e.target.closest('tr[data-wk]'); if(tr) openStats($('sheet').dataset.who,$('spCmp').value,+tr.dataset.wk,true); });
   $('sheet').addEventListener('click',e=>{ if(e.target===$('sheet')) closeStats(); });
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('sheet').hidden) closeStats(); });
   $('spMe').addEventListener('click',()=>{ const w=$('sheet').dataset.who; setMe(w); openStats(w,$('spCmp').value); });
@@ -426,4 +433,4 @@ applyTheme(theme);
 $('themeBtn').addEventListener('click',()=>{const dark=document.documentElement.getAttribute('data-theme')==='dark'||(!document.documentElement.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
   const t=dark?'light':'dark'; applyTheme(t); try{localStorage.setItem('theme',t)}catch(e){} });
 function toggleCustom(){ $('customTeams').hidden=$('matchup').value!=='custom'; }
-init();
+init(); openFromHash(); window.addEventListener('hashchange',openFromHash);
