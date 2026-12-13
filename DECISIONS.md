@@ -7,7 +7,7 @@ The Bar Card and the league Google Sheet follow the rules below. **Everything he
 
 > **Please weigh in before Monday, Nov 30.** Any handicap changes need to be decided before that night so every match is played under the same rules. Send your questions or comments to Beth or Karlton.
 
-_Last updated: 28 Nov 2026 (makeup matches: provisional Player of the Week, 10-day deadline; Player of the Week scoring fix, weeks 1 and 2 corrected; closing turns count double; standings average your best 10 nights; one handicap rule for every game; 3 Dec: why one big turn doesn't win Player of the Week; 4 Dec: subs aren't ranked, and the season standings are now the Most Valuable Player Season Standings; new Player of the Week scoring, weeks 1–3 rescored; 5 Dec: rule versions named; comparison with the ADA's rules added up front; Handicap v2 marked settled; 9 Dec: ALPR, a display-only ADA-like player rating)_
+_Last updated: 28 Nov 2026 (makeup matches: provisional Player of the Week, 10-day deadline; Player of the Week scoring fix, weeks 1 and 2 corrected; closing turns count double; standings average your best 10 nights; one handicap rule for every game; 3 Dec: why one big turn doesn't win Player of the Week; 4 Dec: subs aren't ranked, and the season standings are now the Most Valuable Player Season Standings; new Player of the Week scoring, weeks 1–3 rescored; 5 Dec: rule versions named; comparison with the ADA's rules added up front; Handicap v2 marked settled; 9 Dec: ALPR, a display-only ADA-like player rating; 12 Dec: the stats panel and weekly report show each scoring part as points, with tappable names)_
 
 ## How this compares with the ADA's rules
 
@@ -197,10 +197,10 @@ Every turn earns points, plus bonuses. The night score is the total divided by t
 
 | Part | What it rewards | Points |
 |---|---|---|
-| **Personal** | Beating your own normal | 0–10 per turn. Each turn is ranked against your own earlier turns: 0 for a turn at your usual level (your median), 10 for one as good as your best. |
-| **Skill** | Good darts by league standards | A turn below your usual can still earn up to 3 if it beats the league's usual turn. Each turn takes the better of its personal or skill points. |
+| **Personal achievement** (vs player median) | Beating your own normal | 0–10 per turn. Each turn is ranked against your own earlier turns: 0 for a turn at your median (your middle turn), 10 for one as good as your best. |
+| **Skill** (vs league median) | Good darts by league standards | A turn below your median can still earn up to 3 if it beats the league's median turn. Each turn takes the better of its personal or skill points. |
 | **Big shots** | The rare turns | +1 for a ton or 5 marks, +2 for 140+ or 7 marks, +4 for 180 or 9 marks. |
-| **Finishing** | Checkouts and cricket closes | +3 each (a 01 checkout, or the last turn of a cricket leg your side won). |
+| **Finishing** | Checkouts and cricket game shots | +3 each: a 01 checkout, or a cricket game shot (the turn that closes out a leg your side won). |
 | **Winning** | Legs won | +10 per leg your side won, to each player on the side. |
 
 **Night score = (total points ÷ turns thrown) × 100. Highest night score wins Player of the Week.**
@@ -211,15 +211,15 @@ Every turn earns points, plus bonuses. The night score is the total divided by t
 
 | Part | Points |
 |---|---|
-| Personal, across 61 turns | 189.0 |
+| Personal achievement, across 61 turns | 189.0 |
 | Skill | 1.3 |
 | Big shots: 5 marks, 100, 103 | 3 |
-| Finishing: 5 checkouts or closes × 3 | 15 |
+| Finishing: 5 checkouts or game shots × 3 | 15 |
 | Winning: 6 legs × 10 | 60 |
 | **Total** | **268.3** |
 | **Night score: 268.3 ÷ 61 × 100** | **440** |
 
-Every player's stats panel on the Bar Card shows their last night part by part, and the weekly report shows the winner's five parts.
+Every player's stats panel on the Bar Card shows how any week was scored, part by part (tap a week), with the median turns it was measured against. The weekly report shows the winner's five parts, and each player name in the report opens that panel.
 
 **Which turns you're compared with:** your own turns from earlier weeks, and the league's turns from earlier weeks, so a hot night doesn't raise its own bar. On your first night there is nothing earlier, so that night's own turns are used (and in week 1, the whole league's week 1 turns).
 
