@@ -99,27 +99,27 @@ For close matches, yes; for big skill gaps, less so. With a handicap on, a fair 
 
 ## The Wednesday season under Monday's Scoring v2
 
-On 4 Dec Monday adopted new Player of the Week scoring (DECISIONS.md item 3). Every turn earns points: **personal** (0–10 per turn, ranked against your own earlier turns), **skill** (a turn below your usual can still earn up to 3 for beating the league's usual turn), **big shots** (+1 ton or 5 marks, +2 for 140+ or 7 marks, +4 for 180 or 9 marks), **finishing** (+3 per checkout or cricket close) and **winning** (+10 per leg won). Night score = points ÷ turns thrown × 100. Rescoring Wednesday's season this way, 11 different players would have won Player of the Week, and the MVP standings line up closely with the ADA's season MOTW.
+On 4 Dec Monday adopted new Player of the Week scoring (DECISIONS.md item 3). Every turn earns points: **personal achievement** (0–10 per turn, ranked against your own earlier turns, vs the player's median), **skill** (a turn below your median can still earn up to 3 for beating the league's median turn), **big shots** (+1 ton or 5 marks, +2 for 140+ or 7 marks, +4 for 180 or 9 marks), **finishing** (+3 per checkout or cricket close) and **winning** (+10 per leg won). Night score = points ÷ turns thrown × 100. Rescoring Wednesday's season this way, 11 different players would have won Player of the Week, and the MVP standings line up closely with the ADA's season MOTW.
 
 | Week | Night | Player of the Week | Team | Score | Best turn | Scoring v1 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 17 | Dec 2 | Ben Newman | Beauty & the Brit | 461 | 7 marks | Joseph Chavez |
+| 17 | Dec 2 | Ben Newman | Beauty & the Brit | 461 | 7-mark round | Joseph Chavez |
 | 16 | Nov 18 | Kevin Tenorio | Bandoleros | 461 | 180 | Kevin Tenorio |
-| 15 | Nov 11 | Larry Shattuck Jr. | Cold Steel | 468 | 6 marks to close | Larry Shattuck Jr. |
-| 14 | Nov 4 | Peyton Markham | Gotta Mark 'Em | 466 | 5 marks to close | Megan Depperschmidt |
+| 15 | Nov 11 | Larry Shattuck Jr. | Cold Steel | 468 | 6-mark game shot | Larry Shattuck Jr. |
+| 14 | Nov 4 | Peyton Markham | Gotta Mark 'Em | 466 | 5-mark game shot | Megan Depperschmidt |
 | 13 | Oct 28 | Peyton Markham | Gotta Mark 'Em | 484 | 140 | Lori Hartley |
-| 12 | Oct 21 | Larry Shattuck Jr. | Cold Steel | 474 | 6 marks to close | Ben Newman |
-| 11 | Oct 14 | April Lapthorne | Beauty & the Brit (sub) | 510 | 3 marks to close | April Lapthorne |
-| 10 | Oct 7 | Karlton Zeitz | Bandoleros | 466 | 6 marks to close | Joseph Chavez |
-| 9 | Sep 30 | Karlton Zeitz | Bandoleros | 500 | 5 marks to close | Karlton Zeitz |
-| 8 | Sep 23 | Joshua Satrom | The Dartsiders | 472 | 6 marks to close | Jacob Shaw |
-| 7 | Sep 16 | Karlton Zeitz | Bandoleros | 459 | 7 marks | Kurt Schmelzel |
-| 6 | Sep 9 | Nathan Markham | Spicy Balls | 470 | 6 marks to close | Kevin Tenorio |
-| 5 | Sep 2 | Joshua Satrom | The Dartsiders | 435 | out of 137 | Tim Dalla |
+| 12 | Oct 21 | Larry Shattuck Jr. | Cold Steel | 474 | 6-mark game shot | Ben Newman |
+| 11 | Oct 14 | April Lapthorne | Beauty & the Brit (sub) | 510 | 3-mark game shot | April Lapthorne |
+| 10 | Oct 7 | Karlton Zeitz | Bandoleros | 466 | 6-mark game shot | Joseph Chavez |
+| 9 | Sep 30 | Karlton Zeitz | Bandoleros | 500 | 5-mark game shot | Karlton Zeitz |
+| 8 | Sep 23 | Joshua Satrom | The Dartsiders | 472 | 6-mark game shot | Jacob Shaw |
+| 7 | Sep 16 | Karlton Zeitz | Bandoleros | 459 | 7-mark round | Kurt Schmelzel |
+| 6 | Sep 9 | Nathan Markham | Spicy Balls | 470 | 6-mark game shot | Kevin Tenorio |
+| 5 | Sep 2 | Joshua Satrom | The Dartsiders | 435 | 137 checkout | Tim Dalla |
 | 4 | Aug 26 | Nathan Markham | Spicy Balls | 406 | 140 | Joseph Chavez |
-| 3 | Aug 19 | Beth Davis | Beauty & the Brit | 460 | 3 marks to close | Beth Davis |
+| 3 | Aug 19 | Beth Davis | Beauty & the Brit | 460 | 3-mark game shot | Beth Davis |
 | 2 | Aug 12 | Ryan Quist | Duck Farts | 452 | 100 | Nathan Markham |
-| 1 | Aug 5 | Bleu Patino | Duck Farts | 443 | 5 marks to close | Nathan Markham |
+| 1 | Aug 5 | Bleu Patino | Duck Farts | 443 | 5-mark game shot | Nathan Markham |
 
 ![Wednesday Player of the Week winners by average group, under each rule](docs/img/potw_winners_by_group.svg)
 

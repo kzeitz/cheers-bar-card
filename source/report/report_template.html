@@ -50,6 +50,13 @@ h2{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.08e
 .potw .team{color:var(--muted);font-size:13.5px}
 .potw .best{font-size:13.5px}
 .potw .parts{position:relative;z-index:1;margin-top:6px;font-size:12.5px;color:var(--muted)}
+.potw .partlist{position:relative;z-index:1;align-self:stretch;margin-top:8px;font-size:13.5px}
+.potw .pr{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:5px 0;border-bottom:1px solid var(--line)}
+.potw .pr small{display:block;font-size:12px;color:var(--muted)}
+.potw .pr b{font-variant-numeric:tabular-nums}
+.potw .psum{margin-top:7px;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pl{color:inherit;text-decoration:none}
+.pl:hover,.potw .pl{text-decoration:underline dotted;text-underline-offset:3px}
 .score{display:inline-block;font-family:var(--display);font-weight:700;font-size:30px;font-variant-numeric:tabular-nums;background:var(--band);color:var(--band-fg);border-radius:8px;padding:2px 10px 0;line-height:1.15;flex:none}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th,td{padding:6px 4px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
@@ -109,7 +116,7 @@ tr.grp:first-child td{padding-top:2px}
     <details id="allBox"><summary id="allSum">Show the rest</summary>
       <table><tbody id="all"></tbody></table>
     </details>
-    <p class="note">Scoring v2: night score = points per 100 turns: personal (beat your own normal), skill, big shots, finishing and legs won. <a href="https://github.com/kzeitz/cheers-bar-card/blob/main/DECISIONS.md#3-player-of-the-week-and-most-valuable-player-season-standings" target="_blank" rel="noopener">How scoring works</a></p>
+    <p class="note">Scoring v2: night score = total points ÷ turns × 100. The points come from five parts: personal achievement (vs player median), skill (vs league median), big shots, finishing and legs won. Tap a player's name to see how their night was scored. <a href="https://github.com/kzeitz/cheers-bar-card/blob/main/DECISIONS.md#3-player-of-the-week-and-most-valuable-player-season-standings" target="_blank" rel="noopener">How scoring works</a></p>
   </section>
 
   <section class="panel" aria-labelledby="h-hl">
@@ -162,30 +169,44 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmtDate=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
 const n0=v=>Number(v).toLocaleString('en-US');
-const PARTS=['Personal','Skill','Big shots','Finishing','Winning'];
-const partsTxt=x=>x?x.map((v,i)=>PARTS[i]+' '+n0(v)).join(' · '):'';
-function bestTxt(b){ if(!b) return ''; b=String(b); if(/^\d+$/.test(b)) return 'a '+b; if(b.startsWith('out ')) return 'an out of '+b.slice(4); return b.replace(/^(\d+) marks/,'a $1-mark round'); }
-function rowsHTML(list,start){return list.map((x,i)=>`<tr><td class="rk">${start+i}</td><td>${esc(x.p)}<span class="sub">${esc(x.t)}${x.b?' · best: '+esc(x.b):''}</span></td><td class="r sc">${n0(x.s)}</td></tr>`).join('');}
+const PARTS=['Personal achievement (vs player median)','Skill (vs league median)','Big shots (01 shots ≥ 100, cricket hits ≥ 5 marks)','Finishing (01 checkouts, cricket game shots)','Winning (legs won this week)'];
+const SHORT=['Personal','Skill','Big shots','Finishing','Winning'];
+const partsTxt=x=>x?x.map((v,i)=>SHORT[i]+' '+n0(v)).join(' · '):'';   // per 100 turns (older data)
+const fOne=v=>Number(v).toFixed(1);
+let curW=0;
+const pl=n=>`<a class="pl" href="../#stats=${encodeURIComponent(n)}&w=${curW}">${esc(n)}</a>`;   // opens that player's stats panel on the card
+const partsHTML=p=>{
+  if(!p.x) return '';
+  if(!p.r) return `<div class="parts">${esc(partsTxt(p.x))}</div>`;   // older data: per 100 turns
+  const R=p.r, t=R[0]+R[1]+R[2]+R[3]+R[4];
+  const rows=PARTS.map((nm,i)=>`<div class="pr"><span>${esc(nm)}</span><b>${i<2?fOne(R[i]):R[i]}</b></div>`).join('');
+  return `<div class="partlist">${rows}<div class="psum">Total ${fOne(t)} points ÷ ${p.n} turns × 100 = ${n0(p.s)}</div></div>`;
+};
+function bestTxt(b){ if(!b) return ''; b=String(b);
+  b=b.replace(/^out (\d+)$/,'$1 checkout').replace(/^(\d+) marks to close/,'$1-mark game shot').replace(/^(\d+) marks/,'$1-mark round');   // older wording
+  return (/^(8|11|18)(\D|$)/.test(b)?'an ':'a ')+b; }
+function rowsHTML(list,start){return list.map((x,i)=>`<tr><td class="rk">${start+i}</td><td>${pl(x.p)}<span class="sub">${esc(x.t)}${x.b?' · best: '+esc(x.b):''}</span></td><td class="r sc">${n0(x.s)}</td></tr>`).join('');}
 function render(w){
   const W=WEEKS.find(x=>x.w===w); if(!W) return;
+  curW=w;
   const p=W.nights[0];
-  const ck=/marks/.test(String(p.b))?'bull':'t20', cs=celebrateSVG(ck); $('cele').setAttribute('viewBox',cs.view); $('cele').innerHTML=cs.html;
-  $('potw').innerHTML=`<div class="name">${esc(p.p)}</div><div class="row"><span class="score">${n0(p.s)}</span><div><div class="team">${esc(p.t)}</div><div class="best">Best turn: ${esc(bestTxt(p.b))}</div></div></div>`+(p.x?`<div class="parts">${esc(partsTxt(p.x))}</div>`:'')+(W.status==='provisional'?`<div class="prov">Provisional: waiting on ${esc((W.pending||[]).join('; '))}</div>`:'')+(W.updated?`<div class="prov">${esc(W.updated)}</div>`:'');
+  const ck=/mark/.test(String(p.b))?'bull':'t20', cs=celebrateSVG(ck); $('cele').setAttribute('viewBox',cs.view); $('cele').innerHTML=cs.html;
+  $('potw').innerHTML=`<div class="name">${pl(p.p)}</div><div class="row"><span class="score">${n0(p.s)}</span><div><div class="team">${esc(p.t)}</div><div class="best">Best turn: ${esc(bestTxt(p.b))}${p.bp!=null?' · '+fOne(p.bp)+' points':''}</div></div></div>`+partsHTML(p)+(W.status==='provisional'?`<div class="prov">Provisional: waiting on ${esc((W.pending||[]).join('; '))}</div>`:'')+(W.updated?`<div class="prov">${esc(W.updated)}</div>`:'');
   $('top').innerHTML=rowsHTML(W.nights.slice(0,5),1);
   const rest=W.nights.slice(5); $('all').innerHTML=rowsHTML(rest,6);
   $('allSum').textContent=`Show the rest (${rest.length})`; $('allBox').hidden=!rest.length; $('allBox').open=false;
-  const H=W.hl, hrow=x=>(typeof x==='string')?`<tr><td colspan="2">${esc(x)}</td></tr>`:`<tr><td>${esc(x.p)}<span class="sub">${esc(x.t)}${x.d?' · '+esc(x.d):''}</span></td><td class="r sc">${esc(x.v)}</td></tr>`;
+  const H=W.hl, hrow=x=>(typeof x==='string')?`<tr><td colspan="2">${esc(x)}</td></tr>`:`<tr><td>${pl(x.p)}<span class="sub">${esc(x.t)}${x.d?' · '+esc(x.d):''}</span></td><td class="r sc">${esc(x.v)}</td></tr>`;
   $('hl').innerHTML=[['120+ turns',H.t120],['6+ mark rounds',H.m6],['Checkouts 60+',H.outs]]
     .filter(x=>x[1]&&x[1].length).map(x=>`<tr class="grp"><td colspan="2">${x[0]}</td></tr>`+x[1].map(hrow).join('')).join('');
   const ranked=W.standings.filter(s=>!s.sub&&s.v!=null), unr=W.standings.filter(s=>!s.sub&&s.v==null), subs=W.standings.filter(s=>s.sub);
   const N=Math.max(...W.standings.map(s=>s.n));
   $('stNote').textContent=`Average of each player's best 10 nights. Until you've played 10, all your nights count. You're ranked once you've played half the league's nights so far (rounded up). Subs aren't ranked; see Subs below.`;
-  const stRow=(s,i)=>`<tr><td class="rk">${s.v!=null?i+1:''}</td><td>${esc(s.p)}<span class="sub">${s.sub?(s.teams>1?`Sub for ${s.teams} teams`:`Sub · ${esc(s.t)}`):esc(s.t)} · ${s.np} night${s.np===1?'':'s'}</span></td><td class="r sc">${s.v!=null?n0(s.v):'<span class="sub">not ranked yet</span>'}</td></tr>`;
+  const stRow=(s,i)=>`<tr><td class="rk">${s.v!=null?i+1:''}</td><td>${pl(s.p)}<span class="sub">${s.sub?(s.teams>1?`Sub for ${s.teams} teams`:`Sub · ${esc(s.t)}`):esc(s.t)} · ${s.np} night${s.np===1?'':'s'}</span></td><td class="r sc">${s.v!=null?n0(s.v):'<span class="sub">not ranked yet</span>'}</td></tr>`;
   $('st').innerHTML=ranked.slice(0,10).map(stRow).join('');
   const stRest=ranked.slice(10).map((s,i)=>stRow(s,10+i)).join('')+unr.map((s,i)=>stRow(s,ranked.length+i)).join('');
   $('stAll').innerHTML=stRest; const nRest=Math.max(0,ranked.length-10)+unr.length;
   $('stSum').textContent=`Show the rest (${nRest})`; $('stBox').hidden=!nRest; $('stBox').open=false;
-  $('subs').innerHTML=subs.map(s=>`<tr><td>${esc(s.p)}<span class="sub">${s.teams>1?`Subbed for ${s.teams} teams`:`Subbed for ${esc(s.t)}`} · ${s.np} night${s.np===1?'':'s'}</span></td><td class="r sc">${s.v!=null?n0(s.v):'–'}</td></tr>`).join(''); $('subBox').hidden=!subs.length;
+  $('subs').innerHTML=subs.map(s=>`<tr><td>${pl(s.p)}<span class="sub">${s.teams>1?`Subbed for ${s.teams} teams`:`Subbed for ${esc(s.t)}`} · ${s.np} night${s.np===1?'':'s'}</span></td><td class="r sc">${s.v!=null?n0(s.v):'–'}</td></tr>`).join(''); $('subBox').hidden=!subs.length;
   $('tm').innerHTML=W.teams.map((t,i)=>`<tr><td class="rk">${i+1}</td><td>${esc(t.t)}<span class="sub">${t.n} night${t.n===1?'':'s'}</span></td><td class="r sc">${t.l}</td></tr>`).join('');
   $('tmNote').textContent=`Bye this week: ${W.bye}. Legs won as shown in DartConnect's standings.`;
   const F=W.fair, mx=Math.max(F.weak[0],F.mid[0],F.strong[0])*1.08;

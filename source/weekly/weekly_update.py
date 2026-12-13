@@ -191,6 +191,12 @@ def has_dart_detail(s): return bool(re.search(r'[SDT]', str(s or '')))
 
 def r1(x): return math.floor(x * 10 + 0.5) / 10
 
+def mdn(xs):
+    """Median of a sorted list, to one decimal (None if the list is empty)."""
+    n = len(xs)
+    if not n: return None
+    return r1(xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2)
+
 def mid_pct(xs, x):
     """Mid-rank percentile of x in the sorted list xs (0..1): half the ties count below."""
     import bisect
@@ -220,11 +226,11 @@ def score_nights(matches, snapshots, full_to_key):
                 r = N.setdefault((m['date'], name), {'team': team, 'turns': [], 'match': m['league_match_id'], 'legs': 0, 'won': 0})
                 if leg['st'] == 'M':
                     mk = potw_marks(ts); fin = i == last and side_of[side]['win']
-                    lab = f'{mk} marks' + (' to close' if fin else '') + (f' ({dart_list(ts)})' if has_dart_detail(ts) else '')
+                    lab = (f'{mk}-mark game shot' if fin else f'{mk}-mark round') + (f' ({dart_list(ts)})' if has_dart_detail(ts) else '')
                     r['turns'].append(('M', mk, fin, lab))
                 else:
                     sc = ts if isinstance(ts, int) else 0; fin = cur == 0 and sc > 0
-                    r['turns'].append(('P', sc, fin, ('out ' if fin else '') + str(sc)))
+                    r['turns'].append(('P', sc, fin, f'{sc} checkout' if fin else str(sc)))
     # 3DA going in (shown on the report; used for the fair-play groups)
     own01 = defaultdict(lambda: [0, 0])
     for m in matches:
@@ -248,6 +254,7 @@ def score_nights(matches, snapshots, full_to_key):
         for n, v in today:
             mine = [t for (dd, nn), vv in N.items() if nn == n and dd < d for t in vv['turns']] or v['turns']
             ref = {k: sorted(t[1] for t in mine if t[0] == k) or sorted(t[1] for t in v['turns'] if t[0] == k) for k in 'PM'}
+            meds = [mdn(ref['P']), mdn(ref['M']), mdn(lref['P']), mdn(lref['M'])]   # the usual turns the scoring compares with: your 01, your cricket, league 01, league cricket
             pe = sk = bs = fi = 0.0; nb = nf = 0; scored = []
             for typ, val, fin, lab in v['turns']:
                 p = PERSONAL_MAX * max(0.0, mid_pct(ref[typ], val) - 0.5) * 2 if ref[typ] else 0.0
@@ -269,7 +276,7 @@ def score_nights(matches, snapshots, full_to_key):
                          'score': js_round((pe + sk + bs + fi + wn) * k), 'best': top[0][0] if top else '', 'match': v['match'],
                          'parts': [js_round(pe * k), js_round(sk * k), js_round(bs * k), js_round(fi * k), js_round(wn * k)],
                          'raw': [r1(pe), r1(sk), bs, fi, wn], 'nbig': nb, 'nfin': nf, 'legs': v['legs'], 'won': v['won'],
-                         'top': [[l_, r1(x)] for l_, x in top[:3]]})
+                         'top': [[l_, r1(x)] for l_, x in top[:3]], 'med': meds})
     return rows
 
 def highlights(matches, rows_by_key):
@@ -372,7 +379,7 @@ def build_weeks(data, matches, rows, makeups, today, old_weeks):
         audit = old.get('audit') or ''
         status = 'provisional' if (waiting or overdue) else 'final'
         weeks.append({'w': rnd, 'date': date, 'status': status, 'pending': overdue + waiting,
-                      'nights': [{'p': r['player'], 't': r['team'], 's': r['score'], 'b': r['best'], 'a': r['t3'], 'x': r['parts']} for r in W],
+                      'nights': [{'p': r['player'], 't': r['team'], 's': r['score'], 'b': r['best'], 'a': r['t3'], 'x': r['parts'], 'r': r['raw'], 'n': r['turns'], 'bp': r['top'][0][1] if r['top'] else None} for r in W],
                       'standings': st, 'teams': teams,
                       'fair': {k: [js_round(sum(v) / len(v)), len(v)] if v else [0, 0] for k, v in ((k, fair[k]) for k in ('weak', 'mid', 'strong'))},
                       'hl': highlights([m for m in matches if m['date'] == date], {(r['date'], r['player']): r for r in rows}),
@@ -413,7 +420,7 @@ def player_stats(data, matches, rows, weeks):
         rank = 1 + sum(1 for x in W['nights'] if x['s'] > r['score'])
         P[r['player']]['nights'].append({'w': wk_of[r['date']], 's': r['score'], 'rk': rank, 'of': len(W['nights']), 'b': r['best'],
                                          't3': r['t3'], 'mu': round(r['mu'], 2), 'turns': r['turns'], 'parts': r['parts'], 'raw': r['raw'],
-                                         'nbig': r['nbig'], 'nfin': r['nfin'], 'legs': r['legs'], 'won': r['won'], 'top': r['top'], 'team': r['team']})
+                                         'nbig': r['nbig'], 'nfin': r['nfin'], 'legs': r['legs'], 'won': r['won'], 'top': r['top'], 'team': r['team'], 'med': r['med']})
     for n, (mk, t) in adj.items():
         if n in P and t: P[n]['adj'] = round(mk / t, 2)
     # highlights and head-to-head legs
