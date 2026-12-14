@@ -24,6 +24,8 @@ until the result appears; the next run picks it up by itself. A match still unre
 becomes "overdue" for the league director. The Sheet's Makeups tab (read from MAKEUPS_CSV if set) is optional:
 it can add the new date to a waiting match or mark it Forfeit/Dropped. reports/waiting_matches.csv lists every
 waiting or overdue match for the Sheet to read. If a final week's winner changes, the summary flags it for a check.
+The league night itself is not counted until the day after (a match scheduled for today hasn't been played yet), so a run on
+match day never lists that night's matches as waiting.
 
 Only Python's standard library is used. No contact details are read or stored.
 """
@@ -338,7 +340,7 @@ def build_weeks(data, matches, rows, makeups, today, old_weeks):
     rostered = {data['full'].get(k, k) for v in data['teams'].values() for k in v}
     league_nights = 0
     for rnd, date in rounds:
-        if date > today: break
+        if date >= today: break   # tonight's matches haven't been played yet; they count from the next day
         games = sched[(rnd, date)]
         bye = [a if h == '- BYE -' else h for h, a in games if '- BYE -' in (h, a)]
         real = [(h, a) for h, a in games if '- BYE -' not in (h, a)]
