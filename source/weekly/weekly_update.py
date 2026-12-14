@@ -255,12 +255,14 @@ def score_nights(matches, snapshots, full_to_key):
             mine = [t for (dd, nn), vv in N.items() if nn == n and dd < d for t in vv['turns']] or v['turns']
             ref = {k: sorted(t[1] for t in mine if t[0] == k) or sorted(t[1] for t in v['turns'] if t[0] == k) for k in 'PM'}
             meds = [mdn(ref['P']), mdn(ref['M']), mdn(lref['P']), mdn(lref['M'])]   # the usual turns the scoring compares with: your 01, your cricket, league 01, league cricket
-            pe = sk = bs = fi = 0.0; nb = nf = 0; scored = []
+            pe = sk = bs = fi = 0.0; nb = nf = 0; scored = []; cnt = [0, 0, 0, 0, 0]   # cnt: turns that earned Personal points, turns that earned Skill points, big shots worth +1, +2, +4
             for typ, val, fin, lab in v['turns']:
                 p = PERSONAL_MAX * max(0.0, mid_pct(ref[typ], val) - 0.5) * 2 if ref[typ] else 0.0
                 l = SKILL_MAX * max(0.0, mid_pct(lref[typ], val) - 0.5) * 2 if lref[typ] else 0.0
                 extra = max(0.0, l - p); b = big_bonus(typ, val); f = FINISH if fin else 0
                 pe += p; sk += extra; bs += b; fi += f; nb += 1 if b else 0; nf += 1 if fin else 0
+                cnt[0] += 1 if p > 0 else 0; cnt[1] += 1 if extra > 0 else 0
+                if b: cnt[{1: 2, 2: 3, 4: 4}[b]] += 1
                 tot = p + extra + b + f
                 if tot > 0: scored.append((lab, tot))
             wn = LEG_WIN * v['won']; nt = len(v['turns']); k = SCALE / nt
@@ -276,7 +278,7 @@ def score_nights(matches, snapshots, full_to_key):
                          'score': js_round((pe + sk + bs + fi + wn) * k), 'best': top[0][0] if top else '', 'match': v['match'],
                          'parts': [js_round(pe * k), js_round(sk * k), js_round(bs * k), js_round(fi * k), js_round(wn * k)],
                          'raw': [r1(pe), r1(sk), bs, fi, wn], 'nbig': nb, 'nfin': nf, 'legs': v['legs'], 'won': v['won'],
-                         'top': [[l_, r1(x)] for l_, x in top[:3]], 'med': meds})
+                         'top': [[l_, r1(x)] for l_, x in top[:3]], 'med': meds, 'cnt': cnt})
     return rows
 
 def highlights(matches, rows_by_key):
@@ -420,7 +422,7 @@ def player_stats(data, matches, rows, weeks):
         rank = 1 + sum(1 for x in W['nights'] if x['s'] > r['score'])
         P[r['player']]['nights'].append({'w': wk_of[r['date']], 's': r['score'], 'rk': rank, 'of': len(W['nights']), 'b': r['best'],
                                          't3': r['t3'], 'mu': round(r['mu'], 2), 'turns': r['turns'], 'parts': r['parts'], 'raw': r['raw'],
-                                         'nbig': r['nbig'], 'nfin': r['nfin'], 'legs': r['legs'], 'won': r['won'], 'top': r['top'], 'team': r['team'], 'med': r['med']})
+                                         'nbig': r['nbig'], 'nfin': r['nfin'], 'legs': r['legs'], 'won': r['won'], 'top': r['top'], 'team': r['team'], 'med': r['med'], 'cnt': r['cnt']})
     for n, (mk, t) in adj.items():
         if n in P and t: P[n]['adj'] = round(mk / t, 2)
     # highlights and head-to-head legs

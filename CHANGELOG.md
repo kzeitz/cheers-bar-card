@@ -4,6 +4,11 @@ Every release of the Bar Card, newest first. The version is shown at the bottom 
 
 To release: bump `VERSION` in `source/card/bar_card_template.html`, add an entry here, and use the version in the commit message.
 
+## v0.12.3 beta – 13 Dec 2026
+- **Stats panel, "How week N was scored":** the table is now short and shows the working for each part: how many turns beat your median and the average they earned (Personal achievement), how many earned extra for beating the league median (Skill), the big shots (for example 4 × 1 + 1 × 2), the leg-winning turns × 3 and the legs won × 10. The long rules, formulas and median turns moved into a collapsed "How a turn earns points" under the table.
+- **Weekly update:** also saves how many turns earned Personal and Skill points and how many big shots of each size. Run it once after this release to fill in past weeks.
+- No change to handicaps or scores.
+
 ## v0.12.2 beta – 11 Dec 2026
 - **Stats panel, "How week N was scored":** rewritten so the numbers add up. Each part now shows its points (not points per 100 turns, which didn't match the explanations), in plain words, with a Total points row and the night score worked out underneath: total points ÷ turns × 100. The "best turns" list below uses the same points. "Personal" is now "Personal achievement", and the Personal and Skill explanations show the median turns being compared with (for example 45 points in 01, 2 marks in cricket). Finishing explains that it is the turn that wins a leg.
 - **Weekly report:** the Player of the Week box lists each part on its own line (Personal achievement (vs player median), Skill (vs league median), Big shots, Finishing, Winning), then "Total 302.9 points ÷ 68 turns × 100 = 445". Player names in the report are links: tap one to open that player's stats panel on the card.
