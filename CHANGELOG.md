@@ -4,6 +4,10 @@ Every release of the Bar Card, newest first. The version is shown at the bottom 
 
 To release: bump `VERSION` in `source/card/bar_card_template.html`, add an entry here, and use the version in the commit message.
 
+## Weekly update fix – 14 Dec 2026
+- A match scheduled for today is no longer listed as "waiting". The update now counts a league night from the day after, so a run on match day (before or during the matches) can't put "Not yet played" lines or an amber banner on the card. The scheduled Tuesday runs are unaffected.
+- No change to handicaps or scores.
+
 ## v0.12.3 beta – 13 Dec 2026
 - **Stats panel, "How week N was scored":** the table is now short and shows the working for each part: how many turns beat your median and the average they earned (Personal achievement), how many earned extra for beating the league median (Skill), the big shots (for example 4 × 1 + 1 × 2), the leg-winning turns × 3 and the legs won × 10. The long rules, formulas and median turns moved into a collapsed "How a turn earns points" under the table.
 - **Weekly update:** also saves how many turns earned Personal and Skill points and how many big shots of each size. Run it once after this release to fill in past weeks.
