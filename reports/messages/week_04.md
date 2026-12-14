@@ -1,6 +1,6 @@
 Subject: Week 4 results – Player of the Week
 
-Player of the Week: **Karlton Zeitz** (180 Proof) with 445, best turn 5 marks to close (DB, SB).
+Player of the Week: **Karlton Zeitz** (180 Proof) with 445, best turn 5-mark game shot (DB, SB).
 
 Top 5: 1. Karlton Zeitz 445 · 2. Mary Mejeur 386 · 3. Scott Mejeur 372 · 4. Jacob Shaw 366 · 5. Donna Larson 346
 

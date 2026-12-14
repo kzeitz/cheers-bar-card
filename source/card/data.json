@@ -1539,7 +1539,13 @@
    "Diverted Flights"
   ]
  ],
- "pending": [],
+ "pending": [
+  "Week 5: 180 Proof v Total Bulls Hit",
+  "Week 5: Dart Chocolate v Darts & Recreation",
+  "Week 5: One Hit Wonders v Granny's Bananas",
+  "Week 5: Savages Vol 2 v Diverted Flights",
+  "Week 5: The Dartly Couple v Love at First Flight"
+ ],
  "settings": {
   "start": 501,
   "minLegs": 9,
@@ -1709,7 +1715,7 @@
       "s": 287,
       "rk": 16,
       "of": 20,
-      "b": "2 marks to close (SB)",
+      "b": "2-mark game shot (SB)",
       "t3": 39.57,
       "mu": 0.76,
       "turns": 93,
@@ -1733,11 +1739,11 @@
       "won": 3,
       "top": [
        [
-        "2 marks to close (SB)",
+        "2-mark game shot (SB)",
         10.3
        ],
        [
-        "2 marks to close (SB)",
+        "2-mark game shot (SB)",
         10.3
        ],
        [
@@ -1745,14 +1751,27 @@
         9.8
        ]
       ],
-      "team": "The Dartly Couple"
+      "team": "The Dartly Couple",
+      "med": [
+       39.0,
+       0.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       43,
+       2,
+       0,
+       0,
+       0
+      ]
      },
      {
       "w": 3,
       "s": 373,
       "rk": 10,
       "of": 20,
-      "b": "2 marks to close (SB)",
+      "b": "2-mark game shot (SB)",
       "t3": 39.57,
       "mu": 0.76,
       "turns": 84,
@@ -1776,26 +1795,39 @@
       "won": 7,
       "top": [
        [
-        "2 marks to close (SB)",
+        "2-mark game shot (SB)",
         10.3
        ],
        [
-        "out 55",
+        "55 checkout",
         9.7
        ],
        [
-        "4 marks (S19, T17)",
+        "4-mark round (S19, T17)",
         9.6
        ]
       ],
-      "team": "The Dartly Couple"
+      "team": "The Dartly Couple",
+      "med": [
+       39.0,
+       0.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       38,
+       2,
+       0,
+       0,
+       0
+      ]
      },
      {
       "w": 4,
       "s": 278,
       "rk": 18,
       "of": 20,
-      "b": "5 marks (D16, T16)",
+      "b": "5-mark round (D16, T16)",
       "t3": 39.19,
       "mu": 0.97,
       "turns": 93,
@@ -1819,19 +1851,32 @@
       "won": 4,
       "top": [
        [
-        "5 marks (D16, T16)",
+        "5-mark round (D16, T16)",
         11.0
        ],
        [
-        "4 marks (T17, S19)",
+        "4-mark round (T17, S19)",
         9.5
        ],
        [
-        "4 marks (T15, S15)",
+        "4-mark round (T15, S15)",
         9.5
        ]
       ],
-      "team": "The Dartly Couple"
+      "team": "The Dartly Couple",
+      "med": [
+       37.0,
+       0.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       43,
+       0,
+       1,
+       0,
+       0
+      ]
      }
     ],
     "hl": {
@@ -1915,7 +1960,7 @@
         10.8
        ],
        [
-        "5 marks (T20, S20, S18)",
+        "5-mark round (T20, S20, S18)",
         10.7
        ],
        [
@@ -1923,14 +1968,27 @@
         10.3
        ]
       ],
-      "team": "Total Bulls Hit"
+      "team": "Total Bulls Hit",
+      "med": [
+       35.0,
+       1.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       35,
+       0,
+       4,
+       0,
+       0
+      ]
      },
      {
       "w": 2,
       "s": 256,
       "rk": 18,
       "of": 20,
-      "b": "5 marks",
+      "b": "5-mark round",
       "t3": 41.27,
       "mu": 1.59,
       "turns": 62,
@@ -1954,7 +2012,7 @@
       "won": 3,
       "top": [
        [
-        "5 marks",
+        "5-mark round",
         10.7
        ],
        [
@@ -1962,18 +2020,31 @@
         9.8
        ],
        [
-        "4 marks",
+        "4-mark round",
         8.6
        ]
       ],
-      "team": "Total Bulls Hit"
+      "team": "Total Bulls Hit",
+      "med": [
+       35.0,
+       1.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       29,
+       0,
+       2,
+       0,
+       0
+      ]
      },
      {
       "w": 3,
       "s": 404,
       "rk": 4,
       "of": 20,
-      "b": "6 marks (T16, T16)",
+      "b": "6-mark round (T16, T16)",
       "t3": 39.15,
       "mu": 1.57,
       "turns": 70,
@@ -1997,7 +2068,7 @@
       "won": 5,
       "top": [
        [
-        "6 marks (T16, T16)",
+        "6-mark round (T16, T16)",
         11.0
        ],
        [
@@ -2005,18 +2076,31 @@
         11.0
        ],
        [
-        "5 marks (T16, S16, S16)",
+        "5-mark round (T16, S16, S16)",
         10.6
        ]
       ],
-      "team": "Total Bulls Hit"
+      "team": "Total Bulls Hit",
+      "med": [
+       32.0,
+       1.5,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       44,
+       0,
+       4,
+       0,
+       0
+      ]
      },
      {
       "w": 4,
       "s": 330,
       "rk": 10,
       "of": 20,
-      "b": "out 68",
+      "b": "68 checkout",
       "t3": 39.78,
       "mu": 1.72,
       "turns": 73,
@@ -2040,7 +2124,7 @@
       "won": 6,
       "top": [
        [
-        "out 68",
+        "68 checkout",
         10.5
        ],
        [
@@ -2052,7 +2136,20 @@
         8.2
        ]
       ],
-      "team": "Total Bulls Hit"
+      "team": "Total Bulls Hit",
+      "med": [
+       36.0,
+       2.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       36,
+       0,
+       0,
+       0,
+       0
+      ]
      }
     ],
     "hl": {
@@ -2124,7 +2221,7 @@
       "s": 341,
       "rk": 7,
       "of": 20,
-      "b": "3 marks to close (DB)",
+      "b": "3-mark game shot (DB)",
       "t3": 44.23,
       "mu": 1.06,
       "turns": 94,
@@ -2148,11 +2245,11 @@
       "won": 7,
       "top": [
        [
-        "3 marks to close (DB)",
+        "3-mark game shot (DB)",
         11.8
        ],
        [
-        "4 marks (T16, S15)",
+        "4-mark round (T16, S15)",
         9.8
        ],
        [
@@ -2160,14 +2257,27 @@
         9.8
        ]
       ],
-      "team": "Savages Vol 2"
+      "team": "Savages Vol 2",
+      "med": [
+       40.0,
+       1.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       49,
+       4,
+       0,
+       0,
+       0
+      ]
      },
      {
       "w": 3,
       "s": 377,
       "rk": 8,
       "of": 20,
-      "b": "5 marks (T18, S20, S20)",
+      "b": "5-mark round (T18, S20, S20)",
       "t3": 44.23,
       "mu": 1.06,
       "turns": 78,
@@ -2191,19 +2301,32 @@
       "won": 6,
       "top": [
        [
-        "5 marks (T18, S20, S20)",
+        "5-mark round (T18, S20, S20)",
         11.0
        ],
        [
-        "5 marks (T16, SB)",
+        "5-mark round (T16, SB)",
         11.0
        ],
        [
-        "4 marks (T19, S18)",
+        "4-mark round (T19, S18)",
         9.8
        ]
       ],
-      "team": "Savages Vol 2"
+      "team": "Savages Vol 2",
+      "med": [
+       40.0,
+       1.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       44,
+       12,
+       2,
+       0,
+       0
+      ]
      },
      {
       "w": 4,
@@ -2238,7 +2361,7 @@
         11.0
        ],
        [
-        "5 marks (D18, T15)",
+        "5-mark round (D18, T15)",
         10.8
        ],
        [
@@ -2246,7 +2369,20 @@
         9.8
        ]
       ],
-      "team": "Savages Vol 2"
+      "team": "Savages Vol 2",
+      "med": [
+       40.0,
+       1.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       45,
+       2,
+       2,
+       0,
+       0
+      ]
      }
     ],
     "hl": {
@@ -2327,11 +2463,24 @@
         9.4
        ],
        [
-        "4 marks (T20, S18)",
+        "4-mark round (T20, S18)",
         9.4
        ]
       ],
-      "team": "Savages Vol 2"
+      "team": "Savages Vol 2",
+      "med": [
+       32.0,
+       1.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       55,
+       0,
+       0,
+       0,
+       0
+      ]
      },
      {
       "w": 3,
@@ -2366,22 +2515,35 @@
         11.0
        ],
        [
-        "3 marks to close (DB)",
+        "3-mark game shot (DB)",
         10.9
        ],
        [
-        "3 marks to close (T16)",
+        "3-mark game shot (T16)",
         10.9
        ]
       ],
-      "team": "Savages Vol 2"
+      "team": "Savages Vol 2",
+      "med": [
+       32.0,
+       1.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       49,
+       0,
+       1,
+       0,
+       0
+      ]
      },
      {
       "w": 4,
       "s": 346,
       "rk": 5,
       "of": 20,
-      "b": "5 marks (S16, SB, SB)",
+      "b": "5-mark round (S16, SB, SB)",
       "t3": 32.51,
       "mu": 1.44,
       "turns": 90,
@@ -2405,11 +2567,11 @@
       "won": 5,
       "top": [
        [
-        "5 marks (S16, SB, SB)",
+        "5-mark round (S16, SB, SB)",
         11.0
        ],
        [
-        "3 marks to close (DB)",
+        "3-mark game shot (DB)",
         10.5
        ],
        [
@@ -2417,7 +2579,20 @@
         9.8
        ]
       ],
-      "team": "Savages Vol 2"
+      "team": "Savages Vol 2",
+      "med": [
+       30.0,
+       1.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       45,
+       0,
+       1,
+       0,
+       0
+      ]
      }
     ],
     "hl": {
@@ -2473,7 +2648,7 @@
       "s": 361,
       "rk": 5,
       "of": 20,
-      "b": "3 marks to close (S17, SB)",
+      "b": "3-mark game shot (S17, SB)",
       "t3": 40.29,
       "mu": 1.32,
       "turns": 80,
@@ -2497,7 +2672,7 @@
       "won": 7,
       "top": [
        [
-        "3 marks to close (S17, SB)",
+        "3-mark game shot (S17, SB)",
         11.6
        ],
        [
@@ -2509,14 +2684,27 @@
         9.3
        ]
       ],
-      "team": "Granny's Bananas"
+      "team": "Granny's Bananas",
+      "med": [
+       39.0,
+       1.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       38,
+       2,
+       1,
+       0,
+       0
+      ]
      },
      {
       "w": 3,
       "s": 269,
       "rk": 18,
       "of": 20,
-      "b": "5 marks (S15, SB, SB)",
+      "b": "5-mark round (S15, SB, SB)",
       "t3": 40.29,
       "mu": 1.32,
       "turns": 72,
@@ -2540,26 +2728,39 @@
       "won": 4,
       "top": [
        [
-        "5 marks (S15, SB, SB)",
+        "5-mark round (S15, SB, SB)",
         11.0
        ],
        [
-        "4 marks (S18, T18)",
+        "4-mark round (S18, T18)",
         10.0
        ],
        [
-        "4 marks (SB, SB)",
+        "4-mark round (SB, SB)",
         10.0
        ]
       ],
-      "team": "Granny's Bananas"
+      "team": "Granny's Bananas",
+      "med": [
+       39.0,
+       1.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       25,
+       3,
+       1,
+       0,
+       0
+      ]
      },
      {
       "w": 4,
       "s": 241,
       "rk": 20,
       "of": 20,
-      "b": "5 marks to close (SB, DB)",
+      "b": "5-mark game shot (SB, DB)",
       "t3": 37.23,
       "mu": 1.41,
       "turns": 69,
@@ -2583,7 +2784,7 @@
       "won": 2,
       "top": [
        [
-        "5 marks to close (SB, DB)",
+        "5-mark game shot (SB, DB)",
         13.9
        ],
        [
@@ -2595,7 +2796,20 @@
         9.4
        ]
       ],
-      "team": "Granny's Bananas"
+      "team": "Granny's Bananas",
+      "med": [
+       34.0,
+       1.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       24,
+       0,
+       1,
+       0,
+       0
+      ]
      }
     ],
     "hl": {
@@ -2651,7 +2865,7 @@
       "s": 324,
       "rk": 10,
       "of": 20,
-      "b": "7 marks (T17, T17, S17)",
+      "b": "7-mark round (T17, T17, S17)",
       "t3": 47.26,
       "mu": 1.74,
       "turns": 89,
@@ -2675,7 +2889,7 @@
       "won": 5,
       "top": [
        [
-        "7 marks (T17, T17, S17)",
+        "7-mark round (T17, T17, S17)",
         11.8
        ],
        [
@@ -2687,14 +2901,27 @@
         10.2
        ]
       ],
-      "team": "One Hit Wonders"
+      "team": "One Hit Wonders",
+      "med": [
+       41.0,
+       1.5,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       44,
+       7,
+       2,
+       1,
+       0
+      ]
      },
      {
       "w": 2,
       "s": 363,
       "rk": 4,
       "of": 20,
-      "b": "5 marks (T20, S19, S19)",
+      "b": "5-mark round (T20, S19, S19)",
       "t3": 47.26,
       "mu": 1.74,
       "turns": 79,
@@ -2718,11 +2945,11 @@
       "won": 5,
       "top": [
        [
-        "5 marks (T20, S19, S19)",
+        "5-mark round (T20, S19, S19)",
         10.6
        ],
        [
-        "5 marks (D18, D17, S16)",
+        "5-mark round (D18, D17, S16)",
         10.6
        ],
        [
@@ -2730,7 +2957,20 @@
         10.5
        ]
       ],
-      "team": "One Hit Wonders"
+      "team": "One Hit Wonders",
+      "med": [
+       41.0,
+       1.5,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       42,
+       8,
+       3,
+       0,
+       0
+      ]
      },
      {
       "w": 3,
@@ -2773,14 +3013,27 @@
         8.9
        ]
       ],
-      "team": "One Hit Wonders"
+      "team": "One Hit Wonders",
+      "med": [
+       41.0,
+       2.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       40,
+       10,
+       1,
+       0,
+       0
+      ]
      },
      {
       "w": 4,
       "s": 366,
       "rk": 4,
       "of": 20,
-      "b": "9 marks (T19, T18, T17)",
+      "b": "9-mark round (T19, T18, T17)",
       "t3": 45.29,
       "mu": 2.0,
       "turns": 71,
@@ -2804,19 +3057,32 @@
       "won": 4,
       "top": [
        [
-        "9 marks (T19, T18, T17)",
+        "9-mark round (T19, T18, T17)",
         14.0
        ],
        [
-        "5 marks (T19, S18, S17)",
+        "5-mark round (T19, S18, S17)",
         10.7
        ],
        [
-        "5 marks (T16, SB)",
+        "5-mark round (T16, SB)",
         10.7
        ]
       ],
-      "team": "One Hit Wonders"
+      "team": "One Hit Wonders",
+      "med": [
+       41.0,
+       2.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       38,
+       16,
+       3,
+       0,
+       1
+      ]
      }
     ],
     "hl": {
@@ -2900,7 +3166,7 @@
       "s": 283,
       "rk": 17,
       "of": 20,
-      "b": "3 marks to close (DB)",
+      "b": "3-mark game shot (DB)",
       "t3": 38.21,
       "mu": 1.32,
       "turns": 66,
@@ -2924,7 +3190,7 @@
       "won": 2,
       "top": [
        [
-        "3 marks to close (DB)",
+        "3-mark game shot (DB)",
         10.9
        ],
        [
@@ -2932,11 +3198,24 @@
         9.7
        ],
        [
-        "4 marks (T15, S17)",
+        "4-mark round (T15, S17)",
         9.6
        ]
       ],
-      "team": "Darts & Recreation"
+      "team": "Darts & Recreation",
+      "med": [
+       35.0,
+       1.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       31,
+       0,
+       0,
+       0,
+       0
+      ]
      },
      {
       "w": 2,
@@ -2979,14 +3258,27 @@
         10.0
        ]
       ],
-      "team": "Darts & Recreation"
+      "team": "Darts & Recreation",
+      "med": [
+       35.0,
+       1.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       34,
+       0,
+       2,
+       0,
+       0
+      ]
      },
      {
       "w": 3,
       "s": 377,
       "rk": 8,
       "of": 20,
-      "b": "5 marks (T17, S17, S18)",
+      "b": "5-mark round (T17, S17, S18)",
       "t3": 42.28,
       "mu": 1.45,
       "turns": 77,
@@ -3010,19 +3302,32 @@
       "won": 5,
       "top": [
        [
-        "5 marks (T17, S17, S18)",
+        "5-mark round (T17, S17, S18)",
         11.0
        ],
        [
-        "4 marks (T20, S19)",
+        "4-mark round (T20, S19)",
         9.3
        ],
        [
-        "4 marks (D19, S19, S16)",
+        "4-mark round (D19, S19, S16)",
         9.3
        ]
       ],
-      "team": "Darts & Recreation"
+      "team": "Darts & Recreation",
+      "med": [
+       40.0,
+       1.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       42,
+       5,
+       1,
+       0,
+       0
+      ]
      }
     ],
     "hl": {
@@ -3078,7 +3383,7 @@
       "s": 395,
       "rk": 1,
       "of": 20,
-      "b": "7 marks (T17, T18, S18)",
+      "b": "7-mark round (T17, T18, S18)",
       "t3": 52.74,
       "mu": 2.32,
       "turns": 67,
@@ -3102,11 +3407,11 @@
       "won": 6,
       "top": [
        [
-        "7 marks (T17, T18, S18)",
+        "7-mark round (T17, T18, S18)",
         11.7
        ],
        [
-        "out 93",
+        "93 checkout",
         10.5
        ],
        [
@@ -3114,7 +3419,20 @@
         9.9
        ]
       ],
-      "team": "Diverted Flights"
+      "team": "Diverted Flights",
+      "med": [
+       45.0,
+       2.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       30,
+       20,
+       6,
+       1,
+       0
+      ]
      },
      {
       "w": 2,
@@ -3149,15 +3467,28 @@
         14.0
        ],
        [
-        "6 marks (T15, T15)",
+        "6-mark round (T15, T15)",
         10.4
        ],
        [
-        "4 marks to close (SB, SB)",
+        "4-mark game shot (SB, SB)",
         10.1
        ]
       ],
-      "team": "Diverted Flights"
+      "team": "Diverted Flights",
+      "med": [
+       45.0,
+       2.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       32,
+       22,
+       5,
+       0,
+       1
+      ]
      },
      {
       "w": 4,
@@ -3200,7 +3531,20 @@
         9.9
        ]
       ],
-      "team": "Diverted Flights"
+      "team": "Diverted Flights",
+      "med": [
+       50.0,
+       2.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       25,
+       24,
+       4,
+       1,
+       0
+      ]
      }
     ],
     "hl": {
@@ -3326,11 +3670,24 @@
         10.2
        ],
        [
-        "4 marks (T19, S16)",
+        "4-mark round (T19, S16)",
         9.0
        ]
       ],
-      "team": "180 Proof"
+      "team": "180 Proof",
+      "med": [
+       36.0,
+       2.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       34,
+       0,
+       2,
+       0,
+       0
+      ]
      },
      {
       "w": 2,
@@ -3373,14 +3730,27 @@
         8.3
        ]
       ],
-      "team": "180 Proof"
+      "team": "180 Proof",
+      "med": [
+       36.0,
+       2.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       40,
+       0,
+       1,
+       0,
+       0
+      ]
      },
      {
       "w": 3,
       "s": 437,
       "rk": 2,
       "of": 20,
-      "b": "out 90",
+      "b": "90 checkout",
       "t3": 39.9,
       "mu": 1.49,
       "turns": 60,
@@ -3404,26 +3774,39 @@
       "won": 6,
       "top": [
        [
-        "out 90",
+        "90 checkout",
         11.7
        ],
        [
-        "6 marks (D15, T15, S15)",
+        "6-mark round (D15, T15, S15)",
         11.0
        ],
        [
-        "3 marks to close (DB)",
+        "3-mark game shot (DB)",
         10.2
        ]
       ],
-      "team": "180 Proof"
+      "team": "180 Proof",
+      "med": [
+       39.0,
+       2.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       35,
+       0,
+       1,
+       0,
+       0
+      ]
      },
      {
       "w": 4,
       "s": 325,
       "rk": 12,
       "of": 20,
-      "b": "6 marks (T16, D15, S15)",
+      "b": "6-mark round (T16, D15, S15)",
       "t3": 39.9,
       "mu": 1.65,
       "turns": 71,
@@ -3447,19 +3830,32 @@
       "won": 6,
       "top": [
        [
-        "6 marks (T16, D15, S15)",
+        "6-mark round (T16, D15, S15)",
         10.9
        ],
        [
-        "5 marks (T15, S15, S15)",
+        "5-mark round (T15, S15, S15)",
         10.8
        ],
        [
-        "4 marks (T19, S19)",
+        "4-mark round (T19, S19)",
         9.3
        ]
       ],
-      "team": "180 Proof"
+      "team": "180 Proof",
+      "med": [
+       38.5,
+       2.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       36,
+       3,
+       2,
+       0,
+       0
+      ]
      }
     ],
     "hl": {
@@ -3571,7 +3967,7 @@
         11.7
        ],
        [
-        "5 marks (T18, S18, S18)",
+        "5-mark round (T18, S18, S18)",
         10.7
        ],
        [
@@ -3579,14 +3975,27 @@
         9.9
        ]
       ],
-      "team": "180 Proof"
+      "team": "180 Proof",
+      "med": [
+       42.0,
+       2.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       35,
+       6,
+       3,
+       1,
+       0
+      ]
      },
      {
       "w": 2,
       "s": 498,
       "rk": 1,
       "of": 20,
-      "b": "4 marks to close (SB, SB)",
+      "b": "4-mark game shot (SB, SB)",
       "t3": 48.51,
       "mu": 1.65,
       "turns": 71,
@@ -3610,19 +4019,32 @@
       "won": 8,
       "top": [
        [
-        "4 marks to close (SB, SB)",
+        "4-mark game shot (SB, SB)",
         12.4
        ],
        [
-        "6 marks (T16, T15)",
+        "6-mark round (T16, T15)",
         11.0
        ],
        [
-        "6 marks (T19, T17)",
+        "6-mark round (T19, T17)",
         11.0
        ]
       ],
-      "team": "180 Proof"
+      "team": "180 Proof",
+      "med": [
+       42.0,
+       2.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       49,
+       6,
+       5,
+       0,
+       0
+      ]
      },
      {
       "w": 3,
@@ -3661,18 +4083,31 @@
         11.9
        ],
        [
-        "4 marks to close (SB, SB)",
+        "4-mark game shot (SB, SB)",
         11.2
        ]
       ],
-      "team": "180 Proof"
+      "team": "180 Proof",
+      "med": [
+       45.0,
+       2.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       24,
+       17,
+       4,
+       2,
+       0
+      ]
      },
      {
       "w": 4,
       "s": 445,
       "rk": 1,
       "of": 20,
-      "b": "5 marks to close (DB, SB)",
+      "b": "5-mark game shot (DB, SB)",
       "t3": 50.1,
       "mu": 2.01,
       "turns": 68,
@@ -3696,7 +4131,7 @@
       "won": 8,
       "top": [
        [
-        "5 marks to close (DB, SB)",
+        "5-mark game shot (DB, SB)",
         13.3
        ],
        [
@@ -3704,11 +4139,24 @@
         11.7
        ],
        [
-        "6 marks (T20, T19)",
+        "6-mark round (T20, T19)",
         10.8
        ]
       ],
-      "team": "180 Proof"
+      "team": "180 Proof",
+      "med": [
+       45.0,
+       2.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       40,
+       16,
+       4,
+       1,
+       0
+      ]
      }
     ],
     "hl": {
@@ -3844,11 +4292,24 @@
         9.5
        ],
        [
-        "4 marks (T19, S17)",
+        "4-mark round (T19, S17)",
         9.3
        ]
       ],
-      "team": "Dart Chocolate"
+      "team": "Dart Chocolate",
+      "med": [
+       30.0,
+       1.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       56,
+       0,
+       0,
+       0,
+       0
+      ]
      },
      {
       "w": 2,
@@ -3891,14 +4352,27 @@
         9.3
        ]
       ],
-      "team": "Dart Chocolate"
+      "team": "Dart Chocolate",
+      "med": [
+       30.0,
+       1.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       55,
+       0,
+       0,
+       0,
+       0
+      ]
      },
      {
       "w": 3,
       "s": 256,
       "rk": 19,
       "of": 20,
-      "b": "4 marks (SB, SB)",
+      "b": "4-mark round (SB, SB)",
       "t3": 32.66,
       "mu": 1.12,
       "turns": 79,
@@ -3922,19 +4396,32 @@
       "won": 1,
       "top": [
        [
-        "4 marks (SB, SB)",
+        "4-mark round (SB, SB)",
         9.6
        ],
        [
-        "4 marks (T17, S18)",
+        "4-mark round (T17, S18)",
         9.6
        ],
        [
-        "4 marks (T18, S18)",
+        "4-mark round (T18, S18)",
         9.6
        ]
       ],
-      "team": "Dart Chocolate"
+      "team": "Dart Chocolate",
+      "med": [
+       30.0,
+       1.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       47,
+       0,
+       0,
+       0,
+       0
+      ]
      },
      {
       "w": 4,
@@ -3973,11 +4460,24 @@
         10.0
        ],
        [
-        "3 marks (S17, S15, S15)",
+        "3-mark round (S17, S15, S15)",
         8.2
        ]
       ],
-      "team": "Dart Chocolate"
+      "team": "Dart Chocolate",
+      "med": [
+       31.5,
+       1.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       40,
+       0,
+       0,
+       0,
+       0
+      ]
      }
     ],
     "hl": {
@@ -4061,22 +4561,35 @@
         11.7
        ],
        [
-        "5 marks (T18, S18, S18)",
+        "5-mark round (T18, S18, S18)",
         10.4
        ],
        [
-        "5 marks (DB, SB)",
+        "5-mark round (DB, SB)",
         10.4
        ]
       ],
-      "team": "The Dartly Couple"
+      "team": "The Dartly Couple",
+      "med": [
+       44.0,
+       2.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       52,
+       26,
+       4,
+       1,
+       0
+      ]
      },
      {
       "w": 3,
       "s": 346,
       "rk": 13,
       "of": 20,
-      "b": "out 100",
+      "b": "100 checkout",
       "t3": 50.71,
       "mu": 1.92,
       "turns": 81,
@@ -4100,26 +4613,39 @@
       "won": 7,
       "top": [
        [
-        "out 100",
+        "100 checkout",
         12.9
        ],
        [
-        "out 84",
+        "84 checkout",
         11.4
        ],
        [
-        "6 marks (T20, T20)",
+        "6-mark round (T20, T20)",
         11.0
        ]
       ],
-      "team": "The Dartly Couple"
+      "team": "The Dartly Couple",
+      "med": [
+       44.0,
+       2.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       42,
+       17,
+       5,
+       0,
+       0
+      ]
      },
      {
       "w": 4,
       "s": 336,
       "rk": 8,
       "of": 20,
-      "b": "5 marks (T17, S17, S17)",
+      "b": "5-mark round (T17, S17, S17)",
       "t3": 48.97,
       "mu": 1.84,
       "turns": 88,
@@ -4143,11 +4669,11 @@
       "won": 4,
       "top": [
        [
-        "5 marks (T17, S17, S17)",
+        "5-mark round (T17, S17, S17)",
         10.5
        ],
        [
-        "5 marks (D17, D17, S19)",
+        "5-mark round (D17, D17, S19)",
         10.5
        ],
        [
@@ -4155,7 +4681,20 @@
         10.0
        ]
       ],
-      "team": "The Dartly Couple"
+      "team": "The Dartly Couple",
+      "med": [
+       43.0,
+       2.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       55,
+       6,
+       3,
+       0,
+       0
+      ]
      }
     ],
     "hl": {
@@ -4272,7 +4811,7 @@
         11.8
        ],
        [
-        "7 marks (T17, T17, S17)",
+        "7-mark round (T17, T17, S17)",
         11.7
        ],
        [
@@ -4280,14 +4819,27 @@
         10.3
        ]
       ],
-      "team": "Granny's Bananas"
+      "team": "Granny's Bananas",
+      "med": [
+       36.5,
+       3.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       40,
+       18,
+       7,
+       2,
+       0
+      ]
      },
      {
       "w": 2,
       "s": 321,
       "rk": 12,
       "of": 20,
-      "b": "5 marks to close (SB, DB)",
+      "b": "5-mark game shot (SB, DB)",
       "t3": 45.39,
       "mu": 2.72,
       "turns": 84,
@@ -4311,11 +4863,11 @@
       "won": 7,
       "top": [
        [
-        "5 marks to close (SB, DB)",
+        "5-mark game shot (SB, DB)",
         11.8
        ],
        [
-        "out 81",
+        "81 checkout",
         9.9
        ],
        [
@@ -4323,7 +4875,20 @@
         9.8
        ]
       ],
-      "team": "Granny's Bananas"
+      "team": "Granny's Bananas",
+      "med": [
+       36.5,
+       3.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       34,
+       14,
+       5,
+       0,
+       0
+      ]
      },
      {
       "w": 3,
@@ -4362,11 +4927,24 @@
         10.8
        ],
        [
-        "6 marks (T18, S15, SB)",
+        "6-mark round (T18, S15, SB)",
         10.6
        ]
       ],
-      "team": "Granny's Bananas"
+      "team": "Granny's Bananas",
+      "med": [
+       40.0,
+       2.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       36,
+       4,
+       6,
+       1,
+       0
+      ]
      },
      {
       "w": 4,
@@ -4401,15 +4979,28 @@
         9.9
        ],
        [
-        "5 marks (T18, S18, S18)",
+        "5-mark round (T18, S18, S18)",
         9.6
        ],
        [
-        "5 marks (S15, SB, SB)",
+        "5-mark round (S15, SB, SB)",
         9.6
        ]
       ],
-      "team": "Granny's Bananas"
+      "team": "Granny's Bananas",
+      "med": [
+       41.0,
+       2.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       31,
+       9,
+       3,
+       0,
+       0
+      ]
      }
     ],
     "hl": {
@@ -4544,14 +5135,27 @@
         8.8
        ]
       ],
-      "team": "Darts & Recreation"
+      "team": "Darts & Recreation",
+      "med": [
+       39.0,
+       1.5,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       35,
+       0,
+       0,
+       0,
+       0
+      ]
      },
      {
       "w": 2,
       "s": 247,
       "rk": 19,
       "of": 20,
-      "b": "5 marks (S20, S19, T19)",
+      "b": "5-mark round (S20, S19, T19)",
       "t3": 44.47,
       "mu": 1.71,
       "turns": 72,
@@ -4575,7 +5179,7 @@
       "won": 1,
       "top": [
        [
-        "5 marks (S20, S19, T19)",
+        "5-mark round (S20, S19, T19)",
         11.0
        ],
        [
@@ -4587,14 +5191,27 @@
         11.0
        ]
       ],
-      "team": "Darts & Recreation"
+      "team": "Darts & Recreation",
+      "med": [
+       39.0,
+       1.5,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       39,
+       0,
+       3,
+       0,
+       0
+      ]
      },
      {
       "w": 3,
       "s": 352,
       "rk": 12,
       "of": 20,
-      "b": "5 marks to close (S16, SB, SB)",
+      "b": "5-mark game shot (S16, SB, SB)",
       "t3": 43.31,
       "mu": 1.64,
       "turns": 79,
@@ -4618,19 +5235,32 @@
       "won": 6,
       "top": [
        [
-        "5 marks to close (S16, SB, SB)",
+        "5-mark game shot (S16, SB, SB)",
         13.8
        ],
        [
-        "6 marks (S17, D17, T20)",
+        "6-mark round (S17, D17, T20)",
         11.0
        ],
        [
-        "5 marks (T16, S17, S15)",
+        "5-mark round (T16, S17, S15)",
         10.8
        ]
       ],
-      "team": "Darts & Recreation"
+      "team": "Darts & Recreation",
+      "med": [
+       39.0,
+       1.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       38,
+       1,
+       4,
+       0,
+       0
+      ]
      }
     ],
     "hl": {
@@ -4692,7 +5322,7 @@
       "s": 312,
       "rk": 12,
       "of": 20,
-      "b": "3 marks to close (DB)",
+      "b": "3-mark game shot (DB)",
       "t3": 36.94,
       "mu": 0.88,
       "turns": 94,
@@ -4716,11 +5346,11 @@
       "won": 5,
       "top": [
        [
-        "3 marks to close (DB)",
+        "3-mark game shot (DB)",
         11.0
        ],
        [
-        "6 marks (T16, T15)",
+        "6-mark round (T16, T15)",
         10.8
        ],
        [
@@ -4728,14 +5358,27 @@
         9.5
        ]
       ],
-      "team": "One Hit Wonders"
+      "team": "One Hit Wonders",
+      "med": [
+       37.0,
+       0.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       45,
+       0,
+       1,
+       0,
+       0
+      ]
      },
      {
       "w": 2,
       "s": 289,
       "rk": 16,
       "of": 20,
-      "b": "6 marks (T19, D19, S17)",
+      "b": "6-mark round (T19, D19, S17)",
       "t3": 36.94,
       "mu": 0.88,
       "turns": 73,
@@ -4759,7 +5402,7 @@
       "won": 3,
       "top": [
        [
-        "6 marks (T19, D19, S17)",
+        "6-mark round (T19, D19, S17)",
         10.8
        ],
        [
@@ -4771,14 +5414,27 @@
         7.7
        ]
       ],
-      "team": "One Hit Wonders"
+      "team": "One Hit Wonders",
+      "med": [
+       37.0,
+       0.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       34,
+       0,
+       1,
+       0,
+       0
+      ]
      },
      {
       "w": 3,
       "s": 335,
       "rk": 14,
       "of": 20,
-      "b": "6 marks (T19, T17)",
+      "b": "6-mark round (T19, T17)",
       "t3": 36.02,
       "mu": 0.84,
       "turns": 78,
@@ -4802,7 +5458,7 @@
       "won": 4,
       "top": [
        [
-        "6 marks (T19, T17)",
+        "6-mark round (T19, T17)",
         10.8
        ],
        [
@@ -4814,7 +5470,20 @@
         9.5
        ]
       ],
-      "team": "One Hit Wonders"
+      "team": "One Hit Wonders",
+      "med": [
+       36.0,
+       0.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       38,
+       0,
+       1,
+       0,
+       0
+      ]
      },
      {
       "w": 4,
@@ -4853,11 +5522,24 @@
         10.0
        ],
        [
-        "3 marks (S16, SB)",
+        "3-mark round (S16, SB)",
         8.2
        ]
       ],
-      "team": "One Hit Wonders"
+      "team": "One Hit Wonders",
+      "med": [
+       33.0,
+       0.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       40,
+       0,
+       1,
+       0,
+       0
+      ]
      }
     ],
     "hl": {
@@ -4957,7 +5639,7 @@
         10.8
        ],
        [
-        "3 marks (D16, S17)",
+        "3-mark round (D16, S17)",
         9.8
        ],
        [
@@ -4965,14 +5647,27 @@
         9.4
        ]
       ],
-      "team": "Love at First Flight"
+      "team": "Love at First Flight",
+      "med": [
+       22.0,
+       0.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       45,
+       0,
+       1,
+       0,
+       0
+      ]
      },
      {
       "w": 2,
       "s": 311,
       "rk": 13,
       "of": 20,
-      "b": "out 56",
+      "b": "56 checkout",
       "t3": 27.65,
       "mu": 0.4,
       "turns": 90,
@@ -4996,26 +5691,39 @@
       "won": 3,
       "top": [
        [
-        "out 56",
+        "56 checkout",
         11.9
        ],
        [
-        "5 marks",
+        "5-mark round",
         11.0
        ],
        [
-        "4 marks (T15, S17)",
+        "4-mark round (T15, S17)",
         10.0
        ]
       ],
-      "team": "Love at First Flight"
+      "team": "Love at First Flight",
+      "med": [
+       22.0,
+       0.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       47,
+       0,
+       1,
+       0,
+       0
+      ]
      },
      {
       "w": 3,
       "s": 386,
       "rk": 7,
       "of": 20,
-      "b": "5 marks (T18, SB)",
+      "b": "5-mark round (T18, SB)",
       "t3": 27.25,
       "mu": 0.52,
       "turns": 78,
@@ -5039,11 +5747,11 @@
       "won": 4,
       "top": [
        [
-        "5 marks (T18, SB)",
+        "5-mark round (T18, SB)",
         10.9
        ],
        [
-        "5 marks (T19, S19, S19)",
+        "5-mark round (T19, S19, S19)",
         10.9
        ],
        [
@@ -5051,14 +5759,27 @@
         9.8
        ]
       ],
-      "team": "Love at First Flight"
+      "team": "Love at First Flight",
+      "med": [
+       26.0,
+       0.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       41,
+       0,
+       2,
+       0,
+       0
+      ]
      },
      {
       "w": 4,
       "s": 386,
       "rk": 2,
       "of": 20,
-      "b": "2 marks to close (SB)",
+      "b": "2-mark game shot (SB)",
       "t3": 28.49,
       "mu": 0.67,
       "turns": 69,
@@ -5082,7 +5803,7 @@
       "won": 3,
       "top": [
        [
-        "2 marks to close (SB)",
+        "2-mark game shot (SB)",
         11.0
        ],
        [
@@ -5090,11 +5811,24 @@
         9.7
        ],
        [
-        "4 marks (T15, S15)",
+        "4-mark round (T15, S15)",
         9.3
        ]
       ],
-      "team": "Love at First Flight"
+      "team": "Love at First Flight",
+      "med": [
+       26.0,
+       0.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       38,
+       0,
+       0,
+       0,
+       0
+      ]
      }
     ],
     "hl": {
@@ -5150,7 +5884,7 @@
       "s": 384,
       "rk": 3,
       "of": 20,
-      "b": "7 marks to close (S15, DB, DB)",
+      "b": "7-mark game shot (S15, DB, DB)",
       "t3": 51.79,
       "mu": 2.17,
       "turns": 66,
@@ -5174,7 +5908,7 @@
       "won": 6,
       "top": [
        [
-        "7 marks to close (S15, DB, DB)",
+        "7-mark game shot (S15, DB, DB)",
         14.7
        ],
        [
@@ -5186,7 +5920,20 @@
         10.2
        ]
       ],
-      "team": "Total Bulls Hit"
+      "team": "Total Bulls Hit",
+      "med": [
+       53.0,
+       2.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       36,
+       14,
+       4,
+       1,
+       0
+      ]
      },
      {
       "w": 2,
@@ -5229,14 +5976,27 @@
         10.2
        ]
       ],
-      "team": "Total Bulls Hit"
+      "team": "Total Bulls Hit",
+      "med": [
+       53.0,
+       2.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       30,
+       18,
+       6,
+       0,
+       1
+      ]
      },
      {
       "w": 3,
       "s": 364,
       "rk": 11,
       "of": 20,
-      "b": "7 marks (S15, T15, T15)",
+      "b": "7-mark round (S15, T15, T15)",
       "t3": 54.52,
       "mu": 2.15,
       "turns": 64,
@@ -5260,7 +6020,7 @@
       "won": 5,
       "top": [
        [
-        "7 marks (S15, T15, T15)",
+        "7-mark round (S15, T15, T15)",
         11.8
        ],
        [
@@ -5268,11 +6028,24 @@
         10.7
        ],
        [
-        "5 marks (SB, DB)",
+        "5-mark round (SB, DB)",
         10.0
        ]
       ],
-      "team": "Total Bulls Hit"
+      "team": "Total Bulls Hit",
+      "med": [
+       45.0,
+       2.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       36,
+       25,
+       4,
+       1,
+       0
+      ]
      },
      {
       "w": 4,
@@ -5307,7 +6080,7 @@
         11.8
        ],
        [
-        "7 marks (SB, SB, DB)",
+        "7-mark round (SB, SB, DB)",
         11.8
        ],
        [
@@ -5315,7 +6088,20 @@
         10.8
        ]
       ],
-      "team": "Total Bulls Hit"
+      "team": "Total Bulls Hit",
+      "med": [
+       45.0,
+       2.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       36,
+       27,
+       1,
+       2,
+       0
+      ]
      }
     ],
     "hl": {
@@ -5404,7 +6190,7 @@
       "s": 339,
       "rk": 6,
       "of": 20,
-      "b": "3 marks to close (DB)",
+      "b": "3-mark game shot (DB)",
       "t3": 35.26,
       "mu": 1.11,
       "turns": 107,
@@ -5428,26 +6214,39 @@
       "won": 8,
       "top": [
        [
-        "3 marks to close (DB)",
+        "3-mark game shot (DB)",
         11.6
        ],
        [
-        "5 marks (T19, D19)",
+        "5-mark round (T19, D19)",
         10.6
        ],
        [
-        "5 marks (S17, S17, T19)",
+        "5-mark round (S17, S17, T19)",
         10.6
        ]
       ],
-      "team": "Dart Chocolate"
+      "team": "Dart Chocolate",
+      "med": [
+       33.0,
+       1.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       56,
+       0,
+       2,
+       0,
+       0
+      ]
      },
      {
       "w": 2,
       "s": 220,
       "rk": 20,
       "of": 20,
-      "b": "5 marks (S20, T18, S18)",
+      "b": "5-mark round (S20, T18, S18)",
       "t3": 35.26,
       "mu": 1.11,
       "turns": 94,
@@ -5471,7 +6270,7 @@
       "won": 2,
       "top": [
        [
-        "5 marks (S20, T18, S18)",
+        "5-mark round (S20, T18, S18)",
         10.6
        ],
        [
@@ -5483,14 +6282,27 @@
         9.6
        ]
       ],
-      "team": "Dart Chocolate"
+      "team": "Dart Chocolate",
+      "med": [
+       33.0,
+       1.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       51,
+       0,
+       1,
+       0,
+       0
+      ]
      },
      {
       "w": 3,
       "s": 303,
       "rk": 16,
       "of": 20,
-      "b": "5 marks (T16, S19, S17)",
+      "b": "5-mark round (T16, S19, S17)",
       "t3": 35.09,
       "mu": 1.03,
       "turns": 82,
@@ -5514,7 +6326,7 @@
       "won": 3,
       "top": [
        [
-        "5 marks (T16, S19, S17)",
+        "5-mark round (T16, S19, S17)",
         10.7
        ],
        [
@@ -5526,14 +6338,27 @@
         10.0
        ]
       ],
-      "team": "Dart Chocolate"
+      "team": "Dart Chocolate",
+      "med": [
+       34.0,
+       1.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       44,
+       0,
+       1,
+       0,
+       0
+      ]
      },
      {
       "w": 4,
       "s": 335,
       "rk": 9,
       "of": 20,
-      "b": "4 marks to close (SB, SB)",
+      "b": "4-mark game shot (SB, SB)",
       "t3": 35.58,
       "mu": 1.04,
       "turns": 77,
@@ -5557,19 +6382,32 @@
       "won": 3,
       "top": [
        [
-        "4 marks to close (SB, SB)",
+        "4-mark game shot (SB, SB)",
         12.3
        ],
        [
-        "4 marks to close (SB, SB)",
+        "4-mark game shot (SB, SB)",
         12.3
        ],
        [
-        "3 marks to close (DB)",
+        "3-mark game shot (DB)",
         11.6
        ]
       ],
-      "team": "Dart Chocolate"
+      "team": "Dart Chocolate",
+      "med": [
+       33.0,
+       1.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       53,
+       0,
+       0,
+       0,
+       0
+      ]
      }
     ],
     "hl": {
@@ -5618,7 +6456,7 @@
       "s": 290,
       "rk": 15,
       "of": 20,
-      "b": "5 marks (T17, D15)",
+      "b": "5-mark round (T17, D15)",
       "t3": 26.48,
       "mu": 1.08,
       "turns": 98,
@@ -5642,7 +6480,7 @@
       "won": 5,
       "top": [
        [
-        "5 marks (T17, D15)",
+        "5-mark round (T17, D15)",
         10.7
        ],
        [
@@ -5654,7 +6492,20 @@
         9.5
        ]
       ],
-      "team": "Granny's Bananas"
+      "team": "Granny's Bananas",
+      "med": [
+       26.0,
+       1.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       55,
+       0,
+       1,
+       0,
+       0
+      ]
      }
     ],
     "hl": {
@@ -5710,7 +6561,7 @@
       "s": 270,
       "rk": 18,
       "of": 20,
-      "b": "5 marks (T20, S20, S20)",
+      "b": "5-mark round (T20, S20, S20)",
       "t3": 34.62,
       "mu": 1.31,
       "turns": 107,
@@ -5734,7 +6585,7 @@
       "won": 2,
       "top": [
        [
-        "5 marks (T20, S20, S20)",
+        "5-mark round (T20, S20, S20)",
         10.8
        ],
        [
@@ -5746,14 +6597,27 @@
         9.4
        ]
       ],
-      "team": "Love at First Flight"
+      "team": "Love at First Flight",
+      "med": [
+       31.5,
+       1.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       48,
+       0,
+       1,
+       0,
+       0
+      ]
      },
      {
       "w": 2,
       "s": 334,
       "rk": 10,
       "of": 20,
-      "b": "5 marks to close",
+      "b": "5-mark game shot",
       "t3": 34.62,
       "mu": 1.31,
       "turns": 89,
@@ -5777,19 +6641,32 @@
       "won": 3,
       "top": [
        [
-        "5 marks to close",
+        "5-mark game shot",
         13.8
        ],
        [
-        "5 marks (T20, S20, S20)",
+        "5-mark round (T20, S20, S20)",
         10.8
        ],
        [
-        "5 marks (T18, S18, S18)",
+        "5-mark round (T18, S18, S18)",
         10.8
        ]
       ],
-      "team": "Love at First Flight"
+      "team": "Love at First Flight",
+      "med": [
+       31.5,
+       1.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       43,
+       0,
+       4,
+       0,
+       0
+      ]
      },
      {
       "w": 3,
@@ -5832,7 +6709,20 @@
         8.9
        ]
       ],
-      "team": "Love at First Flight"
+      "team": "Love at First Flight",
+      "med": [
+       30.5,
+       1.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       31,
+       0,
+       1,
+       0,
+       0
+      ]
      },
      {
       "w": 4,
@@ -5867,15 +6757,28 @@
         10.9
        ],
        [
-        "5 marks (T17, S17, S19)",
+        "5-mark round (T17, S17, S19)",
         10.6
        ],
        [
-        "5 marks (T17, S17, S17)",
+        "5-mark round (T17, S17, S17)",
         10.6
        ]
       ],
-      "team": "Love at First Flight"
+      "team": "Love at First Flight",
+      "med": [
+       30.0,
+       1.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       36,
+       0,
+       4,
+       0,
+       0
+      ]
      }
     ],
     "hl": {
@@ -5931,7 +6834,7 @@
       "s": 293,
       "rk": 15,
       "of": 20,
-      "b": "6 marks (T19, T19)",
+      "b": "6-mark round (T19, T19)",
       "t3": 38.9,
       "mu": 2.14,
       "turns": 76,
@@ -5955,7 +6858,7 @@
       "won": 2,
       "top": [
        [
-        "6 marks (T19, T19)",
+        "6-mark round (T19, T19)",
         10.7
        ],
        [
@@ -5963,11 +6866,24 @@
         9.8
        ],
        [
-        "5 marks (T15, S15, S15)",
+        "5-mark round (T15, S15, S15)",
         9.6
        ]
       ],
-      "team": "2 Nips 1 Tip"
+      "team": "2 Nips 1 Tip",
+      "med": [
+       34.5,
+       2.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       42,
+       9,
+       4,
+       0,
+       0
+      ]
      },
      {
       "w": 2,
@@ -6010,7 +6926,20 @@
         11.0
        ]
       ],
-      "team": "2 Nips 1 Tip"
+      "team": "2 Nips 1 Tip",
+      "med": [
+       34.5,
+       2.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       36,
+       10,
+       4,
+       1,
+       0
+      ]
      },
      {
       "w": 3,
@@ -6045,22 +6974,35 @@
         10.7
        ],
        [
-        "4 marks to close (S19, DB)",
+        "4-mark game shot (S19, DB)",
         10.5
        ],
        [
-        "5 marks (T16, S16, S16)",
+        "5-mark round (T16, S16, S16)",
         10.0
        ]
       ],
-      "team": "2 Nips 1 Tip"
+      "team": "2 Nips 1 Tip",
+      "med": [
+       38.0,
+       2.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       40,
+       6,
+       2,
+       0,
+       0
+      ]
      },
      {
       "w": 4,
       "s": 326,
       "rk": 11,
       "of": 20,
-      "b": "7 marks (T16, T16, S16)",
+      "b": "7-mark round (T16, T16, S16)",
       "t3": 41.25,
       "mu": 2.27,
       "turns": 73,
@@ -6084,7 +7026,7 @@
       "won": 5,
       "top": [
        [
-        "7 marks (T16, T16, S16)",
+        "7-mark round (T16, T16, S16)",
         12.0
        ],
        [
@@ -6092,11 +7034,24 @@
         10.4
        ],
        [
-        "5 marks (DB, SB)",
+        "5-mark round (DB, SB)",
         10.2
        ]
       ],
-      "team": "2 Nips 1 Tip"
+      "team": "2 Nips 1 Tip",
+      "med": [
+       38.5,
+       2.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       33,
+       8,
+       2,
+       1,
+       0
+      ]
      }
     ],
     "hl": {
@@ -6208,7 +7163,7 @@
         10.8
        ],
        [
-        "5 marks (T19, S19, S19)",
+        "5-mark round (T19, S19, S19)",
         10.7
        ],
        [
@@ -6216,14 +7171,27 @@
         10.3
        ]
       ],
-      "team": "2 Nips 1 Tip"
+      "team": "2 Nips 1 Tip",
+      "med": [
+       41.0,
+       1.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       38,
+       2,
+       4,
+       0,
+       0
+      ]
      },
      {
       "w": 2,
       "s": 440,
       "rk": 2,
       "of": 20,
-      "b": "4 marks to close (SB, SB)",
+      "b": "4-mark game shot (SB, SB)",
       "t3": 41.65,
       "mu": 1.47,
       "turns": 61,
@@ -6247,26 +7215,39 @@
       "won": 6,
       "top": [
        [
-        "4 marks to close (SB, SB)",
+        "4-mark game shot (SB, SB)",
         12.2
        ],
        [
-        "out 80",
+        "80 checkout",
         11.1
        ],
        [
-        "3 marks to close",
+        "3-mark game shot",
         10.8
        ]
       ],
-      "team": "2 Nips 1 Tip"
+      "team": "2 Nips 1 Tip",
+      "med": [
+       41.0,
+       1.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       36,
+       3,
+       3,
+       0,
+       0
+      ]
      },
      {
       "w": 3,
       "s": 273,
       "rk": 17,
       "of": 20,
-      "b": "4 marks (T17, S17)",
+      "b": "4-mark round (T17, S17)",
       "t3": 43.32,
       "mu": 1.71,
       "turns": 56,
@@ -6290,11 +7271,11 @@
       "won": 3,
       "top": [
        [
-        "4 marks (T17, S17)",
+        "4-mark round (T17, S17)",
         8.9
        ],
        [
-        "4 marks (S17, T15)",
+        "4-mark round (S17, T15)",
         8.9
        ],
        [
@@ -6302,7 +7283,20 @@
         8.6
        ]
       ],
-      "team": "2 Nips 1 Tip"
+      "team": "2 Nips 1 Tip",
+      "med": [
+       42.5,
+       2.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       21,
+       5,
+       0,
+       0,
+       0
+      ]
      },
      {
       "w": 4,
@@ -6337,7 +7331,7 @@
         10.5
        ],
        [
-        "out 70",
+        "70 checkout",
         10.3
        ],
        [
@@ -6345,7 +7339,20 @@
         9.1
        ]
       ],
-      "team": "2 Nips 1 Tip"
+      "team": "2 Nips 1 Tip",
+      "med": [
+       40.0,
+       2.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       33,
+       6,
+       1,
+       0,
+       0
+      ]
      }
     ],
     "hl": {
@@ -6423,7 +7430,7 @@
       "s": 336,
       "rk": 8,
       "of": 20,
-      "b": "7 marks (T20, S19, T19)",
+      "b": "7-mark round (T20, S19, T19)",
       "t3": 43.64,
       "mu": 1.7,
       "turns": 67,
@@ -6447,7 +7454,7 @@
       "won": 5,
       "top": [
        [
-        "7 marks (T20, S19, T19)",
+        "7-mark round (T20, S19, T19)",
         11.7
        ],
        [
@@ -6459,7 +7466,20 @@
         9.2
        ]
       ],
-      "team": "Diverted Flights"
+      "team": "Diverted Flights",
+      "med": [
+       39.0,
+       2.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       33,
+       4,
+       0,
+       1,
+       0
+      ]
      },
      {
       "w": 2,
@@ -6494,22 +7514,35 @@
         11.0
        ],
        [
-        "5 marks (T18, S17, S17)",
+        "5-mark round (T18, S17, S17)",
         10.3
        ],
        [
-        "5 marks (S17, S15, T15)",
+        "5-mark round (S17, S15, T15)",
         10.3
        ]
       ],
-      "team": "Diverted Flights"
+      "team": "Diverted Flights",
+      "med": [
+       39.0,
+       2.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       29,
+       0,
+       4,
+       0,
+       0
+      ]
      },
      {
       "w": 4,
       "s": 294,
       "rk": 15,
       "of": 20,
-      "b": "6 marks (D18, T19, S19)",
+      "b": "6-mark round (D18, T19, S19)",
       "t3": 37.89,
       "mu": 1.6,
       "turns": 79,
@@ -6533,11 +7566,11 @@
       "won": 5,
       "top": [
        [
-        "6 marks (D18, T19, S19)",
+        "6-mark round (D18, T19, S19)",
         10.7
        ],
        [
-        "3 marks to close (DB)",
+        "3-mark game shot (DB)",
         9.6
        ],
        [
@@ -6545,7 +7578,20 @@
         9.3
        ]
       ],
-      "team": "Diverted Flights"
+      "team": "Diverted Flights",
+      "med": [
+       35.0,
+       1.0,
+       38.0,
+       1.0
+      ],
+      "cnt": [
+       34,
+       0,
+       1,
+       0,
+       0
+      ]
      }
     ],
     "hl": {
