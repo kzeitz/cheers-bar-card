@@ -7,7 +7,7 @@ The Bar Card and the league Google Sheet follow the rules below. **Everything he
 
 > **Please weigh in before Monday, Nov 30.** Any handicap changes need to be decided before that night so every match is played under the same rules. Send your questions or comments to Beth or Karlton.
 
-_Last updated: 28 Nov 2026 (makeup matches: provisional Player of the Week, 10-day deadline; Player of the Week scoring fix, weeks 1 and 2 corrected; closing turns count double; standings average your best 10 nights; one handicap rule for every game; 3 Dec: why one big turn doesn't win Player of the Week; 4 Dec: subs aren't ranked, and the season standings are now the Most Valuable Player Season Standings; new Player of the Week scoring, weeks 1–3 rescored; 5 Dec: rule versions named; comparison with the ADA's rules added up front; Handicap v2 marked settled; 9 Dec: ALPR, a display-only ADA-like player rating; 12 Dec: the stats panel and weekly report show each scoring part as points, with tappable names; 15 Dec: the idea of awards based on skill, with no handicap or personal achievement, recorded for discussion in item 3 and not adopted)_
+_Last updated: 28 Nov 2026 (makeup matches: provisional Player of the Week, 10-day deadline; Player of the Week scoring fix, weeks 1 and 2 corrected; closing turns count double; standings average your best 10 nights; one handicap rule for every game; 3 Dec: why one big turn doesn't win Player of the Week; 4 Dec: subs aren't ranked, and the season standings are now the Most Valuable Player Season Standings; new Player of the Week scoring, weeks 1–3 rescored; 5 Dec: rule versions named; comparison with the ADA's rules added up front; Handicap v2 marked settled; 9 Dec: ALPR, a display-only ADA-like player rating; 12 Dec: the stats panel and weekly report show each scoring part as points, with tappable names; 15 Dec: the idea of awards based on skill, with no handicap or personal achievement, recorded for discussion in item 3 and not adopted; Monday's weeks 1 to 5 results brought up to date)_
 
 ## How this compares with the ADA's rules
 
@@ -258,19 +258,21 @@ Player of the Week is each week's winner. Across the season, players are ranked 
 | Played 10 | all 10, good and bad |
 | Played 8 | not ranked yet (needs 10, half of 20) |
 
-#### Weeks 1–3 rescored
+#### Monday's weeks so far
 
 | Week | Player of the Week | Night score | Under the original scoring |
 |---|---|---|---|
 | 1 (Nov 16) | Josh Bieber | 395 | April Lapthorne |
 | 2 (Nov 23) | Karlton Zeitz | 498 | Sierra Rensch |
-| 3 (Nov 30, provisional) | Larry Shattuck | 415 | Mary Mejeur |
+| 3 (Nov 30) | Shadd Cordrey | 451 | Mary Mejeur |
+| 4 (Dec 7) | Karlton Zeitz | 445 | scored under the five-part rule from the start |
+| 5 (Dec 14) | Jacob Shaw | 404 | scored under the five-part rule from the start |
 
-Week 3 top 5: Larry Shattuck 415 · April Lapthorne 404 · Donna Larson 388 · Mary Mejeur 386 · Billy Guerrero 377. Week 3 stays provisional until the Dec 8 makeup is played.
+Weeks 1 to 3 were first published under the original scoring and rescored when the five-part scoring was adopted.
 
-**MVP standings after week 3:** 1. Karlton Zeitz 418 · 2. Larry Shattuck 376 · 3. Josh Bieber 375 · 4. Matthew Meyer 361 · 5. Billy Guerrero 359.
+**MVP standings after week 5:** 1. Karlton Zeitz 416 · 2. Shadd Cordrey 363 · 3. Julie Dirks 360 · 4. Jacob Shaw 358 · 5. Josh Bieber 352.
 
-Karlton Zeitz, who did the analysis behind this change, wins week 2 and leads the standings under it. That's why the rule was judged on the Wednesday league's full season (below) rather than on Monday's three weeks.
+Karlton Zeitz, who did the analysis behind this change, has won weeks 2 and 4 and leads the standings under it. That's why the rule was judged on the Wednesday league's full season (below) rather than on Monday's weeks.
 
 #### Why we changed, and how we checked it
 
@@ -295,7 +297,7 @@ Things we tried and dropped:
 - **Bigger big-shot bonuses.** At +2 / +4 / +8 or more, the higher third won 12 to 16 of 17 weeks. Big turns are rare, so a big bonus decides weeks by luck.
 - **Consistency (few off turns).** Strongly favors high averages on its own, and the personal and skill parts already reward a steady night.
 
-Caveats: Wednesday legs were played under ADA handicaps, where the weaker side wins less often than under ours, so the winning part may favor strong players a little more in that test than it will on Monday. Monday has only three weeks so far.
+Caveats: Wednesday legs were played under ADA handicaps, where the weaker side wins less often than under ours, so the winning part may favor strong players a little more in that test than it will on Monday. Monday has only five weeks so far.
 
 #### Keeping it honest
 
