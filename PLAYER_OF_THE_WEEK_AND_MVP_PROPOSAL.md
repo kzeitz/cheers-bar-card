@@ -1,6 +1,6 @@
 # Player of the Week and MVP: Scoring v2
 
-Dec 4, 2026 · Karlton Zeitz
+Dec 4, 2026 (last updated Dec 15, 2026) · Karlton Zeitz
 
 > **Rule versions used in this doc** (defined in [DECISIONS.md, under Rule versions](DECISIONS.md#rule-versions))
 >
@@ -13,7 +13,7 @@ Dec 4, 2026 · Karlton Zeitz
 
 ## Summary
 
-This is the case for **Scoring v2**, the five-part formula for Player of the Week (POTW) and the Most Valuable Player (MVP) Season Standings. It has been in use since 4 Dec and is awaiting committee approval. **Scoring v1** is the original rule: points for each turn above your own average, with a 0.65 weighting. Scoring v2 keeps what the ADA's Member of the Week is built on (beating your own normal, winning games, bonuses for big shots) and adds credit for skill and finishing. We tested it on every turn of both Cheers leagues: Monday (3 weeks) and Wednesday (17 nights, the full ADA season).
+This is the case for **Scoring v2**, the five-part formula for Player of the Week (POTW) and the Most Valuable Player (MVP) Season Standings. It has been in use since 4 Dec and is awaiting committee approval. **Scoring v1** is the original rule: points for each turn above your own average, with a 0.65 weighting. Scoring v2 keeps what the ADA's Member of the Week is built on (beating your own normal, winning games, bonuses for big shots) and adds credit for skill and finishing. We tested it on every turn of both Cheers leagues: Monday (5 weeks so far) and Wednesday (17 nights, the full ADA season).
 
 - **Same ingredients as the ADA's Member of the Week.** Beating your own normal is still about two-thirds of a typical score, and a lower-average player can still win any week.
 - **A high average is now a small advantage, not a penalty.** On Wednesday, Scoring v1 puts the league's three best averages 17th, 19th and 20th. Scoring v2 puts them 1st, 2nd and 5th.
@@ -33,7 +33,7 @@ Scoring v2 and Handicap v2 follow the ADA's own rules closely. Where we differ, 
 **Where we differ, and why**
 
 - **Cricket head starts come from cricket averages (MPR).** The Neutralizer uses one 01-based rating for both games, so a pair better at cricket than at 01 gets more help than it needs, and the reverse. On Wednesday the weaker side won 27% of cricket legs at gaps of 0.4–0.7 MPR.
-- **Head starts are capped (175 points, 7 marks).** The ADA rulebook states no cap on 01 head starts (Wednesday's reached 240 points), and its two-marks-per-number limit allows up to 14 free marks in cricket. The biggest gaps tend to come from the shakiest numbers, like one bad first night, and the caps keep any team from starting more than about a third of the game ahead.
+- **Head starts are capped (175 points, 7 marks).** The ADA's charts stop at a start of 121 in 301 and 201 in 501 (a head start of up to 60% of the game, the same floor the NDA uses); Wednesday's 501 head starts reached 240 points. Its two-marks-per-number limit allows up to 14 free marks in cricket. The biggest gaps tend to come from the shakiest numbers, like one bad first night, and the caps keep any team from starting more than about a third of the game ahead.
 - **Beating your own rating is counted per turn.** The ADA compares your night's average with your rating, so one 180 moves it a lot. Ranking every turn means each good turn counts and no single turn can decide a week.
 - **Two parts are added: skill and finishing.** Skill makes a high average a small advantage instead of a penalty. Finishing rewards closing legs.
 - **The values are published.** Every player can see how their night was scored.
@@ -44,10 +44,10 @@ Every turn earns points, plus bonuses for big shots, finishing and winning. The 
 
 | Part | What it rewards | Points |
 | --- | --- | --- |
-| **Personal** | Beating your own normal | 0–10 per turn: 0 for a turn at your usual level (your median), 10 for one as good as your best |
-| **Skill** | Good darts by league standards | A turn below your normal can still earn up to 3 if it beats the league's usual turn. Each turn takes the better of its personal or skill points |
+| **Personal achievement** (vs player median) | Beating your own normal | 0–10 per turn: 0 for a turn at your median (your middle turn), 10 for one as good as your best |
+| **Skill** (vs league median) | Good darts by league standards | A turn below your median can still earn up to 3 if it beats the league's median turn. Each turn takes the better of its personal or skill points |
 | **Big shots** | The rare turns | +1 for a ton or 5 marks, +2 for 140+ or 7 marks, +4 for 180 or 9 marks |
-| **Finishing** | Checkouts and cricket closes | +3 each |
+| **Finishing** | Checkouts and cricket game shots | +3 each: a 01 checkout, or the turn that closes out a cricket leg your side won |
 | **Winning** | Legs won | +10 per leg won, to each player on the winning side |
 
 In symbols, for a night of $T$ turns, where $p_t$ is turn $t$'s percentile among your own earlier turns and $q_t$ its percentile among the league's earlier turns (01 and cricket ranked separately):
@@ -56,7 +56,7 @@ In symbols, for a night of $T$ turns, where $p_t$ is turn $t$'s percentile among
 \text{Night score} = \frac{100}{T}\left(\sum_{t=1}^{T}\max\Big(10\max(0,\,2p_t-1),\;3\max(0,\,2q_t-1)\Big) + B + 3F + 10W\right)
 ```
 
-where $B$ is the night's big-shot bonus points, $F$ the checkouts and cricket closes, and $W$ the legs your side won.
+where $B$ is the night's big-shot bonus points, $F$ the checkouts and cricket game shots, and $W$ the legs your side won.
 
 **Night score = (total points ÷ turns thrown) × 100.** Player of the Week is the highest night score. The MVP standing is unchanged: the average of your best 10 nights, ranked once you have played half the league nights. Subs are not ranked.
 
@@ -64,10 +64,10 @@ where $B$ is the night's big-shot bonus points, $F$ the checkouts and cricket cl
 
 | Part | Points |
 | --- | --- |
-| Personal, across 61 turns | 189.0 |
+| Personal achievement, across 61 turns | 189.0 |
 | Skill | 1.3 |
 | Big shots: 5 marks, 100, 103 | 3 |
-| Finishing: 5 checkouts or closes × 3 | 15 |
+| Finishing: 5 checkouts or game shots × 3 | 15 |
 | Winning: 6 legs × 10 | 60 |
 | **Total** | **268.3** |
 | **Night score: 268.3 ÷ 61 × 100** | **440** |
@@ -80,7 +80,7 @@ Average night on Wednesday, for players across the range:
 
 ![Average Wednesday night by part, for six players](docs/img/potw_parts_wednesday.svg)
 
-| Player | Season 3DA | Personal | Skill | Big shots | Finishing | Winning | Night score |
+| Player | Season 3DA | Personal achievement | Skill | Big shots | Finishing | Winning | Night score |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Bleu Patino | 56.7 | 235 | 12 | 17 | 21 | 98 | 383 |
 | Nathan Markham | 58.9 | 244 | 11 | 16 | 22 | 85 | 378 |
@@ -112,7 +112,7 @@ The personal part averages about 250 for everyone, whatever their average, so it
 - **No numbers set from early results.** Scoring v1 needs the league average (40.7 3DA, 1.55 marks) and the 0.65 weighting, and they only prove right or wrong after weeks of play. Scoring v2 ranks each turn against your own history and the league's turns, so it adjusts itself. The same values work on Monday and Wednesday.
 - **Winning counts.** Darts is about winning legs. Scoring v1 ignores results.
 - **A 180 earns something extra.** It answers "why didn't my 180 win?" without letting one lucky turn decide the week.
-- **Easy to show.** The Bar Card and weekly report show each player's five parts, so anyone can see why they placed where they did. The ADA's MOTW values aren't published.
+- **Easy to show.** The Bar Card's stats panel shows each player's five parts with the working for each one (tap a week to see any night), and the weekly report shows the winner's parts. Every player name in the report opens that panel, so anyone can see why they placed where they did. The ADA's MOTW values aren't published.
 
 ## What we kept from the ADA's MOTW
 
@@ -128,7 +128,7 @@ Each ADA ingredient has a matching part in our formula above: $w_1\cdot\text{gam
 
 | Our part | ADA's MOTW | Same idea? |
 | --- | --- | --- |
-| **Personal** (beat your own normal) | Game PPDA minus your starting PPDA: how far you beat your own rating that night | Yes, measured differently |
+| **Personal achievement** (beat your own normal) | Game PPDA minus your starting PPDA: how far you beat your own rating that night | Yes, measured differently |
 | **Winning** (+10 per leg) | Weight × percentage of games won | Yes |
 | **Big shots** | Bonuses for hat tricks, ton-80s and 9-mark rounds | Yes, but ours has more tiers and smaller values |
 | **Skill** | Nothing explicit; skill shows up through wins, helped by ADA handicaps that favor the stronger side | Ours is new |
@@ -178,17 +178,19 @@ Ryan Quist (39.3 3DA) holds 7th, so the top 10 is not just the highest averages.
 
 ## Monday so far
 
-Only 3 weeks, and week 3 is provisional until the 8 December makeup, so treat this as an example, not evidence.
+Five weeks, all final. The numbers are small, so treat this as an example, not evidence. Weeks 1 to 3 were first published under Scoring v1 and then rescored; weeks 4 and 5 were scored under Scoring v2 from the start.
 
-| Week | Published winner (Scoring v1) | Scoring v2 winner | Scoring v2 2nd and 3rd |
+| Week | Player of the Week (Scoring v2) | 2nd and 3rd | First published (Scoring v1) |
 | --- | --- | --- | --- |
-| 16 Nov | April Lapthorne | Josh Bieber | Larry Shattuck, Matthew Meyer |
-| 23 Nov | Sierra Rensch | Karlton Zeitz | Sierra Rensch, Shadd Cordrey |
-| 30 Nov | Mary Mejeur | Larry Shattuck | April Lapthorne, Donna Larson |
+| 16 Nov | Josh Bieber 395 | Larry Shattuck, Matthew Meyer | April Lapthorne |
+| 23 Nov | Karlton Zeitz 498 | Sierra Rensch, Shadd Cordrey | Sierra Rensch |
+| 30 Nov | Shadd Cordrey 451 | Julie Dirks, Larry Shattuck | Mary Mejeur |
+| 7 Dec | Karlton Zeitz 445 | Mary Mejeur, Scott Mejeur | n/a |
+| 14 Dec | Jacob Shaw 404 | Julie Dirks, Karlton Zeitz | n/a |
 
-Scoring v2 MVP top 5 so far: Karlton Zeitz, Larry Shattuck, Josh Bieber, Matthew Meyer, Billy Guerrero. Published (Scoring v1): Sierra Rensch, Billy Guerrero, Alicia Rosenbach, Donna Larson, Karlton Zeitz.
+Scoring v2 MVP top 5 after week 5: Karlton Zeitz 416, Shadd Cordrey 363, Julie Dirks 360, Jacob Shaw 358, Josh Bieber 352.
 
-**Disclosure:** Karlton Zeitz, who asked for this analysis, would win week 2 and lead the Monday MVP standings under Scoring v2 (he was 2nd in week 2 under Scoring v1). The committee should weigh Scoring v2 on the Wednesday season, where the sample is large.
+**Disclosure:** Karlton Zeitz, who asked for this analysis, has won weeks 2 and 4 under Scoring v2 and leads the Monday MVP standings (he was 2nd in week 2 under Scoring v1). The committee should weigh Scoring v2 on the Wednesday season, where the sample is large.
 
 ## What we tried along the way
 
@@ -208,9 +210,9 @@ The committee's goals came first: a high average should be a small advantage, ev
 
 - Wednesday legs were played under ADA handicaps, where the weaker side wins less often than under Monday's. So the winning part probably favors strong players a little more in this test than it would under Monday handicaps.
 - A player's first night has no history, so it is compared with that night's own turns. A pooled comparison with similar-average players is an option.
-- Monday has only 3 weeks of data.
+- Monday has only 5 weeks of data.
 - Wednesday data and the ADA comparisons come from the separate write-up: [Cheers Wednesday League: an experiment](CHEERS_WEDNESDAY_LEAGUE_EXPERIMENT.md).
 
 ## Status
 
-Scoring v2 has been in use since 4 Dec, awaiting committee approval. The weekly update, weekly report, Bar Card stats panel, DECISIONS.md and the Google Sheet all use it and show each player's five parts, and weeks 1–3 were rescored so the season is on one rule. If the committee asks for changes, the result becomes Scoring v3.
+Scoring v2 has been in use since 4 Dec, awaiting committee approval. The weekly update, weekly report, Bar Card stats panel, DECISIONS.md and the Google Sheet all use it and show each player's five parts, and weeks 1–3 were rescored so the season is on one rule. If the committee asks for changes, the result becomes Scoring v3. One possible Scoring v3, awards based on skill with no handicap or personal achievement, is recorded for discussion in DECISIONS.md (item 3) and is not adopted.
