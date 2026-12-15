@@ -1,47 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 354" width="720" height="354" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" role="img" aria-label="Wednesday weekly winners by average group: the ADA's actual Member of the Week results for all 17 weeks, and the same weeks rescored under each scoring rule">
-  <rect width="720" height="354" fill="#ffffff"/>
-  <text x="20" y="28" font-size="16" fill="#1f2328">Who wins Player of the Week, by average group</text>
-  <text x="20" y="48" fill="#59636e">Wednesday Summer/Fall 2026, weeks 1–17. The ADA's actual winners, then the same weeks rescored. Thirds by player average.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 384" width="720" height="384" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" role="img" aria-label="Wednesday weekly winners by rating group: the ADA's actual Member of the Week results for all 18 weeks, the personal part alone, and Scoring v2">
+  <rect width="720" height="384" fill="#ffffff"/>
+  <text x="20" y="28" font-size="16" fill="#1f2328">Who wins Player of the Week, by rating group</text>
+  <text x="20" y="48" fill="#59636e">Wednesday Summer/Fall 2026, weeks 1–18. The ADA's actual winners, then the same weeks rescored.</text>
 
   <g font-size="11" fill="#1f2328">
-    <rect x="200" y="62" width="11" height="11" fill="#e0a030"/><text x="215" y="72">Lower third</text>
-    <rect x="300" y="62" width="11" height="11" fill="#5b8def"/><text x="315" y="72">Middle third</text>
-    <rect x="405" y="62" width="11" height="11" fill="#3ba55c"/><text x="420" y="72">Higher third</text>
+    <text x="20" y="72" fill="#59636e">Rating that week:</text>
+    <rect x="130" y="62" width="11" height="11" fill="#e0a030"/><text x="145" y="72">13 or less (30% of player-nights)</text>
+    <rect x="345" y="62" width="11" height="11" fill="#5b8def"/><text x="360" y="72">14–15 (19%)</text>
+    <rect x="450" y="62" width="11" height="11" fill="#3ba55c"/><text x="465" y="72">16 or more (51%)</text>
   </g>
 
-  <!-- y: base 280, 11 px per week -->
   <g stroke="#d0d7de">
-    <line x1="50" x2="690" y1="225" y2="225"/><line x1="50" x2="690" y1="170" y2="170"/><line x1="50" x2="690" y1="115" y2="115"/>
+    <line x1="50" x2="690" y1="240" y2="240"/>
+    <line x1="50" x2="690" y1="190" y2="190"/>
+    <line x1="50" x2="690" y1="140" y2="140"/>
   </g>
   <g font-size="10" fill="#59636e" text-anchor="end">
-    <text x="44" y="284">0</text><text x="44" y="229">5</text><text x="44" y="174">10</text><text x="44" y="119">15</text>
+    <text x="44" y="294">0</text>
+    <text x="44" y="244">5</text>
+    <text x="44" y="194">10</text>
+    <text x="44" y="144">15</text>
   </g>
-  <line x1="207" x2="207" y1="96" y2="322" stroke="#d0d7de" stroke-dasharray="3 3"/>
 
-  <!-- ADA MOTW (actual, weeks 1-17): 0 / 0 / 17 -->
-  <rect x="154" y="93" width="34" height="187" fill="#3ba55c" fill-opacity="0.6" stroke="#3ba55c" stroke-dasharray="3 2"><title>ADA MOTW, weeks 1–17: higher third 17 of 17 weeks</title></rect>
-  <g text-anchor="middle" fill="#1f2328"><text x="87" y="274">0</text><text x="129" y="274">0</text><text x="171" y="87">17</text></g>
-  <text x="129" y="302" text-anchor="middle" fill="#1f2328">ADA MOTW (actual)</text>
-  <text x="129" y="317" text-anchor="middle" font-size="11" fill="#59636e">17 weeks</text>
+  <text x="127" y="284" text-anchor="middle" fill="#1f2328">0</text>
+  <text x="169" y="284" text-anchor="middle" fill="#1f2328">0</text>
+  <rect x="194" y="110" width="34" height="180" fill="#3ba55c" fill-opacity="0.6" stroke="#3ba55c" stroke-dasharray="3 2"><title>ADA MOTW, weeks 1–18: higher group 18 of 18 weeks</title></rect>
+  <text x="211" y="104" text-anchor="middle" fill="#1f2328">18</text>
+  <text x="169" y="312" text-anchor="middle" fill="#1f2328">ADA MOTW (actual)</text>
+  <text x="169" y="327" text-anchor="middle" font-size="11" fill="#59636e">18 weeks</text>
 
-  <!-- Scoring v1: 8 / 6 / 3 -->
-  <rect x="228" y="192" width="34" height="88" fill="#e0a030"/><rect x="270" y="214" width="34" height="66" fill="#5b8def"/><rect x="312" y="247" width="34" height="33" fill="#3ba55c"/>
-  <g text-anchor="middle" fill="#1f2328"><text x="245" y="186">8</text><text x="287" y="208">6</text><text x="329" y="241">3</text></g>
-  <text x="287" y="302" text-anchor="middle" fill="#1f2328">Scoring v1</text>
-  <text x="287" y="317" text-anchor="middle" font-size="11" fill="#59636e">17 weeks</text>
+  <rect x="310" y="250" width="34" height="40" fill="#e0a030"><title>Personal part only: lower group 4 of 18 weeks</title></rect>
+  <text x="327" y="244" text-anchor="middle" fill="#1f2328">4</text>
+  <rect x="352" y="220" width="34" height="70" fill="#5b8def"><title>Personal part only: middle group 7 of 18 weeks</title></rect>
+  <text x="369" y="214" text-anchor="middle" fill="#1f2328">7</text>
+  <rect x="394" y="220" width="34" height="70" fill="#3ba55c"><title>Personal part only: higher group 7 of 18 weeks</title></rect>
+  <text x="411" y="214" text-anchor="middle" fill="#1f2328">7</text>
+  <text x="369" y="312" text-anchor="middle" fill="#1f2328">Personal part only</text>
+  <text x="369" y="327" text-anchor="middle" font-size="11" fill="#59636e">18 weeks</text>
 
-  <!-- Percentile only: 5 / 7 / 5 -->
-  <rect x="386" y="225" width="34" height="55" fill="#e0a030"/><rect x="428" y="203" width="34" height="77" fill="#5b8def"/><rect x="470" y="225" width="34" height="55" fill="#3ba55c"/>
-  <g text-anchor="middle" fill="#1f2328"><text x="403" y="219">5</text><text x="445" y="197">7</text><text x="487" y="219">5</text></g>
-  <text x="445" y="302" text-anchor="middle" fill="#1f2328">Percentile only</text>
-  <text x="445" y="317" text-anchor="middle" font-size="11" fill="#59636e">17 weeks</text>
+  <rect x="510" y="260" width="34" height="30" fill="#e0a030"><title>Scoring v2: lower group 3 of 18 weeks</title></rect>
+  <text x="527" y="254" text-anchor="middle" fill="#1f2328">3</text>
+  <rect x="552" y="280" width="34" height="10" fill="#5b8def"><title>Scoring v2: middle group 1 of 18 weeks</title></rect>
+  <text x="569" y="274" text-anchor="middle" fill="#1f2328">1</text>
+  <rect x="594" y="150" width="34" height="140" fill="#3ba55c"><title>Scoring v2: higher group 14 of 18 weeks</title></rect>
+  <text x="611" y="144" text-anchor="middle" fill="#1f2328">14</text>
+  <text x="569" y="312" text-anchor="middle" fill="#1f2328">Scoring v2</text>
+  <text x="569" y="327" text-anchor="middle" font-size="11" fill="#59636e">18 weeks</text>
 
-  <!-- Scoring v2: 3 / 5 / 9 -->
-  <rect x="544" y="247" width="34" height="33" fill="#e0a030"/><rect x="586" y="225" width="34" height="55" fill="#5b8def"/><rect x="628" y="181" width="34" height="99" fill="#3ba55c"/>
-  <g text-anchor="middle" fill="#1f2328"><text x="561" y="241">3</text><text x="603" y="219">5</text><text x="645" y="175">9</text></g>
-  <text x="603" y="302" text-anchor="middle" fill="#1f2328">Scoring v2</text>
-  <text x="603" y="317" text-anchor="middle" font-size="11" fill="#59636e">17 weeks</text>
-
-  <line x1="50" x2="690" y1="280" y2="280" stroke="#59636e"/>
-  <text x="20" y="342" font-size="11" fill="#59636e">ADA MOTW: the weekly winner was rated 16 or higher (the higher third) in all 17 weeks played so far (7 different winners; Bleu Patino six times).</text>
+  <line x1="50" x2="690" y1="290" y2="290" stroke="#59636e"/>
+  <text x="20" y="356" font-size="11" fill="#59636e">ADA MOTW: the weekly winner was rated 16 or higher in all 18 weeks (7 different winners; Bleu Patino six times).</text>
+  <text x="20" y="372" font-size="11" fill="#59636e">Scoring v2: 12 different winners. The personal part alone: 14 different winners.</text>
 </svg>
