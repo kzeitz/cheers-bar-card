@@ -18,3 +18,5 @@ Stats come from the DartConnect league leaderboard. New players without league s
 - Source files: [source/](source/)
 
 Status: beta. Questions or corrections: Karlton Zeitz.
+
+**About the names used here.** Independent league project: not affiliated with or endorsed by the American Darters Association (ADA), the National Dart Association (NDA), DartConnect or DARTSLIVE. Neutralizer®, PPDA, Member of the Week and the other names used here belong to their owners and appear only to say what we compared with. The results, ratings and standings come from DartConnect's public pages and from league reports, and the rules are described in our own words; nothing here reproduces the ADA's, NDA's or DartConnect's documents.
