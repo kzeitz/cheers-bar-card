@@ -15,10 +15,10 @@ Dec 4, 2026 (last updated Dec 15, 2026) · Karlton Zeitz
 
 This is the case for **Scoring v2**, the five-part formula for Player of the Week (POTW) and the Most Valuable Player (MVP) Season Standings. It has been in use since 4 Dec and is awaiting committee approval. **Scoring v1** is the original rule: points for each turn above your own average, with a 0.65 weighting. Scoring v2 keeps what the ADA's Member of the Week is built on (beating your own normal, winning games, bonuses for big shots) and adds credit for skill and finishing. We tested it on every turn of both Cheers leagues: Monday (5 weeks so far) and Wednesday (17 nights, the full ADA season).
 
-- **Same ingredients as the ADA's Member of the Week.** Beating your own normal is still about two-thirds of a typical score, and a lower-average player can still win any week.
-- **A high average is now a small advantage, not a penalty.** On Wednesday, Scoring v1 puts the league's three best averages 17th, 19th and 20th. Scoring v2 puts them 1st, 2nd and 5th.
+- **Same ingredients as the ADA's Member of the Week.** Beating your own normal is still about two-thirds of a typical score, and a lower-average player can still win a week.
+- **A high average is no longer a penalty.** On Wednesday, Scoring v1 puts the league's three best averages 17th, 19th and 20th. Scoring v2 puts them 1st, 2nd and 5th. It is now an advantage, and a real one: players rated 16 or more win 14 of the 18 weeks (see "Is it fairer?").
 - **No numbers to re-tune.** Scoring v1 relies on league averages and a 0.65 weighting that had to be set from early results. Scoring v2 compares turns with your own history and the league's own turns, so it works the same in any league, including next Wednesday season.
-- **Every average group still wins weeks.** On Wednesday the weekly award splits 3 / 5 / 9 across the lower, middle and higher thirds by average.
+- **Every rating group still wins weeks, but higher-rated players win most.** On the full Wednesday season the weekly award splits 3 / 1 / 14 across players rated 13 or less, 14–15 and 16 or more (who hold 30%, 19% and 51% of the player-nights). The ADA's own award splits 0 / 0 / 18. (An earlier version of this document said 3 / 5 / 9; that split could not be reproduced and is corrected here.)
 
 ## Built on the ADA rules you know
 
@@ -145,21 +145,21 @@ Each ADA ingredient has a matching part in our formula above: $w_1\cdot\text{gam
 
 ## Is it fairer?
 
-Wednesday, full season, 20 ranked regulars:
+Wednesday, 20 ranked regulars. The Scoring v1 and percentile-only columns are from the first analysis (weeks 1 to 17) and were not re-run; the Scoring v2 and ADA columns use the full 18 weeks:
 
 | | Scoring v1 | Percentile only | Scoring v2 | ADA MOTW (actual) |
 | --- | --- | --- | --- | --- |
-| Weekly winners, lower / middle / higher average third | 8 / 6 / 3 | 5 / 7 / 5 | 3 / 5 / 9 | Weeks 1–17: all 17 from the higher third |
+| Weekly winners, by the ADA rating that week: 13 or less / 14–15 / 16 or more | not re-run | not re-run (the personal part alone gives 4 / 7 / 7) | 3 / 1 / 14 | 0 / 0 / 18 |
 | Bleu Patino's MVP rank | 20th | 16th | 2nd | 1st |
 | Nathan Markham | 17th | 3rd | 1st | 2nd |
 | Kurt Schmelzel | 1st | 11th | 16th | 20th |
-| Agreement with ADA season ranking (1 = same order, −1 = reversed) | −0.67 | 0.32 | 0.82 | — |
+| Agreement with ADA season ranking (1 = same order, −1 = reversed) | −0.67 | 0.32 | 0.83 | — |
 
-![Wednesday Player of the Week winners by average group, under each rule](docs/img/potw_winners_by_group.svg)
+![Wednesday Player of the Week winners by rating group, under each rule](docs/img/potw_winners_by_group.svg)
 
-Scoring v2 gives Wednesday players a leaderboard close to the one they know from the ADA, while more players still get a shot at a weekly win than under the ADA. Scoring v1 nearly reverses the ADA order.
+Scoring v2 gives Wednesday players a leaderboard close to the one they know from the ADA, while more players still get a shot at a weekly win than under the ADA (12 different winners over 18 weeks against 7). Scoring v1 nearly reverses the ADA order. **Correction, 15 Dec:** an earlier version of this table showed Scoring v2's weekly winners as 3 / 5 / 9. That split could not be reproduced. Grouped by the ADA rating that week, the higher-rated group, with 51% of the player-nights, wins 14 of the 18 weeks; the chart above shows the corrected counts.
 
-**Scoring v2 MVP standings, Wednesday season:**
+**Scoring v2 MVP standings, Wednesday season, after 17 weeks (the final 18-week standings are in the Wednesday write-up; Scoring v1 ranks were not re-run):**
 
 | Rank | Player | Season 3DA | Score | Scoring v1 rank |
 | --- | --- | --- | --- | --- |
