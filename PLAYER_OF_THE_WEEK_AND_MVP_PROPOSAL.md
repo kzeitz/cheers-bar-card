@@ -11,6 +11,8 @@ Dec 4, 2026 (last updated Dec 15, 2026) · Karlton Zeitz
 >
 > Scoring and handicaps are versioned separately; changing one doesn't change the other.
 
+_Independent league project, not affiliated with or endorsed by the ADA, NDA, DartConnect or DARTSLIVE. Neutralizer® and the other names used here belong to their owners. Details: [DECISIONS.md](DECISIONS.md)._
+
 ## Summary
 
 This is the case for **Scoring v2**, the five-part formula for Player of the Week (POTW) and the Most Valuable Player (MVP) Season Standings. It has been in use since 4 Dec and is awaiting committee approval. **Scoring v1** is the original rule: points for each turn above your own average, with a 0.65 weighting. Scoring v2 keeps what the ADA's Member of the Week is built on (beating your own normal, winning games, bonuses for big shots) and adds credit for skill and finishing. We tested it on every turn of both Cheers leagues: Monday (5 weeks so far) and Wednesday (17 nights, the full ADA season).
