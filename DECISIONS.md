@@ -7,7 +7,7 @@ The Bar Card and the league Google Sheet follow the rules below. **Everything he
 
 > **Please weigh in before Monday, Nov 30.** Any handicap changes need to be decided before that night so every match is played under the same rules. Send your questions or comments to Beth or Karlton.
 
-_Last updated: 28 Nov 2026 (makeup matches: provisional Player of the Week, 10-day deadline; Player of the Week scoring fix, weeks 1 and 2 corrected; closing turns count double; standings average your best 10 nights; one handicap rule for every game; 3 Dec: why one big turn doesn't win Player of the Week; 4 Dec: subs aren't ranked, and the season standings are now the Most Valuable Player Season Standings; new Player of the Week scoring, weeks 1–3 rescored; 5 Dec: rule versions named; comparison with the ADA's rules added up front; Handicap v2 marked settled; 9 Dec: ALPR, a display-only ADA-like player rating; 12 Dec: the stats panel and weekly report show each scoring part as points, with tappable names)_
+_Last updated: 28 Nov 2026 (makeup matches: provisional Player of the Week, 10-day deadline; Player of the Week scoring fix, weeks 1 and 2 corrected; closing turns count double; standings average your best 10 nights; one handicap rule for every game; 3 Dec: why one big turn doesn't win Player of the Week; 4 Dec: subs aren't ranked, and the season standings are now the Most Valuable Player Season Standings; new Player of the Week scoring, weeks 1–3 rescored; 5 Dec: rule versions named; comparison with the ADA's rules added up front; Handicap v2 marked settled; 9 Dec: ALPR, a display-only ADA-like player rating; 12 Dec: the stats panel and weekly report show each scoring part as points, with tappable names; 15 Dec: the idea of awards based on skill, with no handicap or personal achievement, recorded for discussion in item 3 and not adopted)_
 
 ## How this compares with the ADA's rules
 
@@ -39,7 +39,7 @@ Our rules change as we learn, so each version of the handicap and scoring rules 
 | **Scoring v1** ("above your average") | Points for each turn above your own average × (league average ÷ your average)^0.65, closing turns doubled, per 80 turns | Weeks 1–3 as first published | Replaced 4 Dec |
 | **Scoring v2** ("five-part") | Personal, skill, big shots, finishing and winning, per 100 turns (item 3) | From 4 Dec; weeks 1–3 rescored | In use, awaiting committee approval |
 
-The next change to either becomes Handicap v3 or Scoring v3. The weekly report and the Bar Card name the versions they use.
+The next change to either becomes Handicap v3 or Scoring v3. One possible Scoring v3 (awards based on skill, with no handicap or personal achievement) is described in item 3 as an idea under discussion; it is not adopted. The weekly report and the Bar Card name the versions they use.
 
 ## ALPR: an ADA-like player rating
 
@@ -310,6 +310,49 @@ Caveats: Wednesday legs were played under ADA handicaps, where the weaker side w
 | Nights needed to be ranked | Half the league nights played so far, rounded up | Half your own team's nights (allows for byes) |
 | First night | Compared with that night's own turns | Compared with the turns of league players at a similar average |
 | Head-start caps | 175 points in 501, 7 marks in cricket (about a third of the game) | Raise toward the ADA/NDA limits (up to 14 marks; 60% in 01) if capped teams keep losing badly |
+
+#### Under discussion: awards that don't depend on handicaps or personal achievement (not adopted)
+
+**The suggestion (14 Dec, after week 5):** the Most Valuable Player Season Standings and Player of the Week should be an honest picture of skill, with no handicap involved and no adjustment for each player's own level ("personal achievement"). **Nothing here is decided or built. This records the idea and what it would change, so the rules committee can weigh it.**
+
+**What in today's scoring depends on handicaps or evens players out.** Average points per 100 turns by 3DA group, weeks 1 to 5:
+
+| Part | Under 36 | 36 to 45 | 45 and up | Handicap or equalizer? |
+|---|---|---|---|---|
+| Personal achievement | 259 | 250 | 243 | **Equalizer.** You are measured against your own median, so a weaker player has a lower bar and a stronger player a higher one. Everyone earns about the same here, by design (see "Why we changed"), but it works like a built-in handicap. |
+| Skill | 0 | 1 | 15 | Mostly no. It compares a turn with the league's median turn, so it pays little to lower averages. |
+| Big shots | 1 | 2 | 9 | No. A ton is a ton. |
+| Finishing | 8 | 9 | 16 | **Yes, through legs won.** It is earned by the turn that wins a leg. |
+| Winning | 49 | 58 | 71 | **Yes.** 10 points a leg, and head starts are meant to even out who wins legs. |
+| Night score | 317 | 321 | 354 | |
+
+Head starts do even out who wins: in the 110 01 legs where one side got a head start, that side won 55%, and with a head start of 100 points or more it won 44% of 36 legs. Finishing and Winning together are a median 20% of a night score (0% to 34% on individual nights).
+
+**Three ways to do it**
+
+- **A. No handicap, still personal.** Drop Winning, or Winning and Finishing. Players are still scored against their own median, so anyone can win a week.
+- **B. Raw skill.** Rank each night by a rating worked out from what was thrown (the night's 3DA and MPR, using the ALPR formula without rounding), with no comparison against your own history. It is the cleanest measure of skill and has no equalizer of any kind.
+- **C. Split.** Player of the Week works as in A, and the season MVP works as in B, so each award does a different job.
+
+**What it would change** (weeks 1 to 5, as a test; "ranked regulars" have 3 or more nights; B's rating only counts nights where a player threw both 01 and cricket, so it ranks 20 regulars instead of 22):
+
+| Version | Weekly winners (lower / middle / higher) | Different winners | Week 5 top 3 | Season MVP top 3 | Best-placed lower-average regular |
+|---|---|---|---|---|---|
+| Now (Scoring v2) | 0 / 1 / 4 | 4 | Jacob Shaw, Julie Dirks, Karlton Zeitz | Karlton Zeitz, Shadd Cordrey, Julie Dirks | Donna Larson, 7th |
+| A: without Winning | 1 / 2 / 2 | 5 | Hannah Lindholm, Julie Dirks, Lynette Baluja | Karlton Zeitz, Mary Mejeur, Shadd Cordrey | Mary Mejeur, 2nd |
+| A: without Winning and Finishing | 1 / 2 / 2 | 5 | Julie Dirks, Hannah Lindholm, Jacob Shaw | Karlton Zeitz, Shadd Cordrey, Mary Mejeur | Mary Mejeur, 3rd |
+| B: raw night rating | 0 / 0 / 5 | 4 | Karlton Zeitz, Jacob Shaw, Matthew Meyer | Josh Bieber, Matthew Meyer, Karlton Zeitz | Scott Mejeur, 14th |
+
+**Trade-offs**
+
+- **For:** the awards say who threw best, with no hidden equalizers, and they are simple to explain. B is how the ADA's own Member of the Week behaves: on Wednesday every weekly winner was rated 16 or higher (see the [Wednesday write-up](CHEERS_WEDNESDAY_LEAGUE_EXPERIMENT.md)).
+- **Against (B):** lower-average players would rarely or never win a week (0 of 5 so far) or reach the MVP top 5. The goal of this league is fair matches and a real chance for lower-average players, and "beat your own normal" was chosen on purpose in Scoring v2 for that reason.
+- **Against (A and B):** legs won would stop counting toward the individual awards, so a clutch leg or a team win earns nothing here. Team standings still count legs.
+- **Only five weeks of data,** so the results above would move.
+
+**If the committee adopted one of these,** it would become Scoring v3 (see Rule versions). The weekly update recomputes every week from the saved DartConnect data, so past weeks would be rescored automatically. The stats panel, weekly report, rules in brief, Sheet text and these docs would be updated to match, and the committee would approve it first.
+
+**To decide:** (1) should Player of the Week stay an award anyone can win, or become a pure skill award? (2) should the season MVP be raw skill? (3) should leg wins count toward either award?
 
 ### 4. Team standings and special cases
 
