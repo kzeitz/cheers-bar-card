@@ -22,7 +22,7 @@ We pulled the whole Summer/Fall 2026 season from DartConnect (18 nights, 90 matc
 3. **Team standings follow skill:** team average and legs won per match correlate at 0.68. Duck Farts won the season with 129 points, and the top four (Duck Farts, Spicy Balls, Cold Steel, Bandoleros) move on to the playoffs.
 4. **Member of the Week (MOTW) follows raw scoring, so stronger players earn more:** points rise about 7 per point of 01 points-per-dart, and players rated 17 or more average 116 a week against 78 for those rated 13 or less. The weekly winner was rated 16 or higher in all 18 weeks. Bleu Patino finished the season as the ADA's MOTW leader (2,487 points), ahead of Nathan Markham (2,327) and Danny Reed (2,107).
 5. **Monday's rules applied to Wednesday:** under Scoring v2, 12 different players win Player of the Week, and the MVP standings line up with the ADA's (agreement 0.83 on a scale where 1 is the same order): Nathan Markham 1st, Bleu Patino 2nd. Scoring v2 does give skill a real edge: players rated 16 or more (half of all player-nights) win 14 of the 18 weeks, against 18 of 18 for the ADA and 7 of 18 on the personal part alone. Lower- and middle-rated players still win four weeks, one of them a sub.
-6. **Player rating:** the ADA's PPDA can be estimated from 3DA and MPR (ALPR = 3DA ÷ 4 + 1.75 × MPR + 1.25). It is within 1 point 91% of the time and exactly right 39% of the time, which is good enough to show on the card but not to set handicaps (see "Can we reproduce the ADA's player rating?").
+6. **Player rating:** the ADA's PPDA can be estimated from 3DA and MPR (ALPR = 3DA ÷ 4 + 1.75 × MPR + 1). It is within 1 point 92% of the time and exactly right 47% of the time, which is good enough to show on the card but not to set handicaps (see "Can we reproduce the ADA's player rating?").
 
 ### What the full season changed
 
@@ -30,7 +30,7 @@ This document was first written on Dec 4 with 17 of the 18 weeks. Re-running eve
 
 - **Handicap match rate rose from 74% to 80%.** The earlier check mixed rating sources. This one uses the rating printed on the standings after the previous week wherever it exists, which is the rating the ADA uses on the night.
 - **The weekly-winner split for Scoring v2 is different from what we first reported.** The Dec 4 version said winners split "3 / 5 / 9" across the lower, middle and higher thirds. We could not reproduce that split from the saved data under any grouping we could define; the winners themselves match exactly, so the difference is in how they were grouped. With groups defined by the ADA rating that week (13 or less, 14–15, 16 or more), which reproduces the ADA's own 0 / 0 / 17, Scoring v2 splits 3 / 0 / 14 over the first 17 weeks and 3 / 1 / 14 over all 18. Scoring v2 favors higher-rated players more than the Dec 4 text said, and every sentence that relied on the old split has been rewritten.
-- **ALPR is exactly right 39% of the time, not 47%.** It is still within 1 point 91% of the time. The exact-match share depends on which weeks and players are counted.
+- **ALPR's constant was lowered from 1.25 to 1** (Bar Card v0.12.5, Dec 15). On the full season the old constant matched the ADA's rating exactly 39% of the time, not the 47% of the first pass. With a constant of 1 it is exactly right 47% of the time and within 1 point 92%.
 - **MOTW fit:** the same story, with the "minus your rating" part now close to zero.
 - **Scoring v1 was not re-run.** It is kept as history in the appendix, with figures from the first 17 weeks.
 - **Week 18:** the ADA's MOTW winner was Ben Newman (173.1 points); Scoring v2's winner is Jack Jordan (405). Final standings and the playoff teams are in the next section.
@@ -207,15 +207,15 @@ Karlton's ADA rating is 17 or 18 depending on the week, and the question was whe
 
 **What we compared.** The ratings printed on the ADA's division standings after each week (weeks 5 to 18; where a week's standings were not printed, the rating shown on the next week's list), for the 20 regulars, each against that player's season 3DA and MPR through the same night (261 player-weeks). 3DA counts every 01 turn. MPR counts cricket marks on 15 to 20 and the bull, per round. Our MPR averages the same as the ADA's own printed MPR, with a spread of 0.18 between players, so the two count a little differently.
 
-**The formula.** ALPR = 3DA ÷ 4 + 1.75 × MPR + 1.25, rounded to the nearest whole number. Bleu Patino's season (3DA 57.0, MPR 2.36) gives ALPR 20, and the ADA has him at 21.
+**The formula.** ALPR = 3DA ÷ 4 + 1.75 × MPR + 1, rounded to the nearest whole number (the constant was 1.25 until Dec 15). Bleu Patino's season (3DA 57.0, MPR 2.36) gives ALPR 19, and the ADA has him at 21.
 
 | Version | Exactly the ADA's rating | Within 1 point | Within 2 points |
 |---|---|---|---|
-| **ALPR as on the card (constant 1.25)** | **39%** | **91%** | **100%** |
-| Same with a constant of 1.0 | 47% | 92% | – |
-| Same with a constant of 0.75 | 49% | 93% | – |
+| **ALPR as on the card now (constant 1)** | **47%** | **92%** | **100%** |
+| The earlier constant, 1.25 | 39% | 91% | 100% |
+| A constant of 0.75 | 49% | 93% | – |
 
-The within-1 result is stable (91% on the first 17 weeks and on all 18). The exact-match share is sensitive to the constant and to which weeks and players are counted: a first pass on the first 17 weeks found 47%, and a slightly lower constant would give that back on the full season. We have not changed the card; it is a display-only number. ALPR runs a few tenths low for the highest ratings (it averages 20.2 where the ADA says 20.5 for ratings of 20 or more) and about a point high for the lowest (12.9 where the ADA says 11.8, for ratings of 12 or less).
+The within-1 result is stable (91 to 92% on the first 17 weeks and on all 18). The exact-match share is sensitive to the constant: a first pass on the first 17 weeks found 47%, the full season with a constant of 1.25 gave 39%, and a constant of 1 gives 47% again. On Dec 15 the card's constant was lowered from 1.25 to 1 (v0.12.5); it is a display-only number, and six of Monday's 23 players with stats now show one point lower. ALPR now runs about a point low for the highest ratings (it averages 19.6 where the ADA says 20.5 for ratings of 20 or more) and about half a point high for the lowest (12.4 where the ADA says 11.8, for ratings of 12 or less).
 
 **3DA and MPR move together,** which is why the split between them is not pinned down. Across the player-weeks they correlate at 0.96. A rating from 3DA alone (about 0.36 × 3DA − 0.8) is as close as the formula with MPR added (typical error 0.77 against 0.76 of a rating point). A different split of the same information gives almost the same result.
 
@@ -225,7 +225,7 @@ The within-1 result is stable (91% on the first 17 weeks and on all 18). The exa
 
 - Using the ratings printed after the previous week, with halves rounded up, **164 of 182 singles legs (90%)** reproduce the real starting score exactly. With the same week's ratings it is 33%. So the rating used on a night is the one printed after the week before, and a whole-number rating is all the ADA uses.
 - The other 18 legs are off by about one rating point, because the printed ratings are sometimes stale or adjusted during the week.
-- Head starts built from ALPR, not the ADA's rating, matched the real starting score **21% of the time** (232 singles legs from week 6 on; typical miss 26 points; 50% within 25 points). The ADA's printed ratings matched 92% on the 108 legs where both ratings were printed. One rating point moves a 501 head start by 25 to 30 points, which is why ALPR does not set handicaps.
+- Head starts built from ALPR, not the ADA's rating, matched the real starting score **24% of the time** (232 singles legs from week 6 on; typical miss 24 points; 55% within 25 points). The ADA's printed ratings matched 92% on the 108 legs where both ratings were printed. One rating point moves a 501 head start by 25 to 30 points, which is why ALPR does not set handicaps.
 
 **The ADA's Neutralizer charts.** Chart A (301 singles) and Chart B (cricket doubles), on pages 31 and 32 of the rulebook, are the same formulas Handicap v2 starts from, before our caps. Chart A is 301 × lower ÷ higher, rounded to the nearest whole number, with a floor of 121 (40% of the game, the same floor the NDA uses). Chart B is 21 × (1 − lower ÷ higher) on each team's combined PPDA (even numbers from 20 to 60), with exact halves rounded up. We checked all 210 cells of each against the formulas. Six cells in the 301 chart differ by one point (five are exact halves that the chart rounds down, such as 11 against 14 printing 236 for 236.5), and four cells in the cricket chart are off by one mark (32 v 50, 34 v 48, 54 v 58 and 56 v 60), which look like typos in the printed chart. The ADA's 501 chart, published on its website as a spreadsheet in 2024 ([PDF](https://www.adadarters.com/wp-content/uploads/2024/06/ADA-501-Neutralizer-Chart.pdf)), is 501 × lower ÷ higher with a floor of 201, for PPDAs from 10 to 30. Wednesday's starting scores agree with it just as they do with the formula (checked on weeks 1 to 17: 161 of 178 singles legs, 90%, and 40 of 46 doubles legs, 87%, using last week's ratings).
 
@@ -352,6 +352,6 @@ A half-share cushion gave the gentle tilt the committee asked for: about 2% more
 | --- | --- | --- |
 | Dec 4, 2026 | First version | 17 of 18 weeks: handicaps, MOTW, Scoring v2 rescored, Scoring v1 history |
 | Dec 9, 2026 | ALPR | Player rating section added; ADA charts and 501 chart checked |
-| Dec 15, 2026 | Full season | Week 18 added (18 of 18 nights, 90 matches, 973 legs); every table re-run; winner groups redefined by ADA rating; ALPR retested; final standings and playoff teams added; Scoring v1 moved to an appendix |
+| Dec 15, 2026 | Full season | Week 18 added (18 of 18 nights, 90 matches, 973 legs); every table re-run; winner groups redefined by ADA rating; ALPR retested and its constant lowered from 1.25 to 1; final standings and playoff teams added; Scoring v1 moved to an appendix |
 
 Sources: [DartConnect TV, ADA Summer/Fall 2026](https://tv.dartconnect.com/league/ada/matches/24394) · [DartConnect recaps](https://recap.dartconnect.com/) · [ADA League Rules (Neutralizer®)](https://www.adadarters.com/wp-content/uploads/2017/03/ADA-Rulebook.pdf) · [ADA Member of the Week](https://americandartsassociation.rsportz.com/pages/memberoftheweek) · ADA MOTW and Division Standings reports, weeks 1–18 (screenshots) · [DARTSLIVE rating levels](https://www.dartslive.com/au/guide/rating/) · [ADA 2023 rulebook](https://www.adadarters.com/wp-content/uploads/2023/09/2023-ADA-Rulebook.pdf) · [ADA 301 and cricket charts](https://www.adadarters.com/wp-content/uploads/2022/12/Neutralizer-Charts-for-Backoffice.pdf) · [ADA 501 chart](https://www.adadarters.com/wp-content/uploads/2024/06/ADA-501-Neutralizer-Chart.pdf).
