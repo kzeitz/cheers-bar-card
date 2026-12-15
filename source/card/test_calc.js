@@ -10,6 +10,6 @@ const r=computeMatch(L,S), got=r.games.map(g=>g.start).join(',');
 // cricket: 21 x (1 - 1.63/1.70) = 0.86 -> 1 free mark to the home team (180 Proof)
 // cap: a 30 v 60 singles would be 250.5 -> capped at 326
 const cap=start01(30,60,S);
-// ALPR (display only): 3DA/4 + 1.75 x MPR + 1.25, rounded: 50.10 & 1.85 -> 17.0; 54.80 & 2.40 -> 19.15; missing stats -> none
-const al=[alpr(50.10,1.85),alpr(54.80,2.40),alpr(null,1.9)].join();
-console.log(got==='433,485,413,461'&&r.start01===471&&r.spotTo==='away'&&r.marks===1&&r.marksTo==='home'&&cap===326&&al==='17,19,'?'PASS':'FAIL', got, 'doubles', r.start01, r.spotTo, 'marks', r.marks, 'cap', cap, 'alpr', al);
+// ALPR (display only): 3DA/4 + 1.75 x MPR + 1, rounded: 50.10 & 1.85 -> 16.76; 54.80 & 2.40 -> 18.9; 52.44 & 1.89 -> 17.4 (18 with the old 1.25); missing stats -> none
+const al=[alpr(50.10,1.85),alpr(54.80,2.40),alpr(null,1.9),alpr(52.44,1.89)].join();
+console.log(got==='433,485,413,461'&&r.start01===471&&r.spotTo==='away'&&r.marks===1&&r.marksTo==='home'&&cap===326&&al==='17,19,,17'?'PASS':'FAIL', got, 'doubles', r.start01, r.spotTo, 'marks', r.marks, 'cap', cap, 'alpr', al);
