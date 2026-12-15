@@ -5,13 +5,13 @@ Every release of the Bar Card, newest first. The version is shown at the bottom 
 To release: bump `VERSION` in `source/card/bar_card_template.html`, add an entry here, and use the version in the commit message.
 
 ## v0.12.6 beta – 15 Dec 2026
-- **Disclaimer:** the end of "The rules in brief" now says the Bar Card is an independent league project, not affiliated with or endorsed by the ADA, NDA, DartConnect or DARTSLIVE, and that the names used belong to their owners. The same notice is in README.md, DECISIONS.md, the Scoring v2 proposal and the Wednesday write-up.
+- **Disclaimer:** the end of "The rules in brief" now says the Bar Card is an independent league project, not affiliated with or endorsed by the ADA, NDA, DartConnect or DARTSLIVE, and that the names used belong to their owners. The same notice is in README.md, DECISIONS.md, the Scoring v2 proposal, the Wednesday write-up and (through update_2026-12-15.gs) the Sheet's How It Works tab.
 - No change to handicaps or scores.
 
 ## v0.12.5 beta – 15 Dec 2026
 - **ALPR:** the constant is now 1 instead of 1.25 (ALPR = 3DA ÷ 4 + 1.75 × MPR + 1). On the full Wednesday season (261 weekly ADA ratings, 20 regulars) it matches the ADA's number exactly 47% of the time instead of 39%, and is within 1 point 92% of the time. Six of Monday's 23 players with stats show one point lower (for example Karlton Zeitz 18 to 17). Still display only: it never sets a handicap or a score.
 - **Docs:** DECISIONS.md and the Scoring v2 proposal corrected: the earlier "3 / 5 / 9" split of Wednesday weekly winners could not be reproduced; the full-season figure is 3 / 1 / 14 by ADA rating group. The Wednesday write-up now covers all 18 weeks.
-- **Sheet:** source/workbook/updates/update_2026-12-15.gs, run once at the laptop, changes the formula in the ALPR row of How It Works.
+- **Sheet:** source/workbook/updates/update_2026-12-15.gs, run once at the laptop, changes the formula in the ALPR row of How It Works and adds an "About the names" row with the independence notice.
 - No change to handicaps or scores.
 
 ## v0.12.4 beta – 15 Dec 2026
