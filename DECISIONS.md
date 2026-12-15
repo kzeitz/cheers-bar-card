@@ -7,7 +7,7 @@ The Bar Card and the league Google Sheet follow the rules below. **Everything he
 
 > **Please weigh in before Monday, Nov 30.** Any handicap changes need to be decided before that night so every match is played under the same rules. Send your questions or comments to Beth or Karlton.
 
-_Last updated: 28 Nov 2026 (makeup matches: provisional Player of the Week, 10-day deadline; Player of the Week scoring fix, weeks 1 and 2 corrected; closing turns count double; standings average your best 10 nights; one handicap rule for every game; 3 Dec: why one big turn doesn't win Player of the Week; 4 Dec: subs aren't ranked, and the season standings are now the Most Valuable Player Season Standings; new Player of the Week scoring, weeks 1–3 rescored; 5 Dec: rule versions named; comparison with the ADA's rules added up front; Handicap v2 marked settled; 9 Dec: ALPR, a display-only ADA-like player rating; 12 Dec: the stats panel and weekly report show each scoring part as points, with tappable names; 15 Dec: the idea of awards based on skill, with no handicap or personal achievement, recorded for discussion in item 3 and not adopted; Monday's weeks 1 to 5 results brought up to date)_
+_Last updated: 28 Nov 2026 (makeup matches: provisional Player of the Week, 10-day deadline; Player of the Week scoring fix, weeks 1 and 2 corrected; closing turns count double; standings average your best 10 nights; one handicap rule for every game; 3 Dec: why one big turn doesn't win Player of the Week; 4 Dec: subs aren't ranked, and the season standings are now the Most Valuable Player Season Standings; new Player of the Week scoring, weeks 1–3 rescored; 5 Dec: rule versions named; comparison with the ADA's rules added up front; Handicap v2 marked settled; 9 Dec: ALPR, a display-only ADA-like player rating; 12 Dec: the stats panel and weekly report show each scoring part as points, with tappable names; 15 Dec: the idea of awards based on skill, with no handicap or personal achievement, recorded for discussion in item 3 and not adopted; Monday's weeks 1 to 5 results brought up to date; later on 15 Dec: the ALPR constant lowered from 1.25 to 1, and the Wednesday weekly-winner split for the five-part scoring corrected in item 3)_
 
 ## How this compares with the ADA's rules
 
@@ -45,22 +45,22 @@ The next change to either becomes Handicap v3 or Scoring v3. One possible Scorin
 
 Players who know their ADA number (PPDA) asked where they would stand here. The ADA does not publish how it works out PPDA, so the **ALPR** (ADA-like player rating) is our own estimate, fitted to the ADA's published weekly ratings. It uses the same whole-number scale, so a 17 here means about what a 17 means there.
 
-**ALPR = 3DA ÷ 4 + 1.75 × MPR + 1.25, rounded to the nearest whole number.**
+**ALPR = 3DA ÷ 4 + 1.75 × MPR + 1, rounded to the nearest whole number.**
 
-Example: 3DA 51.22 and MPR 1.94 give 12.81 + 3.40 + 1.25 = 17.46, so ALPR 17.
+Example: 3DA 51.22 and MPR 1.94 give 12.81 + 3.40 + 1.00 = 17.21, so ALPR 17.
 
 | Question | Answer |
 |---|---|
 | What it is for | Information. It shows on the Bar Card beside 3DA and MPR, on each player's stats screen, and in comparisons (from Bar Card v0.12). |
 | What it does not do | It never sets a handicap, Player of the Week points or the standings. Handicaps still come from 3DA and MPR (item 1). |
-| How close it is | Checked against 343 weekly ADA ratings for 16 Wednesday players: exactly the ADA's number 47% of the time, within 1 point 91%, within 2 points 99%. |
-| Where it is off | About a point low for the highest-rated players and about a point high for the lowest-rated. |
+| How close it is | Checked against 261 weekly ADA ratings for the 20 Wednesday regulars (weeks 5 to 18): exactly the ADA's number 47% of the time, within 1 point 92%, within 2 points 100%. |
+| Where it is off | About a point low for the highest-rated players (it averages 19.6 where the ADA says 20.5 for ratings of 20 or more) and about half a point high for the lowest-rated. |
 
-**Why it is not exact.** The ADA's rating moves slowly (unchanged in 63% of weeks, within 1 point in 97%), and its rulebook explains why: the local league office works out each PPDA from the weekly scoresheets, a returning member's old average never expires, and a Skill Level Review Committee can assign or review the PPDA of highly skilled members ([2023 ADA Rulebook](https://www.adadarters.com/wp-content/uploads/2023/09/2023-ADA-Rulebook.pdf), Section IV and the committee rules). So it carries history and human decisions that one season's 3DA and MPR cannot show. Rolling windows, singles-only fits, a week-by-week update and tuning for exact matches all came out the same: about 45% exact and 90% within 1. The research is in [CHEERS_WEDNESDAY_LEAGUE_EXPERIMENT.md](CHEERS_WEDNESDAY_LEAGUE_EXPERIMENT.md).
+**Why it is not exact.** The ADA's rating moves slowly (unchanged in 61% of weeks, within 1 point in 99%), and its rulebook explains why: the local league office works out each PPDA from the weekly scoresheets, a returning member's old average never expires, and a Skill Level Review Committee can assign or review the PPDA of highly skilled members ([2023 ADA Rulebook](https://www.adadarters.com/wp-content/uploads/2023/09/2023-ADA-Rulebook.pdf), Section IV and the committee rules). So it carries history and human decisions that one season's 3DA and MPR cannot show. Rolling windows, singles-only fits, a week-by-week update and tuning for exact matches all came out the same: about 45% exact and 90% within 1. The research is in [CHEERS_WEDNESDAY_LEAGUE_EXPERIMENT.md](CHEERS_WEDNESDAY_LEAGUE_EXPERIMENT.md).
 
-**Why it does not set handicaps.** One point of rating moves a 501 head start by about 25 to 30 points. Head starts built from ALPR matched the real Wednesday starting scores exactly 24% of the time, with a typical miss of 24 points. The ADA's own printed ratings matched 92% of the time. If the committee ever wants ADA-style ratings to drive handicaps, the ratings would have to come from the ADA, or from a rule of our own, not from ALPR.
+**Why it does not set handicaps.** One point of rating moves a 501 head start by about 25 to 30 points. Head starts built from ALPR matched the real Wednesday starting scores exactly 24% of the time (232 singles legs from week 6 on), with a typical miss of 24 points. The ADA's own printed ratings matched 92% of the time. If the committee ever wants ADA-style ratings to drive handicaps, the ratings would have to come from the ADA, or from a rule of our own, not from ALPR.
 
-**Status:** shown from Bar Card v0.12 (beta). Anyone who would rather not see it can say so before the rules are final.
+**Status:** shown from Bar Card v0.12 (beta). On 15 Dec (v0.12.5) the constant was lowered from 1.25 to 1: on the full Wednesday season the exact-match share rose from 39% to 47% while the within-1 share stayed at 91–92%, and six of Monday's 23 players with stats now show one point lower (for example Karlton Zeitz 18 to 17). Anyone who would rather not see it can say so before the rules are final.
 
 ## Starting rules (all open to discussion)
 
@@ -77,7 +77,7 @@ Example: 3DA 51.22 and MPR 1.94 give 12.81 + 3.40 + 1.25 = 17.46, so ALPR 17.
 | Cork | Closest to the bull throws first. On a tie, cork again in the reverse order. |
 | Makeups | Makeups use the handicaps from the night they were scheduled. (Proposed: played within 10 days, see item 4.) |
 | Stats used | 3DA from every 01 leg (singles 501, doubles 501, doubles 701). MPR from doubles cricket. Free handicap marks are not counted. Currently based on the **first two weeks of play** (stats through Nov 23). |
-| Player rating (ALPR) | Shown for information only: 3DA ÷ 4 + 1.75 × MPR + 1.25, rounded. It never sets a handicap or a score. |
+| Player rating (ALPR) | Shown for information only: 3DA ÷ 4 + 1.75 × MPR + 1, rounded. It never sets a handicap or a score. |
 | Names | Full player names are shown on the Bar Card. |
 
 The Bar Card's "rules in brief" uses the same wording, in the same order. Rounding, the 175-point cap and how free marks work are explained in item 1.
@@ -278,15 +278,17 @@ Karlton Zeitz, who did the analysis behind this change, has won weeks 2 and 4 an
 
 The original scoring scored each turn as (turn − your own average) × (league average ÷ your average)^0.65. On Monday's first weeks it looked even, but scoring the Cheers Wednesday league's full ADA season (17 nights, 20 regulars) with it showed the problem: the league's three highest averages finished 17th, 19th and 20th. A high average was hit twice, a higher bar to beat and a weighting below 1, and fixing it meant re-tuning the 0.65 for each league after the fact.
 
-We set the goals first: a high average should be a small advantage, not a penalty; every average group should still win weeks; and beating your own normal should stay the biggest part. The values above are round numbers that meet those goals on both leagues. They are fixed, not re-tuned each season: because each turn is ranked against your own turns or the league's own turns, they don't depend on how strong a league is.
+We set the goals first: a high average should be a small advantage, not a penalty; every average group should still win weeks; and beating your own normal should stay the biggest part. The values above are round numbers chosen to meet those goals. On the full Wednesday season they meet two of the three: a high average is no longer a penalty and every rating group wins weeks, but the advantage is larger than "small" (see the table and the correction below). They are fixed, not re-tuned each season: because each turn is ranked against your own turns or the league's own turns, they don't depend on how strong a league is.
 
-Wednesday full season, 20 ranked regulars:
+Wednesday, 20 ranked regulars. The original-scoring and percentile-only columns are from the first analysis (weeks 1 to 17) and were not re-run; the five-part and ADA columns use the full 18 weeks:
 
 | | Original scoring | Percentile only (personal part alone) | Five-part scoring | ADA's MOTW (actual) |
 |---|---|---|---|---|
-| Weekly winners, lower / middle / higher average third | 8 / 6 / 3 | 5 / 7 / 5 | 3 / 5 / 9 | Weeks 1–17: all 17 from the higher third |
+| Weekly winners, by the ADA rating that week: 13 or less / 14–15 / 16 or more | not re-run | not re-run (the personal part alone gives 4 / 7 / 7) | 3 / 1 / 14 | 0 / 0 / 18 |
 | League's three highest averages, MVP rank | 17th, 19th, 20th | 3rd, 5th, 16th | 1st, 2nd, 5th | 1st, 2nd, 5th |
-| Agreement with the ADA season ranking (1 = same order, −1 = reversed) | −0.67 | 0.32 | 0.82 | — |
+| Agreement with the ADA season ranking (1 = same order, −1 = reversed) | −0.67 | 0.32 | 0.83 | — |
+
+**Correction, 15 Dec.** An earlier version of this table gave the five-part winners as 3 / 5 / 9 across the lower, middle and higher thirds, against 8 / 6 / 3 for the original scoring and 5 / 7 / 5 for percentile only. We could not reproduce those splits from the saved data under any grouping we could define; the weekly winners themselves match exactly, so the difference is in how they were grouped. Grouped by the ADA rating that week (which reproduces the ADA's own 0 / 0 / 17 from the first 17 weeks), the five-part scoring gives 3 / 0 / 14 over the first 17 weeks and 3 / 1 / 14 over all 18. The groups hold 30%, 19% and 51% of the player-nights, so the highest-rated group wins 78% of the weeks (the ADA gives it all 18), where the personal part alone would give it 7 of 18. Players from the lower groups still win four weeks, one of them a sub. The details are in the [Wednesday write-up](CHEERS_WEDNESDAY_LEAGUE_EXPERIMENT.md).
 
 The personal part averages about 250 per night for every player, whatever their average, so it's fair by design. Skill shows where it is earned on the board that night: more legs won, more checkouts, more big turns.
 
