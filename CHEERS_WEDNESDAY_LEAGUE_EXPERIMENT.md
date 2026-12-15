@@ -11,6 +11,8 @@ Dec 4, 2026 · updated with the full season Dec 15, 2026 (ALPR section added Dec
 >
 > Wednesday's own ADA handicaps and MOTW points are described in their own sections. Scoring and handicaps are versioned separately.
 
+_Independent league project, not affiliated with or endorsed by the ADA, NDA, DartConnect or DARTSLIVE. Neutralizer® and the other names used here belong to their owners. The ratings, standings and results come from DartConnect's public pages and from ADA league reports, typed in as numbers (no ADA, NDA or DartConnect documents are reproduced here), and the rules are described in our own words. Details: [DECISIONS.md](DECISIONS.md)._
+
 ## Summary
 
 Wednesday and Monday play the same game under closely related rules: the same 11-leg format, team points from legs won, and the same ratio rule for 501 head starts. This write-up uses the Wednesday season, now complete, as a large test of Monday's rules. The two sets of rules agree on the core and differ in a few small ways, each explained below.
