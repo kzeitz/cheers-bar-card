@@ -160,6 +160,8 @@ function render(){
   $('r701').innerHTML=matchLine(home,away)+startRow('Scratch ·','both start at',701);
   const bd=boardFor(night,home,away,row&&row[4]);
   $('board').innerHTML=bd?`Match assigned <b>${esc(bd)}</b>`:'No board assignments yet. Pick any open board.';
+  const byes=DATA.schedule.filter(x=>x[1]===night&&(x[2]==='- BYE -'||x[3]==='- BYE -')).map(x=>x[2]==='- BYE -'?x[3]:x[2]);   // the team with no match this week
+  $('bye').hidden=!byes.length; $('bye').innerHTML=byes.length?`Bye${byes.length>1?'s':''} this week: <b>${byes.map(esc).join(', ')}</b>`:'';
   const P=PIDS.map(picked), names=P.map((p,i)=>$(PIDS[i]).value==='__new'?'__new'+i:p.name);
   const L=P.map(p=>resolve(p.name,ps,p.entered));
   const warn=[];
