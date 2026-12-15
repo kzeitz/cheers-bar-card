@@ -4,6 +4,11 @@ Every release of the Bar Card, newest first. The version is shown at the bottom 
 
 To release: bump `VERSION` in `source/card/bar_card_template.html`, add an entry here, and use the version in the commit message.
 
+## v0.12.4 beta – 15 Dec 2026
+- **Byes:** the Match section shows "Bye this week: [team]" under the board line for the night you pick, so it is clear who isn't playing. If more than one team is on a bye it reads "Byes this week: [team], [team]". Nothing shows on a night with no bye.
+- **Docs:** DECISIONS.md records, for discussion, the idea of Player of the Week and MVP awards based on skill with no handicap or personal achievement, and what it would change. It is not adopted.
+- No change to handicaps or scores.
+
 ## Weekly update fix – 14 Dec 2026
 - A match scheduled for today is no longer listed as "waiting". The update now counts a league night from the day after, so a run on match day (before or during the matches) can't put "Not yet played" lines or an amber banner on the card. The scheduled Tuesday runs are unaffected.
 - No change to handicaps or scores.
