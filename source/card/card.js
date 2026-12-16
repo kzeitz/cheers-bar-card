@@ -317,7 +317,7 @@ function renderSingle(full,wk){
       `<p class="spnote"><b>Finishing:</b> 3 for the turn that wins a leg: the checkout in 01, or the turn that closes out cricket.</p>`+
       `<p class="spnote"><b>Winning:</b> 10 for each leg your side won.</p>`+
       `<p class="spnote">A median turn is the middle one: half your turns are better, half are worse.${(P.nights||[]).length===1?' This is your first night, so your median comes from tonight\'s own turns.':''}</p></details>`+
-      `<p class="spnote">Dividing by turns lets a long night of doubles and a short night of singles compare fairly. Points are shown to one decimal, so the night score can differ by 1 from the arithmetic. Your 3DA going in: ${L.t3.toFixed(2)}.</p></div>`;
+      `<p class="spnote">Dividing by turns means more turns thrown don't add up to a higher score: players throw between about 55 and 110 turns a night, depending on how long their legs run. Points are shown to one decimal, so the night score can differ by 1 from the arithmetic. Your 3DA going in: ${L.t3.toFixed(2)}.</p></div>`;
   }
   const H=P.hl||{}; const groups=[['120+ turns',H.t120],['6+ mark rounds',H.m6],['Checkouts 60+',H.outs]].filter(x=>x[1]&&x[1].length);
   if(groups.length) h+=`<div class="sp"><h3>Highlights</h3><table class="rt"><tbody>`+groups.map(([l,v])=>`<tr class="grp"><td colspan="2">${l}</td></tr>`+v.map(x=>rowT(`Week ${x[0]}`,esc(x[2]||''),esc(x[1]))).join('')).join('')+`</tbody></table></div>`;
