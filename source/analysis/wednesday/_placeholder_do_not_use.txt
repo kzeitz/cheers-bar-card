@@ -1,5 +1,0 @@
-import sys, io, contextlib
-import os; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
-with contextlib.redirect_stdout(io.StringIO()):          # the imported modules print their own checks; keep this output short
-    from motw_fit import *
-P=lambda *a: print('##',*a)
