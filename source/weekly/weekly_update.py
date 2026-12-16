@@ -3,7 +3,7 @@
 Run from the repo root:
     python source/weekly/weekly_update.py [--offline] [--today YYYY-MM-DD] [--summary PATH]
 
-What it does (rules: DECISIONS.md items 3 and 4):
+What it does (rules: DECISIONS.md, "How Player of the Week and MVP are scored" and "For consideration", special cases):
   1. Reads the season's completed matches from DartConnect's public pages
      (tv.dartconnect.com match list, recap.dartconnect.com match + turn data).
      Each completed match is saved once under source/data/matches/ and never fetched again.
@@ -41,7 +41,7 @@ LB_ID = 'i20c_26422_all'
 MAKEUPS_CSV = os.environ.get('MAKEUPS_CSV', '')     # published CSV link of the Sheet's Makeups tab (optional)
 UA = {'User-Agent': 'CheersBarCard weekly update (github.com/kzeitz/cheers-bar-card)'}
 
-# ---- Player of the Week scoring (DECISIONS.md item 3; Sheet: Settings) ----
+# ---- Player of the Week scoring (DECISIONS.md, "How Player of the Week and MVP are scored"; Sheet: Settings) ----
 # Each turn is ranked against the player's own earlier turns (personal) and the league's earlier turns (skill),
 # 01 and cricket separately. Night score = (all points / turns thrown) x 100.
 PERSONAL_MAX = 10      # a turn at your usual level (median) earns 0, one as good as your best earns 10
@@ -210,7 +210,7 @@ def big_bonus(typ, v):
     return 0
 
 def score_nights(matches, snapshots, full_to_key):
-    """One row per player-night with the night score and its five parts (DECISIONS.md item 3)."""
+    """One row per player-night with the night score and its five parts (DECISIONS.md, "How Player of the Week and MVP are scored")."""
     # turns and legs per player-night
     N = {}
     for m in matches:
