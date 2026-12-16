@@ -6,6 +6,7 @@ To release: bump `VERSION` in `source/card/bar_card_template.html`, add an entry
 
 ## v0.12.6 beta – 15 Dec 2026
 - **Disclaimer:** the end of "The rules in brief" now says the Bar Card is an independent league project, not affiliated with or endorsed by the ADA, NDA, DartConnect or DARTSLIVE, and that the names used belong to their owners. The same notice is in README.md, DECISIONS.md, the Scoring v2 proposal, the Wednesday write-up and (through update_2026-12-15.gs) the Sheet's How It Works tab.
+- **Docs:** DECISIONS.md is restructured: the rules at a glance, then the decisions under "For consideration", then how each rule works, with background and history at the end. The Scoring v2 proposal was folded into DECISIONS.md and the Wednesday write-up and left as a short pointer. "Playing above your median" replaces "beat your own normal", with a plain explanation of median versus mean.
 - No change to handicaps or scores.
 
 ## v0.12.5 beta – 15 Dec 2026
