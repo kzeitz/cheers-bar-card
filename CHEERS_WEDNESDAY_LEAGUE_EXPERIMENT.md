@@ -2,7 +2,7 @@
 
 Dec 4, 2026 · updated with the full season Dec 15, 2026 (ALPR section added Dec 9) · Karlton Zeitz
 
-> **Rule versions used in this doc** (defined in [DECISIONS.md, under Rule versions](DECISIONS.md#rule-versions))
+> **Rule versions used in this doc** (defined in [DECISIONS.md, under The rules at a glance](DECISIONS.md#the-rules-at-a-glance))
 >
 > - **Scoring v1:** Monday's original Player of the Week rule. Points for each turn above your own average × (league average ÷ your average)^0.65, closing turns doubled, per 80 turns.
 > - **Scoring v2:** the five-part scoring (personal, skill, big shots, finishing, winning), per 100 turns. Monday's rule from 4 Dec, awaiting committee approval.
@@ -138,7 +138,7 @@ For close matches, yes; for big skill gaps, less so. With a handicap on, a fair 
 
 ## The Wednesday season under Monday's Scoring v2
 
-On 4 Dec Monday adopted new Player of the Week scoring (DECISIONS.md item 3). Every turn earns points: **personal achievement** (0–10 per turn, ranked against your own earlier turns, vs the player's median), **skill** (a turn below your median can still earn up to 3 for beating the league's median turn), **big shots** (+1 ton or 5 marks, +2 for 140+ or 7 marks, +4 for 180 or 9 marks), **finishing** (+3 per checkout or cricket game shot) and **winning** (+10 per leg won). Night score = points ÷ turns thrown × 100. We rebuilt the Scoring v2 results from the DartConnect data for all 18 weeks; for weeks 1 to 17 they match the published table exactly, every winner and every score.
+On 4 Dec Monday adopted new Player of the Week scoring (see [DECISIONS.md](DECISIONS.md#how-player-of-the-week-and-mvp-are-scored)). Every turn earns points: **personal achievement** (0–10 per turn, ranked against your own earlier turns, vs the player's median), **skill** (a turn below your median can still earn up to 3 for beating the league's median turn), **big shots** (+1 ton or 5 marks, +2 for 140+ or 7 marks, +4 for 180 or 9 marks), **finishing** (+3 per checkout or cricket game shot) and **winning** (+10 per leg won). Night score = points ÷ turns thrown × 100. We rebuilt the Scoring v2 results from the DartConnect data for all 18 weeks; for weeks 1 to 17 they match the published table exactly, every winner and every score.
 
 | Week | Night | Player of the Week | Team | Score | Best turn | ADA MOTW winner |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -185,6 +185,17 @@ So Scoring v2 sits between the two: the higher group wins 14 weeks (78%) against
 The personal column is flat at about 245 to 250, which is the design. The top group's extra 29 points a night comes from the other four parts (7 from skill, 8 from big shots, 7 from finishing and 15 from winning more legs), less 7 on the personal part. Finishing and winning, the two parts that depend on winning a leg, are a median 24% of a night score (0% to 43% on individual nights).
 
 ![Average Wednesday night by part, for six players](docs/img/potw_parts_wednesday.svg)
+
+| Player | Season 3DA | Personal achievement | Skill | Big shots | Finishing | Winning | Night score |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Bleu Patino | 57.0 | 234 | 11 | 17 | 22 | 98 | 382 |
+| Nathan Markham | 58.7 | 242 | 11 | 16 | 22 | 85 | 376 |
+| Larry Shattuck Jr. | 50.6 | 254 | 5 | 8 | 17 | 87 | 372 |
+| April Lapthorne | 37.4 | 278 | 0 | 1 | 11 | 72 | 361 |
+| Beth Davis | 39.0 | 255 | 0 | 3 | 6 | 57 | 320 |
+| Kurt Schmelzel | 36.5 | 257 | 0 | 1 | 6 | 50 | 315 |
+
+The personal part is about the same for everyone. Skill shows up where it is earned on the board that night: more legs won, more checkouts, more big turns. A low-average player who wins legs and plays above their median, like April Lapthorne, scores close to the league's best.
 
 **Most Valuable Player Season Standings** (average of each player's best 10 nights; regulars who played at least half the nights):
 
@@ -238,8 +249,8 @@ The within-1 result is stable (91 to 92% on the first 17 weeks and on all 18). T
 Monday's approach holds up, with three things worth taking to the rules committee:
 
 1. **Give more help at large 501 gaps.** Wednesday shows that 501 × (lower ÷ higher) leaves the weaker side at 30% once the gap reaches 14 points of 3DA, and Monday uses the same formula. Options: raise the 175 cap, or add a few points per point of gap above about 10. Monday's own weekly check (leg win rates by gap) will show whether this happens there too.
-2. **Decide how much skill Player of the Week should reward.** Scoring v2 was meant to make a high average a small advantage. On the full Wednesday season it is a real one: the higher-rated half of the player-nights wins 14 of 18 weeks. The personal part is an equalizer, and Winning and Finishing depend on legs won, which handicaps are designed to even out. DECISIONS.md (item 3, "Under discussion") sets out what removing those parts would change, and this season's numbers are the best test we have.
-3. **Done: a high average no longer counts against you.** Monday adopted the five-part scoring on 4 Dec (DECISIONS.md item 3). On Wednesday it puts the best players at the top of the MVP standings while players from every rating group still win weeks.
+2. **Decide how much skill Player of the Week should reward.** Scoring v2 was meant to make a high average a small advantage. On the full Wednesday season it is a real one: the higher-rated half of the player-nights wins 14 of 18 weeks. The personal part is an equalizer, and Winning and Finishing depend on legs won, which handicaps are designed to even out. [DECISIONS.md, under For consideration](DECISIONS.md#for-consideration), sets out what removing those parts would change, and this season's numbers are the best test we have.
+3. **Done: a high average no longer counts against you.** Monday adopted the five-part scoring on 4 Dec (see [DECISIONS.md](DECISIONS.md#how-player-of-the-week-and-mvp-are-scored)). On Wednesday it puts the best players at the top of the MVP standings while players from every rating group still win weeks.
 
 Three things Wednesday confirms Monday got right:
 
@@ -336,7 +347,7 @@ The reason: a strong player beats the league median on most turns, so league cre
 
 A half-share cushion gave the gentle tilt the committee asked for: about 2% more per 10 points of average and Bleu in 6th. It adds one number (the share) but that number is a policy choice, "how much should skill count", not a value fitted to past results. Monday's three weeks moved the same direction but were too few to judge. A third option keeps Player of the Week purely personal and applies a skill credit only to the MVP standing (a 25% blend puts Bleu 5th); that splits the rules between the two awards, which is harder to explain.
 
-**Scoring v2, in use from 4 Dec.** Monday switched to five-part scoring built on percentile scoring: personal points, a skill part that works like the cushion above (a turn takes the better of its personal points or up to 3 for beating the league's usual turn), plus big shots, finishing and legs won. The section "The Wednesday season under Monday's Scoring v2" shows the result on the full season; the rules are in [DECISIONS.md item 3](DECISIONS.md) and the case for them in [Player of the Week and MVP: Scoring v2](PLAYER_OF_THE_WEEK_AND_MVP_PROPOSAL.md).
+**Scoring v2, in use from 4 Dec.** Monday switched to five-part scoring built on percentile scoring: personal points, a skill part that works like the cushion above (a turn takes the better of its personal points or up to 3 for beating the league's usual turn), plus big shots, finishing and legs won. The section "The Wednesday season under Monday's Scoring v2" shows the result on the full season; the rules and the case for them are in [DECISIONS.md](DECISIONS.md#how-player-of-the-week-and-mvp-are-scored).
 
 ## Method notes and caveats
 
