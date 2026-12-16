@@ -18,6 +18,7 @@ Everything needed to rebuild the Bar Card and the Google Sheet workbook.
 | `weekly/weekly_update.py` | The Tuesday update: DartConnect results -> stats snapshot, Player of the Week, report, Sheet CSV, audit, Beth's draft. Run by `.github/workflows/weekly-update.yml`. |
 | `data/matches/` | Saved DartConnect match data (names, turns, handicaps), one file per match. A saved match is read again automatically if DartConnect's legs won change. For any other correction, delete that match's file and press Run workflow. |
 | `data/` | DartConnect League Portal exports (stats, schedule, rosters/captains; no contact info). |
+| `analysis/wednesday/` | The scripts and notes behind the Wednesday write-up: they download the season from DartConnect, rescore it with Monday's rules, check the ADA handicap rule and rating, and redraw the three charts. See its README. |
 
 ## Rules (card and workbook must agree)
 See DECISIONS.md for the full rules. In short:
