@@ -174,7 +174,7 @@ The worksheet charts DartConnect supplied (Handicap v1) were replaced from week 
 
 ### How Player of the Week and MVP are scored
 
-Every turn earns points for [playing above your median](#median-versus-mean-explained), plus bonuses. A night's score is the total divided by the turns you threw, times 100 ("points per 100 turns"), so a long night of doubles and a short night of singles compare fairly. The highest night score wins Player of the Week. It is modeled on the ADA's Member of the Week (see the comparison above).
+Every turn earns points for [playing above your median](#median-versus-mean-explained), plus bonuses. A night's score is the total divided by the turns you threw, times 100 ("points per 100 turns"). Players throw different numbers of turns in a night (from 55 to 112 on Monday) because legs run to different lengths, and dividing means that throwing more turns doesn't add up to a higher score. The highest night score wins Player of the Week. It is modeled on the ADA's Member of the Week (see the comparison above).
 
 | Part | What it rewards | Points |
 |---|---|---|
