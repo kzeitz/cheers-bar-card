@@ -306,7 +306,7 @@ function renderSingle(full,wk){
       `<p class="spnote">Every turn ${you?'you':first} threw earns points. Add them up, divide by ${ys} ${L.turns} turns, then multiply by 100.</p>`+
       `<table class="rt"><thead><tr><th>Part</th><th class="r">Points</th></tr></thead><tbody>`+
       rowT('Personal achievement',cn?`${cn[0]} of ${L.turns} turns beat ${ys} median${each(cn[0],R[0])}`:'',f1(R[0]))+
-      rowT('Skill',cn?`${cn[1]} turn${s1(cn[1])} where the league-median credit was more than ${ys} personal credit${each(cn[1],R[1])}`:'',f1(R[1]))+
+      rowT('Skill',cn?`${cn[1]} turn${s1(cn[1])} where league credit beat personal credit${each(cn[1],R[1])}`:'',f1(R[1]))+
       rowT('Big shots',`${L.nbig} big turn${s1(L.nbig)}${tiers?`: ${tiers}`:''}`,R[2])+
       rowT('Finishing',`${L.nfin} leg-winning turn${s1(L.nfin)} × 3`,R[3])+
       rowT('Winning',`${L.won} of ${L.legs} legs won × 10`,R[4])+
