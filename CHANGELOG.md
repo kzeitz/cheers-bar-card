@@ -4,6 +4,10 @@ Every release of the Bar Card, newest first. The version is shown at the bottom 
 
 To release: bump `VERSION` in `source/card/bar_card_template.html`, add an entry here, and use the version in the commit message.
 
+## v0.12.9 beta – 24 Dec 2026
+- **Stats panel, "How week N was scored":** the "each on average" figures now show two decimals (5.93, not 5.9), so multiplying them back by the number of turns gets close to the points shown. The footnote says averages are rounded. The Skill line now says what it counts: the turns where the league-median credit was more than the personal credit. The "How a turn earns points" note adds that a turn that beat your own median usually adds nothing under Skill, which mostly helps turns below your median that still beat the league's.
+- No change to handicaps or scores.
+
 ## v0.12.8 beta – 22 Dec 2026
 - **Night list:** the card no longer offers nights that are over. A past night now appears, marked "(makeup)", only while it still has a match waiting for its score, and then lists only the matches still waiting. Played and settled matches are not offered. The next league night and later nights show as before.
 - No change to handicaps or scores.
