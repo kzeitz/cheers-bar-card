@@ -11,8 +11,12 @@ let NEWP={}; try{NEWP=JSON.parse(localStorage.getItem('newPlayers')||'{}')||{}}c
 const saveNewp=()=>{try{localStorage.setItem('newPlayers',JSON.stringify(NEWP))}catch(e){}};
 const PIDS=['h1','h2','a1','a2'];
 
-const nights=[...new Set(DATA.schedule.map(r=>r[1]))].sort();
-const nextNight=nights.find(n=>n>=todayISO())||nights[nights.length-1];
+const allNights=[...new Set(DATA.schedule.map(r=>r[1]))].sort();
+const nextNight=allNights.find(n=>n>=todayISO())||allNights[allNights.length-1];
+/* A match still waiting for its score (DATA.pending, written "Week 6: Home v Away") is a makeup. Played and settled matches are not offered. */
+const pendingKeys=new Set((DATA.pending||[]).map(p=>{const m=/^Week (\d+): (.+?)(?: \(set for [^)]*\))?$/.exec(p); return m?m[1]+'|'+m[2]:'';}));
+const isPending=r=>pendingKeys.has(r[0]+'|'+r[2]+' v '+r[3]);
+const nights=allNights.filter(n=>n>=nextNight||DATA.schedule.some(r=>r[1]===n&&isPending(r)));
 
 /*BOARDS-START*/
 /* Board assignments. Sources, in order: a board typed on the Sheet's Boards tab (override), the board DartConnect gives
@@ -59,8 +63,8 @@ function fillNights(){
   $('night').value=nextNight;
 }
 function fillMatchups(){
-  const n=$('night').value;
-  const ms=DATA.schedule.filter(r=>r[1]===n&&r[2]!=='- BYE -'&&r[3]!=='- BYE -');
+  const n=$('night').value, past=n<nextNight;
+  const ms=DATA.schedule.filter(r=>r[1]===n&&r[2]!=='- BYE -'&&r[3]!=='- BYE -'&&(!past||isPending(r)));
   let mine=null; try{mine=localStorage.getItem('myTeam')}catch(e){}
   $('matchup').innerHTML=ms.map(r=>`<option value="${esc(r[2])}|${esc(r[3])}">${esc(r[2])} v ${esc(r[3])}</option>`).join('')+'<option value="custom">Other matchup…</option>';
   const pick=ms.find(r=>r[2]===mine||r[3]===mine);
