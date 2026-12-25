@@ -298,14 +298,14 @@ function renderSingle(full,wk){
       `</tbody></table><p class="spnote">Tap a week to see how it was scored. Cricket average with the bull rule: ${P.adj!=null?P.adj.toFixed(2):'–'} marks a turn${now?` (DartConnect MPR ${now.mpr.toFixed(2)}). Single bull counts 2, double bull 3`:''}.</p></div>`;
     const R=L.raw||[0,0,0,0,0], f1=v=>Number(v).toFixed(1), tot=R[0]+R[1]+R[2]+R[3]+R[4], s1=n=>n===1?'':'s';
     const md=L.med||[], fm=v=>Number.isInteger(v)?String(v):Number(v).toFixed(1), mk=v=>`${fm(v)} mark${v===1?'':'s'}`;
-    const cn=L.cnt||null, each=(n,pts)=>n?`, ${f1(pts/n)} each on average`:'';
+    const cn=L.cnt||null, each=(n,pts)=>n?`, ${(pts/n).toFixed(2)} each on average`:'';
     const tiers=cn?[[cn[2],1],[cn[3],2],[cn[4],4]].filter(x=>x[0]>0).map(x=>`${x[0]} × ${x[1]}`).join(' + '):'';
     const mp=md[0]!=null?` (${fm(md[0])} points in 01, ${mk(md[1])} in cricket)`:'', ml=md[2]!=null?` The league's median turn is ${fm(md[2])} points in 01, ${mk(md[3])} in cricket.`:'';
     h+=`<div class="sp"><h3>How week ${L.w} was scored</h3>`+
       `<p class="spnote">Every turn you threw earns points. Add them up, divide by your ${L.turns} turns, then multiply by 100.</p>`+
       `<table class="rt"><thead><tr><th>Part</th><th class="r">Points</th></tr></thead><tbody>`+
       rowT('Personal achievement',cn?`${cn[0]} of ${L.turns} turns beat your median${each(cn[0],R[0])}`:'',f1(R[0]))+
-      rowT('Skill',cn?`${cn[1]} turn${s1(cn[1])} earned extra for beating the league median${each(cn[1],R[1])}`:'',f1(R[1]))+
+      rowT('Skill',cn?`${cn[1]} turn${s1(cn[1])} where the league-median credit was more than your personal credit${each(cn[1],R[1])}`:'',f1(R[1]))+
       rowT('Big shots',`${L.nbig} big turn${s1(L.nbig)}${tiers?`: ${tiers}`:''}`,R[2])+
       rowT('Finishing',`${L.nfin} leg-winning turn${s1(L.nfin)} × 3`,R[3])+
       rowT('Winning',`${L.won} of ${L.legs} legs won × 10`,R[4])+
@@ -316,12 +316,12 @@ function renderSingle(full,wk){
       `</tbody></table>`+
       `<details class="how"><summary>How a turn earns points</summary>`+
       `<p class="spnote"><b>Personal achievement:</b> each turn is ranked against your own earlier turns and earns 10 × 2 × (the share of them it beat − 0.5). That is 0 at your median turn${mp}, 5 if it beat 75% of your turns, and 10 for your best.</p>`+
-      `<p class="spnote"><b>Skill:</b> the same ranking against the league's earlier turns, worth up to 3 (1.8 if a turn beat 80% of them).${ml} Only what is more than the turn already earned in Personal counts.</p>`+
+      `<p class="spnote"><b>Skill:</b> the same ranking against the league's earlier turns, worth up to 3 (1.8 if a turn beat 80% of them).${ml} Only what is more than the turn already earned in Personal counts, so a turn that beat your own median usually adds nothing here: Skill mostly helps turns below your median that still beat the league's.</p>`+
       `<p class="spnote"><b>Big shots:</b> a ton or 5 marks earns 1, 140 or 7 marks earns 2, 180 or 9 marks earns 4.</p>`+
       `<p class="spnote"><b>Finishing:</b> 3 for the turn that wins a leg: the checkout in 01, or the turn that closes out cricket.</p>`+
       `<p class="spnote"><b>Winning:</b> 10 for each leg your side won.</p>`+
       `<p class="spnote">A median turn is the middle one: half your turns are better, half are worse.${(P.nights||[]).length===1?' This is your first night, so your median comes from tonight\'s own turns.':''}</p></details>`+
-      `<p class="spnote">Dividing by turns means more turns thrown don't add up to a higher score: players throw between about 55 and 110 turns a night, depending on how long their legs run. Points are shown to one decimal, so the night score can differ by 1 from the arithmetic. Your 3DA going in: ${L.t3.toFixed(2)}.</p></div>`;
+      `<p class="spnote">Dividing by turns means more turns thrown don't add up to a higher score: players throw between about 55 and 110 turns a night, depending on how long their legs run. Points are shown to one decimal and averages to two, so the night score can differ by 1 from the arithmetic. Your 3DA going in: ${L.t3.toFixed(2)}.</p></div>`;
   }
   const H=P.hl||{}; const groups=[['120+ turns',H.t120],['6+ mark rounds',H.m6],['Checkouts 60+',H.outs]].filter(x=>x[1]&&x[1].length);
   if(groups.length) h+=`<div class="sp"><h3>Highlights</h3><table class="rt"><tbody>`+groups.map(([l,v])=>`<tr class="grp"><td colspan="2">${l}</td></tr>`+v.map(x=>rowT(`Week ${x[0]}`,esc(x[2]||''),esc(x[1]))).join('')).join('')+`</tbody></table></div>`;
