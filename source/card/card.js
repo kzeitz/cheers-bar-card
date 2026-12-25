@@ -299,7 +299,7 @@ function renderSingle(full,wk){
     const R=L.raw||[0,0,0,0,0], f1=v=>Number(v).toFixed(1), tot=R[0]+R[1]+R[2]+R[3]+R[4], s1=n=>n===1?'':'s';
     const md=L.med||[], fm=v=>Number.isInteger(v)?String(v):Number(v).toFixed(1), mk=v=>`${fm(v)} mark${v===1?'':'s'}`;
     const cn=L.cnt||null, each=(n,pts)=>n?`, ${(pts/n).toFixed(2)} each on average`:'';
-    const tiers=cn?[[cn[2],1],[cn[3],2],[cn[4],4]].filter(x=>x[0]>0).map(x=>`${x[0]} × ${x[1]}`).join(' + '):'';
+    const tiers=cn?[[cn[2],1],[cn[3],2],[cn[4],4]].filter(x=>x[0]>0).map(x=>`${x[0]} worth ${x[1]} point${x[1]===1?'':'s'}${x[0]>1?' each':''}`).join(' + '):'';
     const mp=md[0]!=null?` (${fm(md[0])} points in 01, ${mk(md[1])} in cricket)`:'', ml=md[2]!=null?` The league's median turn is ${fm(md[2])} points in 01, ${mk(md[3])} in cricket.`:'';
     h+=`<div class="sp"><h3>How week ${L.w} was scored</h3>`+
       `<p class="spnote">Every turn you threw earns points. Add them up, divide by your ${L.turns} turns, then multiply by 100.</p>`+
