@@ -4,6 +4,10 @@ Every release of the Bar Card, newest first. The version is shown at the bottom 
 
 To release: bump `VERSION` in `source/card/bar_card_template.html`, add an entry here, and use the version in the commit message.
 
+## v0.12.8 beta – 22 Dec 2026
+- **Night list:** the card no longer offers nights that are over. A past night now appears, marked "(makeup)", only while it still has a match waiting for its score, and then lists only the matches still waiting. Played and settled matches are not offered. The next league night and later nights show as before.
+- No change to handicaps or scores.
+
 ## v0.12.7 beta – 15 Dec 2026
 - **Wording:** the stats panel's note about dividing by turns, and the same sentence in DECISIONS.md, no longer say "a long night of doubles and a short night of singles" (everyone plays the same 11 legs). They now say why turns differ: legs run to different lengths, so players throw about 55 to 110 turns a night, and dividing keeps extra turns from adding up to a higher score.
 - No change to handicaps or scores.
