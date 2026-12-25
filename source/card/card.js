@@ -271,6 +271,7 @@ function renderSingle(full,wk){
   const P=ST.players[full], now=nowStats(full), ar=trendArrows(P), snap=latestSnap();
   $('spName').textContent=full; const tl=P.sub?(P.teams>1?`Sub for ${P.teams} teams`:`Sub · ${P.team}`):(P.team||''); $('spSub').textContent=`${tl}${tl?' · ':''}MVP rank: ${rankTxt(P)}`;
   const L=(wk&&(P.nights||[]).find(x=>x.w===wk))||lastNight(P), B=bestNight(P), first=full.split(' ')[0];
+  const you=ME===full, ys=you?'your':`${first}'s`, Ys=you?'Your':`${first}'s`;   // "your" only on your own stats; otherwise the player's first name
   let h='';
   h+=`<div class="sp"><h3>Handicap numbers</h3>`+(now?`<table class="rt"><tbody>`+
       rowT('3DA',`Season average, all 01`,`${now.tda.toFixed(2)}${ar.tda}`)+
@@ -286,10 +287,10 @@ function renderSingle(full,wk){
     const N=P.N||1, np=(P.nights||[]).length, M=P.M||1;
     const counted=[...P.nights].sort((a,b)=>b.s-a.s).slice(0,N).map(x=>x.w);
     let why;
-    if(P.sub) why=`Subs can win Player of the Week but aren't ranked in the Most Valuable Player standings, however many nights they play. This is the average of ${np<=10?(np===1?'your 1 night':'your '+np+' nights'):'your best 10 of '+np+' nights'}.`;
-    else if(P.v==null) why=`You're ranked once you've played ${M} night${M===1?'':'s'} (half the league's nights so far, rounded up); you have ${np}.`;
-    else if(np<=10) why=`Your standing is the average of ${np===1?'your 1 night':np===2?'both your nights':'all '+np+' of your nights'} so far. Once you've played more than 10, only your best 10 count${np>1?' (marked ✓)':''}.`;
-    else why=`Average of your best 10 of ${np} nights, marked ✓ below.`;
+    if(P.sub) why=`Subs can win Player of the Week but aren't ranked in the Most Valuable Player standings, however many nights they play. This is the average of ${np<=10?(np===1?ys+' 1 night':ys+' '+np+' nights'):ys+' best 10 of '+np+' nights'}.`;
+    else if(P.v==null) why=`${you?'You need':first+' needs'} ${M} night${M===1?'':'s'} to be ranked (half the league's nights so far, rounded up) and ${you?'have':'has'} ${np}.`;
+    else if(np<=10) why=`${Ys} standing is the average of ${np===1?ys+' 1 night':np===2?'both '+ys+' nights':'all '+np+' of '+ys+' nights'} so far. Once ${you?'you have':first+' has'} played more than 10, only ${ys} best 10 count${np>1?' (marked ✓)':''}.`;
+    else why=`Average of ${ys} best 10 of ${np} nights, marked ✓ below.`;
     h+=`<div class="sp"><h3>Player of the Week</h3>`+
       `<div class="heroline"><span class="score">${P.v!=null?P.v.toLocaleString():'–'}</span><div class="what">${P.sub?'Sub average':'MVP standing'}${P.rank?` · ${ord(P.rank)} of ${P.of}`:''}<span class="sub">Best night ${B.s.toLocaleString()} (week ${B.w}) · week ${L.w} ${L.s.toLocaleString()}</span></div></div>`+
       `<p class="spnote">${why}</p>`+
@@ -302,26 +303,26 @@ function renderSingle(full,wk){
     const tiers=cn?[[cn[2],1],[cn[3],2],[cn[4],4]].filter(x=>x[0]>0).map(x=>`${x[0]} worth ${x[1]} point${x[1]===1?'':'s'}${x[0]>1?' each':''}`).join(' + '):'';
     const mp=md[0]!=null?` (${fm(md[0])} points in 01, ${mk(md[1])} in cricket)`:'', ml=md[2]!=null?` The league's median turn is ${fm(md[2])} points in 01, ${mk(md[3])} in cricket.`:'';
     h+=`<div class="sp"><h3>How week ${L.w} was scored</h3>`+
-      `<p class="spnote">Every turn you threw earns points. Add them up, divide by your ${L.turns} turns, then multiply by 100.</p>`+
+      `<p class="spnote">Every turn ${you?'you':first} threw earns points. Add them up, divide by ${ys} ${L.turns} turns, then multiply by 100.</p>`+
       `<table class="rt"><thead><tr><th>Part</th><th class="r">Points</th></tr></thead><tbody>`+
-      rowT('Personal achievement',cn?`${cn[0]} of ${L.turns} turns beat your median${each(cn[0],R[0])}`:'',f1(R[0]))+
-      rowT('Skill',cn?`${cn[1]} turn${s1(cn[1])} where the league-median credit was more than your personal credit${each(cn[1],R[1])}`:'',f1(R[1]))+
+      rowT('Personal achievement',cn?`${cn[0]} of ${L.turns} turns beat ${ys} median${each(cn[0],R[0])}`:'',f1(R[0]))+
+      rowT('Skill',cn?`${cn[1]} turn${s1(cn[1])} where the league-median credit was more than ${ys} personal credit${each(cn[1],R[1])}`:'',f1(R[1]))+
       rowT('Big shots',`${L.nbig} big turn${s1(L.nbig)}${tiers?`: ${tiers}`:''}`,R[2])+
       rowT('Finishing',`${L.nfin} leg-winning turn${s1(L.nfin)} × 3`,R[3])+
       rowT('Winning',`${L.won} of ${L.legs} legs won × 10`,R[4])+
       rowT('Total points',`The five parts added up`,f1(tot))+
       rowT('Night score',`${f1(tot)} ÷ ${L.turns} turns × 100`,L.s.toLocaleString())+
-      `<tr class="grp"><td colspan="2">Your best turns · points each</td></tr>`+
+      `<tr class="grp"><td colspan="2">${Ys} best turns · points each</td></tr>`+
       (L.top||[]).map(t=>rowT(esc(t[0].replace(/ \(.*\)$/,'')),(/\((.*)\)$/.exec(t[0])||[,''])[1],f1(t[1]))).join('')+
       `</tbody></table>`+
       `<details class="how"><summary>How a turn earns points</summary>`+
-      `<p class="spnote"><b>Personal achievement:</b> each turn is ranked against your own earlier turns and earns 10 × 2 × (the share of them it beat − 0.5). That is 0 at your median turn${mp}, 5 if it beat 75% of your turns, and 10 for your best.</p>`+
-      `<p class="spnote"><b>Skill:</b> the same ranking against the league's earlier turns, worth up to 3 (1.8 if a turn beat 80% of them).${ml} Only what is more than the turn already earned in Personal counts, so a turn that beat your own median usually adds nothing here: Skill mostly helps turns below your median that still beat the league's.</p>`+
+      `<p class="spnote"><b>Personal achievement:</b> each turn is ranked against ${ys} own earlier turns and earns 10 × 2 × (the share of them it beat − 0.5). That is 0 at ${ys} median turn${mp}, 5 if it beat 75% of ${ys} turns, and 10 for ${ys} best.</p>`+
+      `<p class="spnote"><b>Skill:</b> the same ranking against the league's earlier turns, worth up to 3 (1.8 if a turn beat 80% of them).${ml} Only what is more than the turn already earned in Personal counts, so a turn that beat ${ys} own median usually adds nothing here: Skill mostly helps turns below ${ys} median that still beat the league's.</p>`+
       `<p class="spnote"><b>Big shots:</b> a ton or 5 marks earns 1, 140 or 7 marks earns 2, 180 or 9 marks earns 4.</p>`+
       `<p class="spnote"><b>Finishing:</b> 3 for the turn that wins a leg: the checkout in 01, or the turn that closes out cricket.</p>`+
-      `<p class="spnote"><b>Winning:</b> 10 for each leg your side won.</p>`+
-      `<p class="spnote">A median turn is the middle one: half your turns are better, half are worse.${(P.nights||[]).length===1?' This is your first night, so your median comes from tonight\'s own turns.':''}</p></details>`+
-      `<p class="spnote">Dividing by turns means more turns thrown don't add up to a higher score: players throw between about 55 and 110 turns a night, depending on how long their legs run. Points are shown to one decimal and averages to two, so the night score can differ by 1 from the arithmetic. Your 3DA going in: ${L.t3.toFixed(2)}.</p></div>`;
+      `<p class="spnote"><b>Winning:</b> 10 for each leg ${ys} side won.</p>`+
+      `<p class="spnote">A median turn is the middle one: half ${ys} turns are better, half are worse.${(P.nights||[]).length===1?` This is ${ys} first night, so ${ys} median comes from tonight's own turns.`:''}</p></details>`+
+      `<p class="spnote">Dividing by turns means more turns thrown don't add up to a higher score: players throw between about 55 and 110 turns a night, depending on how long their legs run. Points are shown to one decimal and averages to two, so the night score can differ by 1 from the arithmetic. ${Ys} 3DA going in: ${L.t3.toFixed(2)}.</p></div>`;
   }
   const H=P.hl||{}; const groups=[['120+ turns',H.t120],['6+ mark rounds',H.m6],['Checkouts 60+',H.outs]].filter(x=>x[1]&&x[1].length);
   if(groups.length) h+=`<div class="sp"><h3>Highlights</h3><table class="rt"><tbody>`+groups.map(([l,v])=>`<tr class="grp"><td colspan="2">${l}</td></tr>`+v.map(x=>rowT(`Week ${x[0]}`,esc(x[2]||''),esc(x[1]))).join('')).join('')+`</tbody></table></div>`;
@@ -373,9 +374,9 @@ function renderCompare(A,B){
   h+=`<div class="sp"><h3>Head to head</h3>`+(tot?`<table class="rt"><tbody>`+
       rowT('All legs',`${tot} against each other this season · ${esc(fa)}–${esc(fb)}`,`${r.s[0]+r.d[0]}–${r.s[1]+r.d[1]}`)+
       rowT('Singles','',`${r.s[0]}–${r.s[1]}`)+rowT('Doubles','with partners',`${r.d[0]}–${r.d[1]}`)+`</tbody></table>`
-    :`<p class="spnote">You haven't played each other yet this season.</p>`)+`</div>`;
+    :`<p class="spnote">${(ME===A||ME===B)?"You haven't":`${fa} and ${fb} haven't`} played each other yet this season.</p>`)+`</div>`;
   const hc=hcapNow(A,B);
-  if(hc.length) h+=`<div class="sp"><h3>If you played now</h3><table class="rt"><tbody>`+hc.map(x=>rowT(x[0],x[1],x[2])).join('')+`</tbody></table><p class="spnote">Using the newest stats (through ${fmtShort(latestSnap().through)}) and the same rules as the card.</p></div>`;
+  if(hc.length) h+=`<div class="sp"><h3>${(ME===A||ME===B)?'If you played now':`If ${fa} and ${fb} played now`}</h3><table class="rt"><tbody>`+hc.map(x=>rowT(x[0],x[1],x[2])).join('')+`</tbody></table><p class="spnote">Using the newest stats (through ${fmtShort(latestSnap().through)}) and the same rules as the card.</p></div>`;
   $('spBody').innerHTML=h;
 }
 /* ---------- update check: a banner when a newer card or newer stats are published ---------- */
